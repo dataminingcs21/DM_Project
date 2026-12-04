@@ -42,3 +42,6 @@ desktop.ini
 /cache/
 /models/
 /ids_project/
+
+# v2 run checkpoints (resume cache; regenerable)
+reports/v2/**/runs/
