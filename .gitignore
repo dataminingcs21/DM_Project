@@ -37,3 +37,8 @@ desktop.ini
 /artifacts/
 /data/
 /logs/
+# --- Local leftovers of the legacy Django version (kept on branch legacy/django-main) ---
+/dataset/
+/cache/
+/models/
+/ids_project/
