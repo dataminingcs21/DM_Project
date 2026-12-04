@@ -96,6 +96,13 @@ _FACTORIES: dict[str, Callable[[int, int], Any]] = {
 }
 
 
+def make_estimator(model_key: str, seed: int | None = None, n_jobs: int = -1) -> Any:
+    """A new, unfitted estimator of one candidate (the model step of ``build_model_pipeline``)."""
+    if model_key not in _FACTORIES:
+        raise ValueError(f"unknown model {model_key!r}; choose from {tuple(_FACTORIES)}")
+    return _FACTORIES[model_key](settings.RANDOM_SEED if seed is None else seed, n_jobs)
+
+
 def available_models() -> list[str]:
     """Candidate keys whose library can be imported (XGBoost / LightGBM are optional)."""
     keys = []
