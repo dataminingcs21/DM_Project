@@ -76,8 +76,11 @@ def _lightgbm(seed: int, n_jobs: int):
     # With learning_rate 0.1 / 63 leaves the 15-class boosting diverged on this data (macro F1 0.24 on a
     # held-out split, the tiny classes blow up the gradients).  A smaller step, smaller leaves allowed to hold
     # the rare classes (min_child_samples=5) and L2 regularisation give 0.936 on the same split.
+    # deterministic + force_col_wise: identical results for the same seed at any thread count
+    # (docs/protocol.md, Amendment 1, item 1); without them multithreaded histogram sums may differ run to run.
     return LGBMClassifier(
         n_estimators=300, num_leaves=31, learning_rate=0.05, min_child_samples=5, reg_lambda=1.0,
+        deterministic=True, force_col_wise=True,
         n_jobs=n_jobs, random_state=seed, verbose=-1,
     )
 
