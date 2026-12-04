@@ -25,7 +25,7 @@ Every number in this file comes from a report the scripts wrote on the real data
 
 ## Data
 
-**Dataset:** CIC-IDS2017, Canadian Institute for Cybersecurity, University of New Brunswick ([official page](https://www.unb.ca/cic/datasets/ids-2017.html)). It is **not included** in this repository: download the eight CSV files of network-flow features (78 feature columns plus `Label`) and put them in `data\raw\`. Respect the dataset's terms of use and cite it in any report based on it. The raw data is needed to reproduce the pipeline, **not** to run the already-trained application (see "Open the app from a clone").
+**Dataset:** CIC-IDS2017, Canadian Institute for Cybersecurity, University of New Brunswick ([official page](https://www.unb.ca/cic/datasets/ids-2017.html)). It is **not included** in this repository: download the eight CSV files of network-flow features (78 feature columns plus `Label`) and put them in `data\raw\`. If they already sit in another folder, link it instead of copying 844 MB: `cmd /c mklink /J data\raw <folder>` on Windows, `ln -s <folder> data/raw` on Linux/macOS. Respect the dataset's terms of use and cite it in any report based on it. The raw data is needed to reproduce the pipeline, **not** to run the already-trained application (see "Open the app from a clone").
 
 | Step | Result |
 |---|---|
@@ -125,7 +125,7 @@ Everything here reuses the cleaned and preprocessed data and never rewrites `dat
 
 ## Install
 
-Windows 11, PowerShell, Python 3.13 (the pinned versions in `requirements.txt` were tested on it).
+Windows 11, PowerShell, Python 3.13 or 3.12 (the pinned versions in `requirements.txt` were tested on both; the full test suite, 744 tests, passes on 3.12.4).
 
 ```powershell
 git clone https://github.com/dataminingcs21/DM_Project.git
@@ -141,12 +141,13 @@ XGBoost uses a GPU when one is usable and the CPU otherwise.
 
 | Library | Version | Used for |
 |---|---|---|
-| Python | 3.13 | |
+| Python | 3.13 / 3.12 | |
 | pandas / NumPy / PyArrow | 2.3.3 / 2.3.5 / 22.0.0 | data handling, Parquet |
 | scikit-learn | 1.8.0 | preprocessing, 10 of the 11 classifiers, clustering, anomaly detection, metrics |
 | XGBoost | 3.1.3 | 11th classifier (GPU capable) |
 | mlxtend | 0.25.0 | FP-Growth and association rules |
-| imbalanced-learn | 0.14.2 | SMOTE |
+| imbalanced-learn | 0.14.2 | SMOTE and resampling inside pipelines |
+| SHAP | 0.54.1 | explanations of the final model |
 | dpkt | 1.9.8 | reading packet captures |
 | Matplotlib / seaborn | 3.10.8 / 0.13.2 | figures |
 | Streamlit | 1.52.2 | the application |
