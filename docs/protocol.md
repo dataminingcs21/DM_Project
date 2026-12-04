@@ -27,7 +27,7 @@ Two claims will be tested separately:
 | **Co-primary** | **reliable macro F1** | macro F1 over the classes with **≥ 30 test rows** (excludes Heartbleed, Sql Injection, Infiltration); the threshold 30 is the one already used by `nids.experiments.common.score` |
 | Secondary | balanced accuracy, MCC, weighted F1, per-class precision / recall / F1 | |
 | Security view | detection rate (attack recall, attack vs BENIGN), false-alarm rate (BENIGN flagged as attack) | |
-| Cost | fit time, batch prediction time per 100k flows, single-flow latency (median of 1,000 calls) | measured with the thread count fixed in section 8 |
+| Cost | fit time, batch prediction time per 100k flows, single-flow latency (median of 1,000 calls) | measured with the thread count fixed in section 8 (*amended: Amendment 1, item 2*) |
 
 Both macro F1 values are always reported together, never one without the other. Tiny classes are additionally reported as raw counts (for example "6 of 7 Infiltration flows detected") with an exact (Clopper–Pearson) 95 % interval on recall.
 
@@ -76,20 +76,20 @@ Every other test-set number in v2 (A3 imbalance variants, A4 with-port model, an
 
 * Seeds: `RANDOM_SEED = 42` for splits, models and samplers; repeated CV uses `random_state=42`; bootstrap uses seed 42.
 * Environment: `.venv` with `requirements.txt` (pinned), Python 3.12.4, Windows 11; CPU i7-10610U (4 cores / 8 threads), 31.8 GB RAM, no CUDA GPU (XGBoost on CPU).
-* Threads: models use **6 threads** (`n_jobs=6`); CV folds run one after another. Fit and prediction times are only compared within that setting.
+* Threads: models use **6 threads** (`n_jobs=6`); CV folds run one after another. Fit and prediction times are only compared within that setting. *(Amended: Amendment 1, items 1-2.)*
 * Resampling rules (A3): SMOTE and its variants only inside the training folds, after scaling; `k_neighbors = min(5, smallest class count in the fold − 1)`; classes are raised to a fixed target, BENIGN is never oversampled.
 * Latency: single-flow latency is measured on the fitted pipeline with raw flow values as input (what the app receives), median and 95th percentile of 1,000 calls.
-* *The thread, latency and SMOTE rules above restate rules agreed on another machine whose text was lost; they are to be confirmed and, if they differ, corrected by amendment before A3.*
+* *The thread, latency and SMOTE rules above restate rules agreed on another machine whose text was lost; they are to be confirmed and, if they differ, corrected by amendment before A3.* *(Confirmed: Amendment 1, item 3.)*
 
 ## 9. Generalisation to unseen attack types (headline chapter)
 
-Leave-one-capture-file-out, **binary** (BENIGN vs attack; a held-out day's attack classes do not exist in its training data), the preprocessing pipeline refitted in every fold (`scripts/15_day_split.py`). It is rerun with the final model's configuration and the port-free feature set. Reported per held-out file: detection rate, false-alarm rate, F1 (attack), ROC-AUC, and per attack class the detection rate when unseen vs when seen in the random split. v1 measured a pooled detection rate of 0.33 on unseen days against 0.9998 on the random split; v2 reports its own numbers, whatever they are.
+Leave-one-capture-file-out, **binary** (BENIGN vs attack; a held-out day's attack classes do not exist in its training data), the preprocessing pipeline refitted in every fold (`scripts/15_day_split.py`). It is rerun with the final model's configuration and the port-free feature set. Reported per held-out file: detection rate, false-alarm rate, F1 (attack), ROC-AUC, and per attack class the detection rate when unseen vs when seen in the random split. v1 measured a pooled detection rate of 0.33 on unseen days against 0.9998 on the random split; v2 reports its own numbers, whatever they are. *(Amended: Amendment 1, item 4.)*
 
 ## 10. Statistics
 
 * **Test metrics:** 95 % percentile bootstrap intervals, 1,000 replicates, resampling **within each class** (stratified), for macro F1, reliable macro F1, balanced accuracy, MCC and every per-class F1.
 * **Final vs reference on the test set:** McNemar's test on the paired predictions, and a paired bootstrap interval of the macro F1 difference.
-* **Comparisons in CV:** paired per-fold differences with the Nadeau–Bengio corrected resampled t-test (repeated folds overlap, so the plain t-test is too optimistic). When several comparisons are made at once, Holm correction. α = 0.05.
+* **Comparisons in CV:** paired per-fold differences with the Nadeau–Bengio corrected resampled t-test (repeated folds overlap, so the plain t-test is too optimistic). When several comparisons are made at once, Holm correction. α = 0.05. *(Addition: Amendment 1, item 5.)*
 * "Not significantly worse" (section 6) means the corrected test does not reject at α = 0.05 **and** the mean difference in macro F1 is below 0.005.
 
 ## 11. Threats to validity (stated before the results)
@@ -102,4 +102,21 @@ Leave-one-capture-file-out, **binary** (BENIGN vs attack; a held-out day's attac
 
 ## 12. Amendments
 
-None yet. Format: `### Amendment N – YYYY-MM-DD – title`, then what changes, why, and which results it precedes.
+Format: `### Amendment N – YYYY-MM-DD – title`, then what changes, why, and which results it precedes.
+
+### Amendment 1 – 2026-12-04 – determinism, latency setting, imbalance default, day-split on training rows, screening ranks
+
+Committed after the timing probe of A1 (timings only: no test row read, no quality metric computed) and **before any v2 quality result**.
+
+1. **Determinism at 6 threads (section 8).** "Same seed, same data → identical predictions and probabilities" must hold at `n_jobs=6`, because the SHAP tests (A5) compare explanations across runs.
+   LightGBM: `deterministic=True, force_col_wise=True`. XGBoost: `tree_method="hist"` with a fixed `random_state`. Random Forest: fixed `random_state`.
+   A unit test fits each finalist twice with the same seed at 6 threads and asserts **bit-identical** predictions and probabilities. If a library cannot meet this, the result is reported and the setting changed by amendment, never silently.
+2. **Two thread settings for cost (sections 3 and 8).**
+   *Single-flow latency* is measured at **`n_jobs=1`**, the setting the app uses to score one flow (thread start-up makes 6 threads slower on a single row and would distort the latency tie-breaker of section 6).
+   *Batch throughput* (seconds per 100k flows) and fit time are measured at **`n_jobs=6`**.
+3. **Resampling rules confirmed; imbalance default stated (A3).** The SMOTE rules of section 8 are confirmed.
+   **Class weighting (`class_weight="balanced"` or the library's equivalent) is the default imbalance strategy.** A resampling variant (random undersampling of BENIGN, SMOTE, SMOTE-Tomek) replaces it only if it is **significantly better** in the confirmatory CV under section 10 (corrected test rejects at α = 0.05 after Holm, and the macro F1 gain is at least 0.005). On a tie the simpler strategy wins, in the order: class weighting < undersampling < SMOTE < SMOTE-Tomek. The unweighted model is reported as a reference.
+4. **Day-split on the training split only (sections 9 and 11).** v1's `scripts/15_day_split.py` held out whole days of the **full** cleaned data, so its held-out days contained rows of the test set. In v2 the leave-one-capture-file-out experiment uses **only the 2,017,889 training-split rows**; the random-split reference becomes a stratified 5-fold CV on the same rows with the same detector.
+   Consequence: the day-split never reads a test row and is **not affected by the test-set contamination of section 2**. This is the second reason, besides its result, to make it the headline chapter.
+   Limit, stated: v1's day-split number is already known, so the v2 run is not blind. Its integrity rests on its configuration being fixed in advance: the final model's configuration and the port-free feature set, with no setting tuned on day-split results.
+5. **Screening ranks (section 10).** For the 7 screening candidates, a Friedman test with a Nemenyi critical-difference diagram is reported as a **descriptive** ranking figure. CV folds of one dataset are not independent blocks (Demšar, 2006, assumes independent datasets), so its p-values are optimistic and **no selection decision rests on it**. Inference between finalists stays with the corrected resampled t-test and Holm correction.
