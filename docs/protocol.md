@@ -1,0 +1,105 @@
+# Evaluation protocol (v2), pre-registered
+
+**Status:** frozen at the commit that adds this file, **before** any v2 experiment (tasks A1–A6) has produced a result.
+Every later change is a numbered amendment (section 12), dated and justified, committed **before** the results it affects.
+A result produced under rules that are not written here is labelled *exploratory* wherever it is reported.
+
+## 1. Question
+
+Supervised multiclass detection of network attacks on CIC-IDS2017 flow records (15 classes: BENIGN + 14 attack types).
+Two claims will be tested separately:
+
+1. **Known attacks (random split).** How well does a classifier recognise the 14 attack types when examples of each are in training?
+2. **Unseen attacks (split by capture day).** How much of that performance survives when a whole capture day, and so its attack types, is absent from training? This is the headline generalisation result (section 9).
+
+## 2. Data and the one test set
+
+* Raw data: the 8 *MachineLearningCVE* CSV files (2,830,743 rows). Cleaning is `scripts/03_clean_data.py` with the rules in `config/settings.py` (label fixes, identical columns, impossible negatives and infinities set to missing, **exact duplicates removed before the split**, conflicting vectors kept and reported).
+* Split: stratified 80/20, `RANDOM_SEED = 42` (`scripts/04_preprocess.py`). The v1 run produced **2,017,889 training and 504,473 test rows**. The v2 run must reproduce these counts and per-class test supports exactly; if it does not, work stops until the difference is explained.
+* Tiny test classes (v1 counts): **Heartbleed 2, Web Attack – Sql Injection 4, Infiltration 7** test rows. Their F1 can move by 0.5 for a single flow.
+* **Known contamination, stated up front:** v1 experiments (scripts 12–17) scored many configurations on this same test set and some of their conclusions were read off it. The test set is therefore not pristine. v2 keeps it (comparability with v1, and every row is already used by either train or test), freezes all choices in this document before looking again, and uses it once (section 7). The residual risk is listed in section 11.
+
+## 3. Metrics
+
+| Role | Metric | Definition |
+|---|---|---|
+| **Primary** | **macro F1 (all 15 classes)** | unweighted mean of per-class F1 |
+| **Co-primary** | **reliable macro F1** | macro F1 over the classes with **≥ 30 test rows** (excludes Heartbleed, Sql Injection, Infiltration); the threshold 30 is the one already used by `nids.experiments.common.score` |
+| Secondary | balanced accuracy, MCC, weighted F1, per-class precision / recall / F1 | |
+| Security view | detection rate (attack recall, attack vs BENIGN), false-alarm rate (BENIGN flagged as attack) | |
+| Cost | fit time, batch prediction time per 100k flows, single-flow latency (median of 1,000 calls) | measured with the thread count fixed in section 8 |
+
+Both macro F1 values are always reported together, never one without the other. Tiny classes are additionally reported as raw counts (for example "6 of 7 Infiltration flows detected") with an exact (Clopper–Pearson) 95 % interval on recall.
+
+## 4. No leakage: what is fitted where
+
+Every step that learns from data is a step of **one** `imblearn.pipeline.Pipeline`, cloned and refitted inside every cross-validation fold:
+
+```
+inf -> NaN  ->  median imputer  ->  signed log1p  ->  constant / |r| >= 0.95 filter  ->  scaler  ->  [resampler]  ->  model
+```
+
+* The resampler (if any) runs in `fit` only, so validation and test rows are never resampled.
+* No step is fitted on the whole training set and then reused inside CV (the v1 defect D1 of scripts 06/07).
+* The features that enter the pipeline are fixed by this document (section 5), not learned from data outside the folds.
+* The test set is read only by the single final evaluation (section 7).
+
+## 5. Features
+
+* All flow-statistic columns left by cleaning, **except `Destination Port`**.
+  *Reason (domain, not score):* in the CIC-IDS2017 test bed each attack targets fixed victim services, so the destination port identifies the attack scenario of this capture rather than attack behaviour. A detector that leans on it would not carry over to another network. The model with the port is reported as a secondary analysis only (A4).
+* No identifier columns exist in the MachineLearningCVE files (no Flow ID, IPs or timestamps); `source_file` is metadata, never a feature. A1 re-checks this on the loaded columns.
+* Further reduction (A6, optional) is chosen **inside** the folds and reported as a curve of features kept vs CV macro F1; the compact set is adopted only by amendment.
+
+## 6. Model selection (training data only)
+
+1. **Screening** – all candidates on a time-bounded, class-capped sample of the training rows, `StratifiedKFold(5, shuffle=True, random_state=42)`. Hyperparameter tuning (if any) also happens here, on the same kind of sample. Candidates: Dummy (floor), Logistic Regression, Decision Tree, Random Forest, Extra Trees, XGBoost, LightGBM. KNN, SVC and Gaussian NB keep their documented subsample and are **comparison-only** (never finalists).
+2. **Finalists** – Random Forest, XGBoost and LightGBM (the tree ensembles that can be fitted on the full data), each with its screened configuration.
+3. **Confirmatory CV** – finalists on the **full 2,017,889 training rows, no BENIGN cap**, `RepeatedStratifiedKFold(n_splits=5, n_repeats=3, random_state=42)`, subject to the timing rule below.
+4. **Decision rule** – the finalist with the highest mean CV macro F1 wins, **unless** a simpler or faster finalist is not significantly worse (section 10). Then the simpler or faster one wins. Order of preference on a tie: lower single-flow latency, then lower fit time. The final pipeline is refitted on exactly the data that was validated (the full training set).
+
+### Timing rule for the confirmatory CV
+
+Before any confirmatory CV, A1 times **one full-data fit** of each finalist with the thread count of section 8 and multiplies by the number of fits. The budget is **≈ 8 h wall clock** for all finalists (one overnight run). Fallbacks, in this order, recorded by amendment with the measured times:
+
+1. 5 folds × 3 repeats on the full data, if it fits the budget;
+2. 5 folds × 2 repeats on the full data;
+3. 5 folds × 3 repeats with BENIGN capped at the **largest of 800k / 600k / 400k** BENIGN training rows that fits, disclosed in every result. Never below 400k.
+
+## 7. The single test evaluation
+
+After the decision of section 6 is committed, exactly two pipelines are scored on the test set, once:
+the **final pipeline** and the **reference** (the best screened simple baseline, Decision Tree unless screening says otherwise, fitted the same way).
+Every other test-set number in v2 (A3 imbalance variants, A4 with-port model, any extra) is labelled exploratory and is not used to choose anything.
+
+## 8. Reproducibility and resources
+
+* Seeds: `RANDOM_SEED = 42` for splits, models and samplers; repeated CV uses `random_state=42`; bootstrap uses seed 42.
+* Environment: `.venv` with `requirements.txt` (pinned), Python 3.12.4, Windows 11; CPU i7-10610U (4 cores / 8 threads), 31.8 GB RAM, no CUDA GPU (XGBoost on CPU).
+* Threads: models use **6 threads** (`n_jobs=6`); CV folds run one after another. Fit and prediction times are only compared within that setting.
+* Resampling rules (A3): SMOTE and its variants only inside the training folds, after scaling; `k_neighbors = min(5, smallest class count in the fold − 1)`; classes are raised to a fixed target, BENIGN is never oversampled.
+* Latency: single-flow latency is measured on the fitted pipeline with raw flow values as input (what the app receives), median and 95th percentile of 1,000 calls.
+* *The thread, latency and SMOTE rules above restate rules agreed on another machine whose text was lost; they are to be confirmed and, if they differ, corrected by amendment before A3.*
+
+## 9. Generalisation to unseen attack types (headline chapter)
+
+Leave-one-capture-file-out, **binary** (BENIGN vs attack; a held-out day's attack classes do not exist in its training data), the preprocessing pipeline refitted in every fold (`scripts/15_day_split.py`). It is rerun with the final model's configuration and the port-free feature set. Reported per held-out file: detection rate, false-alarm rate, F1 (attack), ROC-AUC, and per attack class the detection rate when unseen vs when seen in the random split. v1 measured a pooled detection rate of 0.33 on unseen days against 0.9998 on the random split; v2 reports its own numbers, whatever they are.
+
+## 10. Statistics
+
+* **Test metrics:** 95 % percentile bootstrap intervals, 1,000 replicates, resampling **within each class** (stratified), for macro F1, reliable macro F1, balanced accuracy, MCC and every per-class F1.
+* **Final vs reference on the test set:** McNemar's test on the paired predictions, and a paired bootstrap interval of the macro F1 difference.
+* **Comparisons in CV:** paired per-fold differences with the Nadeau–Bengio corrected resampled t-test (repeated folds overlap, so the plain t-test is too optimistic). When several comparisons are made at once, Holm correction. α = 0.05.
+* "Not significantly worse" (section 6) means the corrected test does not reject at α = 0.05 **and** the mean difference in macro F1 is below 0.005.
+
+## 11. Threats to validity (stated before the results)
+
+* The test set was seen by v1 (section 2).
+* Every attack type of CIC-IDS2017 comes from one capture day, so the random split measures recognition of known attacks in a known network; section 9 measures the other case.
+* CICFlowMeter's known flag errors in this dataset (Engelen et al., 2021) are inherited by every model.
+* The three tiny classes make macro F1 unstable; hence the co-primary reliable macro F1 and the exact intervals.
+* Tuning on a capped sample may not be optimal at 2 million rows.
+
+## 12. Amendments
+
+None yet. Format: `### Amendment N – YYYY-MM-DD – title`, then what changes, why, and which results it precedes.
