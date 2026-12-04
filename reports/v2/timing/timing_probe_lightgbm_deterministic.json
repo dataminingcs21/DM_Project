@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-12-04T16:02:23",
+  "protocol": "docs/protocol.md section 6 (timing rule)",
+  "dry_run_rows": null,
+  "train_rows": 2017889,
+  "n_features": 65,
+  "excluded_features": [
+    "Destination Port"
+  ],
+  "n_jobs": 6,
+  "cv_plan": {
+    "folds": 5,
+    "repeats": 3,
+    "fits_per_model": 15
+  },
+  "budget_hours": 8.0,
+  "models": [
+    {
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 5,
+        "n_estimators": 300,
+        "n_jobs": 6,
+        "num_leaves": 31
+      },
+      "fit_seconds_full": 603.7,
+      "predict_seconds_per_100k": 10.33,
+      "peak_rss_gb": 8.86,
+      "cv_hours_upper": 2.69,
+      "cv_hours_central": 2.19,
+      "final_refit_hours": 0.17
+    }
+  ],
+  "total_hours_upper": 2.86,
+  "total_hours_central": 2.36,
+  "fits_budget_with_upper_bound": true,
+  "machine": {
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "logical_cpus": 8,
+    "ram_gb": 31.8,
+    "python": "3.12.4"
+  },
+  "note": "timings only; no test row read, no quality metric computed"
+}

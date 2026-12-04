@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-12-04T15:51:52",
+  "protocol": "docs/protocol.md section 6 (timing rule)",
+  "dry_run_rows": null,
+  "train_rows": 2017889,
+  "n_features": 65,
+  "excluded_features": [
+    "Destination Port"
+  ],
+  "n_jobs": 6,
+  "cv_plan": {
+    "folds": 5,
+    "repeats": 3,
+    "fits_per_model": 15
+  },
+  "budget_hours": 8.0,
+  "models": [
+    {
+      "model": "random_forest",
+      "params": {
+        "max_depth": null,
+        "n_estimators": 200,
+        "n_jobs": 6
+      },
+      "fit_seconds_full": 524.0,
+      "predict_seconds_per_100k": 1.14,
+      "peak_rss_gb": 8.86,
+      "cv_hours_upper": 2.2,
+      "cv_hours_central": 1.77,
+      "final_refit_hours": 0.15
+    },
+    {
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.1,
+        "max_depth": 8,
+        "n_estimators": 200,
+        "n_jobs": 6,
+        "tree_method": "hist"
+      },
+      "fit_seconds_full": 435.3,
+      "predict_seconds_per_100k": 2.39,
+      "peak_rss_gb": 9.14,
+      "cv_hours_upper": 1.85,
+      "cv_hours_central": 1.49,
+      "final_refit_hours": 0.12
+    },
+    {
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 5,
+        "n_estimators": 300,
+        "n_jobs": 6,
+        "num_leaves": 31
+      },
+      "fit_seconds_full": 584.7,
+      "predict_seconds_per_100k": 10.14,
+      "peak_rss_gb": 8.89,
+      "cv_hours_upper": 2.61,
+      "cv_hours_central": 2.12,
+      "final_refit_hours": 0.16
+    }
+  ],
+  "total_hours_upper": 7.09,
+  "total_hours_central": 5.81,
+  "fits_budget_with_upper_bound": true,
+  "machine": {
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "logical_cpus": 8,
+    "ram_gb": 31.8,
+    "python": "3.12.4"
+  },
+  "note": "timings only; no test row read, no quality metric computed"
+}
