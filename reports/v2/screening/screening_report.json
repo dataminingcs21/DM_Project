@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T21:18:45",
+  "generated_at": "2026-12-04T21:20:53",
   "protocol": "docs/protocol.md, Amendment 2",
   "sample_rows": 504513,
   "fraction": 0.25,
@@ -986,5 +986,5 @@
       }
     ]
   },
-  "minutes": 277.6
+  "minutes": 0.3
 }

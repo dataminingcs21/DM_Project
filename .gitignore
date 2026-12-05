@@ -45,3 +45,9 @@ desktop.ini
 
 # v2 run checkpoints (resume cache; regenerable)
 reports/v2/**/runs/
+# Regenerable, too large for git: the fitted final model (266 MB, GitHub blocks >100 MB)
+# and the full test-set probability matrix (30 MB). Both rebuilt by scripts/24_final_test.py;
+# kept on local disk for SHAP (scripts/26_shap_report.py). The int label arrays (1 MB each:
+# y_test, pred_final, pred_reference) are committed — they reproduce every metric.
+artifacts/models/v2_final/*.joblib
+reports/v2/final_test/proba_final.npy
