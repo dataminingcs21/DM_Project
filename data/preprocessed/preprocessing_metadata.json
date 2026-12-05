@@ -1,0 +1,368 @@
+{
+  "generated_at": "2026-12-04T15:23:25",
+  "config_hash": "5e60f7a63cc883fc",
+  "config": {
+    "target_mode": "multiclass",
+    "label_column": "Label",
+    "benign_label": "BENIGN",
+    "malicious_label": "MALICIOUS",
+    "source_file_column": "source_file",
+    "random_seed": 42,
+    "test_size": 0.2,
+    "min_class_samples": 7,
+    "rare_class_policy": "keep",
+    "rare_class_merge_label": "Other_Attack",
+    "imputer_strategy": "median",
+    "scaler_type": "standard",
+    "log_transform": true,
+    "correlation_threshold": 0.95,
+    "excluded_features": {},
+    "float_dtype": "float32"
+  },
+  "cleaned_data_config_hash": "3dc98624552b4956",
+  "n_rows": 2522362,
+  "n_raw_features": 66,
+  "n_model_features": 40,
+  "X_train_shape": [
+    2017889,
+    40
+  ],
+  "X_test_shape": [
+    504473,
+    40
+  ],
+  "dtype": "float32",
+  "target": {
+    "mode": "multiclass",
+    "rare_class_policy": "keep",
+    "n_rows": 2522362,
+    "n_classes": 15,
+    "counts_before": {
+      "BENIGN": 2096484,
+      "DoS Hulk": 172849,
+      "DDoS": 128016,
+      "PortScan": 90819,
+      "DoS GoldenEye": 10286,
+      "FTP-Patator": 5933,
+      "DoS slowloris": 5385,
+      "DoS Slowhttptest": 5228,
+      "SSH-Patator": 3219,
+      "Bot": 1953,
+      "Web Attack - Brute Force": 1470,
+      "Web Attack - XSS": 652,
+      "Infiltration": 36,
+      "Web Attack - Sql Injection": 21,
+      "Heartbleed": 11
+    },
+    "counts_after": {
+      "BENIGN": 2096484,
+      "DoS Hulk": 172849,
+      "DDoS": 128016,
+      "PortScan": 90819,
+      "DoS GoldenEye": 10286,
+      "FTP-Patator": 5933,
+      "DoS slowloris": 5385,
+      "DoS Slowhttptest": 5228,
+      "SSH-Patator": 3219,
+      "Bot": 1953,
+      "Web Attack - Brute Force": 1470,
+      "Web Attack - XSS": 652,
+      "Infiltration": 36,
+      "Web Attack - Sql Injection": 21,
+      "Heartbleed": 11
+    },
+    "merged_classes": [],
+    "classes_below_min_class_samples": [],
+    "min_class_samples_rule": 7
+  },
+  "split": {
+    "n_rows": 2522362,
+    "n_train": 2017889,
+    "n_test": 504473,
+    "test_fraction": 0.2,
+    "train_test_disjoint": true,
+    "covers_all_rows": true,
+    "classes_missing_from_test": [],
+    "classes_missing_from_train": [],
+    "classes_train_below_cv_folds": [],
+    "cv_folds": 5,
+    "test_size_setting": 0.2,
+    "random_seed": 42
+  },
+  "pipeline": {
+    "steps": [
+      "inf_to_nan",
+      "imputer",
+      "log",
+      "filter",
+      "scaler"
+    ],
+    "scaler_type": "StandardScaler",
+    "log_transform": true,
+    "imputer_strategy": "median",
+    "feature_filter": {
+      "n_features_in": 66,
+      "n_features_out": 40,
+      "correlation_threshold": 0.95,
+      "rows_used_for_correlation": 500000,
+      "constant_features": [
+        "Bwd PSH Flags"
+      ],
+      "correlated_features": {
+        "Fwd Packet Length Max": {
+          "kept_instead": "Total Length of Fwd Packets",
+          "correlation": 0.977244
+        },
+        "Bwd Packet Length Max": {
+          "kept_instead": "Total Length of Bwd Packets",
+          "correlation": 0.984887
+        },
+        "Bwd Packet Length Mean": {
+          "kept_instead": "Total Length of Bwd Packets",
+          "correlation": 0.97133
+        },
+        "Flow Packets/s": {
+          "kept_instead": "Flow Duration",
+          "correlation": -0.977714
+        },
+        "Flow IAT Mean": {
+          "kept_instead": "Flow Duration",
+          "correlation": 0.980584
+        },
+        "Flow IAT Max": {
+          "kept_instead": "Flow Duration",
+          "correlation": 0.994259
+        },
+        "Fwd IAT Mean": {
+          "kept_instead": "Fwd IAT Total",
+          "correlation": 0.994913
+        },
+        "Fwd IAT Max": {
+          "kept_instead": "Fwd IAT Total",
+          "correlation": 0.997369
+        },
+        "Bwd IAT Mean": {
+          "kept_instead": "Bwd IAT Total",
+          "correlation": 0.995201
+        },
+        "Bwd IAT Max": {
+          "kept_instead": "Bwd IAT Total",
+          "correlation": 0.997761
+        },
+        "Fwd Packets/s": {
+          "kept_instead": "Flow Duration",
+          "correlation": -0.969133
+        },
+        "Min Packet Length": {
+          "kept_instead": "Fwd Packet Length Min",
+          "correlation": 0.980255
+        },
+        "Packet Length Mean": {
+          "kept_instead": "Max Packet Length",
+          "correlation": 0.977634
+        },
+        "Packet Length Std": {
+          "kept_instead": "Max Packet Length",
+          "correlation": 0.970148
+        },
+        "Packet Length Variance": {
+          "kept_instead": "Max Packet Length",
+          "correlation": 0.970474
+        },
+        "ECE Flag Count": {
+          "kept_instead": "RST Flag Count",
+          "correlation": 1.0
+        },
+        "Average Packet Size": {
+          "kept_instead": "Max Packet Length",
+          "correlation": 0.968008
+        },
+        "Avg Fwd Segment Size": {
+          "kept_instead": "Fwd Packet Length Mean",
+          "correlation": 1.0
+        },
+        "Avg Bwd Segment Size": {
+          "kept_instead": "Total Length of Bwd Packets",
+          "correlation": 0.97133
+        },
+        "Subflow Fwd Bytes": {
+          "kept_instead": "Total Length of Fwd Packets",
+          "correlation": 1.0
+        },
+        "Subflow Bwd Bytes": {
+          "kept_instead": "Total Length of Bwd Packets",
+          "correlation": 1.0
+        },
+        "Active Max": {
+          "kept_instead": "Active Mean",
+          "correlation": 0.997783
+        },
+        "Active Min": {
+          "kept_instead": "Active Mean",
+          "correlation": 0.991447
+        },
+        "Idle Max": {
+          "kept_instead": "Idle Mean",
+          "correlation": 0.999953
+        },
+        "Idle Min": {
+          "kept_instead": "Idle Mean",
+          "correlation": 0.999721
+        }
+      },
+      "selected_features": [
+        "Destination Port",
+        "Flow Duration",
+        "Total Fwd Packets",
+        "Total Backward Packets",
+        "Total Length of Fwd Packets",
+        "Total Length of Bwd Packets",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Std",
+        "Flow Bytes/s",
+        "Flow IAT Std",
+        "Flow IAT Min",
+        "Fwd IAT Total",
+        "Fwd IAT Std",
+        "Fwd IAT Min",
+        "Bwd IAT Total",
+        "Bwd IAT Std",
+        "Bwd IAT Min",
+        "Fwd PSH Flags",
+        "Fwd URG Flags",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Bwd Packets/s",
+        "Max Packet Length",
+        "FIN Flag Count",
+        "RST Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "URG Flag Count",
+        "Down/Up Ratio",
+        "Init_Win_bytes_forward",
+        "Init_Win_bytes_backward",
+        "act_data_pkt_fwd",
+        "min_seg_size_forward",
+        "Active Mean",
+        "Active Std",
+        "Idle Mean",
+        "Idle Std"
+      ]
+    }
+  },
+  "class_codes": {
+    "BENIGN": 0,
+    "Bot": 1,
+    "DDoS": 2,
+    "DoS GoldenEye": 3,
+    "DoS Hulk": 4,
+    "DoS Slowhttptest": 5,
+    "DoS slowloris": 6,
+    "FTP-Patator": 7,
+    "Heartbleed": 8,
+    "Infiltration": 9,
+    "PortScan": 10,
+    "SSH-Patator": 11,
+    "Web Attack - Brute Force": 12,
+    "Web Attack - Sql Injection": 13,
+    "Web Attack - XSS": 14
+  },
+  "class_counts": [
+    {
+      "class_code": 0,
+      "class": "BENIGN",
+      "train": 1677187,
+      "test": 419297
+    },
+    {
+      "class_code": 1,
+      "class": "Bot",
+      "train": 1562,
+      "test": 391
+    },
+    {
+      "class_code": 2,
+      "class": "DDoS",
+      "train": 102413,
+      "test": 25603
+    },
+    {
+      "class_code": 3,
+      "class": "DoS GoldenEye",
+      "train": 8229,
+      "test": 2057
+    },
+    {
+      "class_code": 4,
+      "class": "DoS Hulk",
+      "train": 138279,
+      "test": 34570
+    },
+    {
+      "class_code": 5,
+      "class": "DoS Slowhttptest",
+      "train": 4182,
+      "test": 1046
+    },
+    {
+      "class_code": 6,
+      "class": "DoS slowloris",
+      "train": 4308,
+      "test": 1077
+    },
+    {
+      "class_code": 7,
+      "class": "FTP-Patator",
+      "train": 4746,
+      "test": 1187
+    },
+    {
+      "class_code": 8,
+      "class": "Heartbleed",
+      "train": 9,
+      "test": 2
+    },
+    {
+      "class_code": 9,
+      "class": "Infiltration",
+      "train": 29,
+      "test": 7
+    },
+    {
+      "class_code": 10,
+      "class": "PortScan",
+      "train": 72655,
+      "test": 18164
+    },
+    {
+      "class_code": 11,
+      "class": "SSH-Patator",
+      "train": 2575,
+      "test": 644
+    },
+    {
+      "class_code": 12,
+      "class": "Web Attack - Brute Force",
+      "train": 1176,
+      "test": 294
+    },
+    {
+      "class_code": 13,
+      "class": "Web Attack - Sql Injection",
+      "train": 17,
+      "test": 4
+    },
+    {
+      "class_code": 14,
+      "class": "Web Attack - XSS",
+      "train": 522,
+      "test": 130
+    }
+  ],
+  "n_sample_flows": 71,
+  "seconds": 46.7
+}

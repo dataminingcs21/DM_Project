@@ -260,8 +260,19 @@ def reliability_lines(label: str, reliability: Mapping[str, Any] | None) -> list
 # ---------------------------------------------------------------------------
 @st.cache_resource(show_spinner="Loading the models ...")
 def get_predictor() -> predictor_module.Predictor:
-    """The final-set predictor, loaded once per server process."""
-    return predictor_module.Predictor.load("final")
+    """The final-set predictor if its 11 models are present, otherwise the compact committed demo model.
+
+    A fresh clone has no trained models, so the full load fails cleanly; we then fall back to the single
+    small model committed under ``demo/`` so the detection page still works with no download. The store is
+    probed first so a clone goes straight to the demo model without logging 11 "model not found" errors.
+    """
+    store_has_models = settings.TRAINED_MODELS_DIR.is_dir() and any(settings.TRAINED_MODELS_DIR.glob("*.joblib"))
+    if store_has_models:
+        try:
+            return predictor_module.Predictor.load("final")
+        except (predictor_module.PredictorError, FileNotFoundError, ValueError):
+            pass
+    return predictor_module.Predictor.load_demo()
 
 
 @st.cache_data(show_spinner=False)
@@ -362,7 +373,7 @@ def render_findings(validation: validator.ValidationResult, show_rows: bool = Fa
             st.info(text)
 
 
-def render_prediction(prediction: predictor_module.FlowPrediction, reliability: Mapping[str, Any] | None = None) -> None:
+def render_prediction(prediction: predictor_module.FlowPrediction, reliability: Mapping[str, Any] | None = None, n_expected: int | None = None) -> None:
     """The answer for one flow: result, agreement, every model's vote, the tally and what the test set says about the class."""
     if not prediction.ok:
         st.error("The flow was not predicted: the input check found errors.")
@@ -372,7 +383,7 @@ def render_prediction(prediction: predictor_module.FlowPrediction, reliability: 
     headline = f"Predicted class: {prediction.label}"
     (st.success if benign else st.error)(headline + (" (benign traffic)" if benign else " (an attack class)"))
     a, b, c = st.columns(3)
-    a.metric("Models voting", f"{prediction.n_voters} of {len(model_params.MODEL_KEYS)}")
+    a.metric("Models voting", f"{prediction.n_voters} of {n_expected or len(model_params.MODEL_KEYS)}")
     b.metric("Votes for the result", f"{prediction.top_votes} of {prediction.n_voters}")
     c.metric("Agreement", agreement_short(prediction.top_votes, prediction.n_voters))
     st.caption(agreement_band(prediction.top_votes, prediction.n_voters).capitalize() + ".")
@@ -428,7 +439,10 @@ def render_batch_result(batch: predictor_module.BatchPrediction) -> None:
 def render_status(predictor: predictor_module.Predictor) -> None:
     """A short status for the sidebar."""
     loaded = len(predictor.models)
-    st.metric("Models loaded", f"{loaded} of {len(model_params.MODEL_KEYS)}")
+    st.metric("Models loaded", f"{loaded} of {len(predictor.expected_keys)}")
+    if getattr(predictor, "demo", False):
+        st.caption("Demonstration mode: one compact model committed to the repo drives the live predictions (no download needed).")
+        return
     tuned = sum(1 for k in predictor.models if predictor.versions.get(k) == "tuned")
     st.caption(f"{tuned} tuned and {loaded - tuned} baseline versions (the 'final set').")
     for key, why in predictor.not_loaded.items():
@@ -456,13 +470,21 @@ def model_panel_table(predictor: predictor_module.Predictor, scores: Mapping[str
 
 
 def render_models_panel(predictor: predictor_module.Predictor, scores: Mapping[str, Any] | None, reliability: Mapping[str, Any] | None) -> None:
-    st.markdown(
-        "**Which version of each model is used.** Each of the 11 models was tuned on a sample of the training rows. "
-        "The tuned version is used only where the tuning cross-validation showed an improvement larger than its fold-to-fold noise; "
-        "otherwise the baseline version is used. This rule was fixed before any tuned model was scored on the test set."
-    )
-    table = model_panel_table(predictor, scores)
-    st.dataframe(table, hide_index=True, width="stretch", height=35 * (len(table) + 1) + 3)  # tall enough to show every row
+    if getattr(predictor, "demo", False):
+        st.info(
+            "**Demonstration mode.** Live predictions on this page use a single compact model (~0.5 MB) "
+            "committed to the repository, so the app runs from a fresh clone with no download. The scores "
+            "below describe the full **11-model majority vote** evaluated in the project; that full system "
+            "and the dataset are optional downloads (see *Full artifacts* in the README)."
+        )
+    else:
+        st.markdown(
+            "**Which version of each model is used.** Each of the 11 models was tuned on a sample of the training rows. "
+            "The tuned version is used only where the tuning cross-validation showed an improvement larger than its fold-to-fold noise; "
+            "otherwise the baseline version is used. This rule was fixed before any tuned model was scored on the test set."
+        )
+        table = model_panel_table(predictor, scores)
+        st.dataframe(table, hide_index=True, width="stretch", height=35 * (len(table) + 1) + 3)  # tall enough to show every row
     votes = (scores or {}).get("votes", [])
     if votes:
         st.markdown("**The three majority votes on the test set**")

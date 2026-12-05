@@ -165,6 +165,8 @@ class Predictor:
         reasons: Mapping[str, str] | None = None,
         not_loaded: Mapping[str, str] | None = None,
         selection: str = "final",
+        expected_keys: tuple[str, ...] | None = None,
+        demo: bool = False,
     ) -> None:
         if not models:
             raise PredictorError("no model is available, so nothing can be predicted: " + "; ".join(f"{k}: {v}" for k, v in (not_loaded or {}).items()))
@@ -176,6 +178,10 @@ class Predictor:
         self.reasons = dict(reasons or {})
         self.not_loaded = dict(not_loaded or {})
         self.selection = selection
+        # The models the system expects to vote (all 11 normally; just the demo model in demo mode).
+        # Used for the "x of N" displays and the per-model table, so demo mode shows no phantom missing models.
+        self.expected_keys = tuple(expected_keys) if expected_keys is not None else tuple(model_params.MODEL_KEYS)
+        self.demo = demo
 
     # ------------------------------------------------------------------ build
     @classmethod
@@ -217,6 +223,34 @@ class Predictor:
         logger.info("Predictor ready (%s): %d of %d models loaded", selection, len(models), len(model_params.MODEL_KEYS))
         return cls(pipeline, codec, schema, models, versions, reasons, not_loaded, selection)
 
+    @classmethod
+    def load_demo(cls) -> "Predictor":
+        """Build a single-model predictor from the small committed bundle (no model store, no dataset, no freshness check).
+
+        Used when the full 11-model set is not present (a fresh clone): the compact model committed under
+        ``demo/`` stands in for the evaluated 11-model vote, so the detection page works end to end with no
+        download. The committed pipeline, label codec and feature schema must agree, exactly as in :meth:`load`.
+        """
+        try:
+            schema = feature_schema_module.load_feature_schema()
+            pipeline = load_joblib(settings.PIPELINE_FILE, hint="the committed demo bundle is incomplete")
+            codec = load_joblib(settings.LABEL_ENCODER_FILE, hint="the committed demo bundle is incomplete")
+            model = load_joblib(settings.DEMO_MODEL_FILE, hint="the compact demo model is missing")
+        except (FileNotFoundError, ValueError) as error:
+            raise PredictorError(str(error)) from error
+        if not isinstance(codec, LabelCodec):
+            raise PredictorError("label_encoder.joblib does not contain a LabelCodec")
+        names = [str(n) for n in pipeline.get_feature_names_out()]
+        if names != list(schema["model_feature_names"]):
+            raise PredictorError("the committed pipeline and feature_schema.json disagree about the model features")
+        if getattr(model, "n_classes_", codec.n_classes) != codec.n_classes:
+            raise PredictorError(f"the demo model was trained on {getattr(model, 'n_classes_', '?')} classes but the label codec has {codec.n_classes}")
+        key = "xgboost"
+        versions = {key: "baseline"}
+        reasons = {key: "compact demo model committed in the repo (a single-model stand-in for the evaluated 11-model system)"}
+        logger.info("Predictor ready (demo): 1 committed model")
+        return cls(pipeline, codec, schema, {key: model}, versions, reasons, not_loaded={}, selection="demo", expected_keys=(key,), demo=True)
+
     # ------------------------------------------------------------------ info
     @property
     def voters(self) -> list[str]:
@@ -229,7 +263,7 @@ class Predictor:
     def model_table(self) -> pd.DataFrame:
         """One line per model: version used, why, whether it is loaded, and how it was trained."""
         rows = []
-        for key in model_params.MODEL_KEYS:
+        for key in self.expected_keys:
             version = self.versions.get(key)
             row: dict[str, Any] = {
                 "key": key, "model": model_params.DISPLAY_NAMES[key], "version": version, "why": self.reasons.get(key),
@@ -268,7 +302,7 @@ class Predictor:
             raise PredictorError("every model failed while predicting: " + "; ".join(f"{k}: {v}" for k, v in failures.items()))
         result = voting.vote_labels(
             predictions, self.codec.n_classes, self.codec.benign_index,
-            expected_keys=list(model_params.MODEL_KEYS), missing={**self.not_loaded, **failures},
+            expected_keys=list(self.expected_keys), missing={**self.not_loaded, **failures},
         )
         return result, predictions
 

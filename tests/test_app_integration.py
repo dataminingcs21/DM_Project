@@ -684,21 +684,30 @@ class TestSingleFlow:
 
 
 class TestFailures:
-    def test_models_that_are_missing_show_a_help_message_instead_of_a_traceback(self, env, tmp_path, monkeypatch):
+    def test_missing_full_models_fall_back_to_the_committed_demo(self, env, predictor, tmp_path, monkeypatch):
+        # No 11-model store (as on a fresh clone), but the small demo model is committed: the page must
+        # run in demonstration mode with a single model and no error, never a wall of ModelStoreErrors.
+        import joblib as _joblib
+
+        demo_path = tmp_path / "demo_model.joblib"
+        _joblib.dump(predictor.models["xgboost"], demo_path)
         monkeypatch.setattr(settings, "TRAINED_MODELS_DIR", tmp_path / "t")
         monkeypatch.setattr(settings, "TUNED_MODELS_DIR", tmp_path / "u")
+        monkeypatch.setattr(settings, "DEMO_MODEL_FILE", demo_path)
+        app = start(env)
+        assert not app.exception and not app.error
+        assert metric_in_sidebar(app, "Models loaded") == "1 of 1"
+        assert any("Demonstration mode" in i.value for i in app.info)
+        assert app.text_input  # the single-flow form is still drawn
+
+    def test_a_broken_bundle_shows_a_graceful_notice_not_a_traceback(self, env, tmp_path, monkeypatch):
+        # If even the committed demo bundle cannot be loaded, the page shows one calm notice (a warning),
+        # not a traceback and not a stack of model errors.
+        monkeypatch.setattr(settings, "PIPELINE_FILE", tmp_path / "nothing.joblib")
+        monkeypatch.setattr(settings, "DEMO_MODEL_FILE", tmp_path / "also_nothing.joblib")
         app = start(env)
         assert not app.exception
-        assert any("could not be loaded" in e.value for e in app.error)
-        text = shown(app)
-        for step in ("04_preprocess", "05_train", "07_optimize"):
-            assert step in text
-        assert not app.text_input  # nothing else is drawn
-
-    def test_a_missing_preprocessed_folder_shows_the_same_message(self, env, tmp_path, monkeypatch):
-        monkeypatch.setattr(settings, "PIPELINE_FILE", tmp_path / "nothing.joblib")
-        app = start(env)
-        assert not app.exception and any("could not be loaded" in e.value for e in app.error)
+        assert any("unavailable" in w.value.lower() for w in app.warning)
 
     def test_one_damaged_model_is_reported_and_the_others_still_vote(self, env, tmp_path, monkeypatch):
         folders = {}

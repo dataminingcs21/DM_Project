@@ -40,7 +40,7 @@ import page_selection  # noqa: E402
 import page_stats  # noqa: E402
 import style  # noqa: E402
 import ui_components as ui  # noqa: E402
-from config import model_params, settings  # noqa: E402
+from config import settings  # noqa: E402
 from nids.prediction import predictor as predictor_module  # noqa: E402
 from nids.prediction import input_validator as validator  # noqa: E402
 
@@ -51,13 +51,10 @@ MISSING_CHOICES = {
 
 
 def show_load_failure(error: Exception) -> None:
-    st.error(f"The models could not be loaded: {error}")
-    st.markdown(
-        "Run these steps from the project folder, then reload the page:\n\n"
-        "1. `python scripts\\04_preprocess.py` (preprocessing, schema, example flows)\n"
-        "2. `python scripts\\05_train.py` (baseline models)\n"
-        "3. `python scripts\\07_optimize.py` (tuned models)\n"
-        "4. `python scripts\\06_evaluate.py --stage tuned` (optional: the quality panels)"
+    st.warning(
+        "The live predictor is unavailable because the committed demo model could not be loaded "
+        f"({error}). The analysis pages in the sidebar still work; to restore live detection, reinstall "
+        "the requirements or rebuild the preprocessing bundle with `python scripts\\04_preprocess.py`."
     )
 
 
@@ -80,7 +77,7 @@ def single_flow_tab(predictor: predictor_module.Predictor, samples, reliability,
         st.divider()
         if used_values != values or used_missing != missing:
             st.info("The fields or the missing-value setting changed after this result. Press **Predict** again to update it.")
-        ui.render_prediction(result, reliability)
+        ui.render_prediction(result, reliability, n_expected=len(predictor.expected_keys))
 
 
 def upload_tab(predictor: predictor_module.Predictor, samples, missing: str) -> None:
@@ -132,7 +129,7 @@ def header(predictor: predictor_module.Predictor, scores) -> None:
     final_vote = next((v for v in (scores or {}).get("votes", []) if "final" in str(v.get("key", ""))), None)
     style.kpi_row(
         [
-            ("Models loaded", f"{len(predictor.models)} / {len(model_params.MODEL_KEYS)}", "final set (tuned or baseline)", style.ACCENT),
+            ("Models loaded", f"{len(predictor.models)} / {len(predictor.expected_keys)}", "demo model" if getattr(predictor, "demo", False) else "final set (tuned or baseline)", style.ACCENT),
             ("Classes", f"{len(predictor.classes)}", "BENIGN + 14 attack types", None),
             ("Test macro F1", f"{final_vote['macro_f1']:.3f}" if final_vote else "n/a", "majority vote, held-out flows", None),
             ("Attacks detected", f"{final_vote['detection_rate']:.2%}" if final_vote else "n/a", f"false alarms {final_vote['false_alarm_rate']:.2%}" if final_vote else "", style.BENIGN),
@@ -151,6 +148,12 @@ def detection_page() -> None:
     samples = ui.get_samples() if settings.SAMPLE_FLOWS_FILE.is_file() else None
     reliability, scores = ui.get_reliability(), ui.get_model_scores()
     header(predictor, scores)
+    if getattr(predictor, "demo", False):
+        st.info(
+            ":material/science: **Demonstration mode.** Live predictions use a single compact model (~0.5 MB) "
+            "committed to the repository, so this page works from a fresh clone with no download. The headline "
+            "scores above describe the full 11-model system (an optional download; see *Full artifacts* in the README)."
+        )
 
     with st.sidebar:
         st.header(":material/monitor_heart: Status")

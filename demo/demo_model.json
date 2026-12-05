@@ -1,0 +1,13 @@
+{
+  "model": "xgboost",
+  "role": "compact demonstration model committed to the repository",
+  "purpose": "lets the detection page run from a fresh clone with no download; a single-model stand-in for the evaluated 11-model majority vote",
+  "pipeline": "data/preprocessed/preprocessing_pipeline.joblib (committed): 40 model features, signed log1p + standard scaling, fitted on the training split only",
+  "classes": 15,
+  "features": 40,
+  "trained_on": "full training split (stratified 80/20, seed 42), same features as the committed pipeline",
+  "params": {"n_estimators": 70, "max_depth": 6, "learning_rate": 0.3, "objective": "multi:softprob"},
+  "note": "This is NOT the evaluated system. The reported scores (reports/evaluation/, reports/v2/) describe the full 11-model vote and the v2 leak-free pipeline, distributed via the GitHub Release on tag v2.0.0.",
+  "sklearn": "1.8.0",
+  "xgboost": "3.1.3"
+}

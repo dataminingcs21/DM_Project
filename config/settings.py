@@ -39,6 +39,12 @@ MODELS_DIR = ARTIFACTS_DIR / "models"
 TRAINED_MODELS_DIR = MODELS_DIR / "trained"
 TUNED_MODELS_DIR = MODELS_DIR / "tuned"
 
+# Compact demo bundle committed to the repository, so the Streamlit app runs from a
+# fresh clone with no download. A single small model stands in for the full 11-model
+# system (which is an optional download); it is loaded only when the full set is absent.
+DEMO_DIR = PROJECT_ROOT / "demo"
+DEMO_MODEL_FILE = DEMO_DIR / "demo_model.joblib"
+
 # Generated reports
 REPORTS_DIR = PROJECT_ROOT / "reports"
 INSPECTION_REPORT_DIR = REPORTS_DIR / "inspection"

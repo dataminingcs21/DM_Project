@@ -35,8 +35,20 @@ Thumbs.db
 desktop.ini
 # --- Local inference assets, datasets, and runtime logs ------
 /artifacts/
-/data/
 /logs/
+
+# Datasets and generated arrays are not committed ...
+/data/*
+# ... except the small demo bundle below, so the Streamlit app runs from a fresh
+# clone with no download (the big X_*/y_* arrays and raw/cleaned data stay ignored).
+!/data/preprocessed/
+/data/preprocessed/*
+!/data/preprocessed/preprocessing_pipeline.joblib
+!/data/preprocessed/label_encoder.joblib
+!/data/preprocessed/feature_schema.json
+!/data/preprocessed/feature_names.json
+!/data/preprocessed/preprocessing_metadata.json
+!/data/preprocessed/sample_flows.parquet
 # --- Local leftovers of the legacy Django version (kept on branch legacy/django-main) ---
 /dataset/
 /cache/
