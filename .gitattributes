@@ -11,3 +11,4 @@
 /data/raw/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv filter=lfs diff=lfs merge=lfs -text
 /data/raw/Tuesday-WorkingHours.pcap_ISCX.csv filter=lfs diff=lfs merge=lfs -text
 /data/raw/Wednesday-workingHours.pcap_ISCX.csv filter=lfs diff=lfs merge=lfs -text
+dataset/*.csv filter=lfs diff=lfs merge=lfs -text
