@@ -26,6 +26,7 @@ import streamlit as st  # noqa: E402
 import capture_view  # noqa: E402
 import page_benchmark  # noqa: E402
 import page_eda  # noqa: E402
+import page_explain  # noqa: E402
 import page_quality  # noqa: E402
 import page_stats  # noqa: E402
 import style  # noqa: E402
@@ -179,6 +180,7 @@ def main() -> None:
             st.Page(page_eda.render, title="2. Exploratory analysis", icon=":material/insights:", url_path="eda"),
             st.Page(page_stats.render, title="3. Statistical tests", icon=":material/functions:", url_path="statistics"),
             st.Page(page_benchmark.render, title="4. Benchmark & batch inference", icon=":material/leaderboard:", url_path="benchmark"),
+            st.Page(page_explain.render, title="5. Explainability (SHAP)", icon=":material/lightbulb:", url_path="explain"),
         ],
     }
     st.navigation(pages).run()

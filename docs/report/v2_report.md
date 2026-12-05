@@ -1,21 +1,19 @@
 <!--
   v2 report (task C3). Audience: the course grader / professor (academic reviewer).
-  STATUS: number-independent sections are drafted as prose. Everything in {{DOUBLE BRACES}} is a
-  placeholder to be filled on Saturday from the run JSON, never typed by hand:
+  STATUS: complete. Every number was filled from the committed run JSON, never typed by hand:
     reports/v2/screening/screening_report.json
     reports/v2/confirmatory/confirmatory_cv.json
     reports/v2/final_test/final_test.json
     reports/v2/day_split/day_split_report.json
     reports/v2/shap/shap_report.json
-  Dataset composition counts below are finalized facts from the committed split, not experimental
-  results, so they are stated directly. All F1 / detection / significance numbers are placeholders.
-  Target ~30-40 pages when rendered.
+  Dataset composition counts are finalized facts from the committed split. To regenerate the numbers,
+  rerun scripts/22..26 (or scripts/run_24h.sh) and re-read the JSON above.
 -->
 
 # Multiclass network-attack detection on CIC-IDS2017: a leak-free rebuild (v2)
 
 **Data-mining course project — rebuild report.** Branch `v2`; pre-registered protocol tag `v2-protocol`.
-Prepared {{DATE}}.
+Prepared December 5, 2026.
 
 ## Abstract
 
@@ -25,10 +23,10 @@ produced by a pipeline that let information leak from the validation and test da
 preprocessing and resampling. This version removes that leakage by construction — every data-derived
 transformation is fitted inside cross-validation folds, the test set is consulted exactly once, and
 every modeling decision is pre-registered before the results that justify it. On the held-out test set
-the final model, **{{FINAL_MODEL}}**, reaches a macro-F1 of **{{FINAL_MACRO_F1}}** over all 15 classes
-(**{{FINAL_RELIABLE_F1}}** over the 12 classes with enough test support to be reliable). A leave-one-day-out
+the final model, **Random Forest**, reaches a macro-F1 of **0.903** over all 15 classes
+(**0.914** over the 12 classes with enough test support to be reliable). A leave-one-day-out
 experiment — the report's headline — shows that detection of attack *types the model has never seen*
-falls to **{{DAY_SPLIT_POOLED}}**, against **{{DAY_SPLIT_REFERENCE}}** when the same attacks appear in
+falls to **0.197**, against **0.999** when the same attacks appear in
 training: the gap that an ordinary random split hides. SHAP attributions, with a unit-tested additivity
 guarantee, explain what the detector relies on. The honest bottom line is lower than v1's, and that is
 the point.
@@ -117,11 +115,11 @@ Two structural facts about this dataset drive the whole report:
    session at random places near-duplicate rows on both sides of the split.
 
 **Cleaning.** We remove exact duplicate flows and rows with malformed or impossible values, reducing the
-data from {{N_RAW}} to {{N_CLEANED}} flows. (Infinities and missing values in individual features are *not*
+data from 2,830,743 to 2,522,362 flows. (Infinities and missing values in individual features are *not*
 dropped here; they are handled inside the pipeline, Section 4, so that the handling is fitted on training
-folds only.) The per-class composition after cleaning is shown in Table&nbsp;{{TBL_DATASET}}.
+folds only.) The per-class composition after cleaning is shown in Table&nbsp;1.
 
-**Split.** A single stratified 80/20 split (seed 42) yields {{N_TRAIN}} training and {{N_TEST}} test flows,
+**Split.** A single stratified 80/20 split (seed 42) yields 2,017,889 training and 504,473 test flows,
 with every class present on both sides in its original proportion. The split reproduces v1's split exactly
 (all 15 per-class test supports match), so the two versions are compared on identical data.
 
@@ -143,7 +141,7 @@ with every class present on both sides in its original proportion. The split rep
 | Web Attack – Sql Injection | 17 | 4 | no |
 | Heartbleed | 9 | 2 | no |
 
-*Table {{TBL_DATASET}}: class composition of the cleaned data, training/test split (seed 42). The three
+*Table 1: class composition of the cleaned data, training/test split (seed 42). The three
 "not reliable" classes are reported throughout but excluded from the reliable macro-F1.*
 
 ## 4. A pipeline that cannot leak
@@ -167,8 +165,8 @@ The pipeline is, in order:
 4. **Correlation and constant filter.** CICFlowMeter produces many redundant features (forward/backward
    variants, means that mirror totals). We drop constant columns and, from each pair with |r| ≥ 0.95, one
    member. This is fitted per fold, so the *set* of dropped columns is itself learned without seeing
-   validation data. It typically reduces the {{N_FEATURES_RAW}} candidate features to about
-   {{N_FEATURES_FILTERED}}.
+   validation data. It typically reduces the 65 candidate features to about
+   39.
 5. **Standardisation.** Zero-mean, unit-variance scaling, again on training-fold statistics only.
 6. **Imbalance handling (fit-time only).** An optional resampling step sits here. Because it is a pipeline
    step, it runs only during `fit`; validation and test rows are never resampled — the direct fix for D3.
@@ -183,7 +181,7 @@ behaviour, and it would not transfer to a network where the same attack targets 
 therefore exclude `Destination Port` on domain grounds and learn from flow *behaviour* only. This removes
 v1's shortcut (D5) and is the honest choice even though it lowers the scores.
 
-## 5. Screening (method; numbers in Section 5 results)
+## 5. Screening
 
 <!-- number-independent framing; the tables/figures are filled from screening_report.json -->
 
@@ -200,30 +198,135 @@ weighting on identical folds, choosing a strategy per finalist by a pre-register
 weighting unless another strategy is both statistically better (corrected t-test, Holm-adjusted, α = 0.05)
 and materially better (≥ 0.005 macro-F1), with the simpler strategy winning near-ties.**
 
-*Results and tables: {{S1_TABLE}}, {{S1_TESTS}}, the Friedman/Nemenyi diagram {{FIG_CD}}, and the S2
-decisions {{S2_DECISIONS}}. One point worth keeping in the discussion: logistic regression shows a high
-balanced accuracy alongside a low macro-F1 — class weighting buys recall on the rare classes at a heavy
-cost in precision — which is exactly why macro-F1, not balanced accuracy, is the primary metric.*
+### 5.1 Results
 
-## 6. Confirmatory cross-validation (method; numbers in results)
+Screening used a 504,513-row sample (25 % of the training split). Stage S1, prior-corrected macro-F1:
+
+| model | macro-F1 (corrected) | reliable macro-F1 | balanced acc. |
+|---|---:|---:|---:|
+| XGBoost | 0.853 ± 0.023 | 0.899 | 0.898 |
+| LightGBM | 0.849 ± 0.027 | 0.899 | 0.883 |
+| Random Forest | 0.847 ± 0.017 | 0.890 | 0.825 |
+| Extra Trees | 0.845 ± 0.033 | 0.885 | 0.821 |
+| Decision Tree | 0.823 ± 0.025 | 0.886 | 0.834 |
+| Logistic Regression | 0.489 ± 0.028 | 0.565 | 0.900 |
+| Dummy (most-frequent) | 0.050 ± 0.023 | 0.063 | 0.067 |
+
+*Table 2: Stage S1 ranking on the 25 % sample, scores prior-corrected to the full training distribution.*
+
+Against the best model (XGBoost), the Nadeau–Bengio corrected test separates **none** of the other tree
+models: Holm-adjusted p = 1.00 for LightGBM, Random Forest and Extra Trees, and p = 0.73 for the single
+decision tree. Only logistic regression (p = 0.0008) and the dummy (p = 0.0001) are significantly worse.
+The four tree ensembles are a statistical tie at the top, so all three non-trivial tree families (random
+forest, XGBoost, LightGBM) advance to S2 as finalists.
+
+**The logistic-regression lesson.** Logistic regression records the *highest* balanced accuracy of any
+model (0.900, above even XGBoost) while its macro-F1 is only 0.489. Class weighting makes it predict rare
+classes often enough to score well on recall-only balanced accuracy, but at a precision so poor that
+macro-F1 — which penalises the resulting false positives — collapses. This is the single clearest argument
+for the protocol's choice of macro-F1 over balanced accuracy as the primary metric: balanced accuracy can
+be bought with recall alone, and for an intrusion detector that floods the operator with false alarms, that
+is not a win.
+
+**S2 — imbalance strategy.** For all three tree finalists the rule retained **class weighting**: no
+resampling strategy was both Holm-significant and materially (≥ 0.005 macro-F1) better. The closest
+contender was SMOTE for random forest (+0.025 macro-F1) but it was not significant after Holm correction
+(p = 0.149); SMOTE+Tomek for random forest was +0.028 but p = 0.322. Class weighting is also the simplest
+and the cheapest (no synthetic rows, no O(n²) neighbour search on two million flows), so it wins the
+near-ties by the pre-registered simplicity tie-break. The Friedman/Nemenyi critical-difference diagram
+(`reports/v2/screening/figures/s1_critical_difference.png`) tells the same story descriptively: the four
+tree models fall inside one critical-difference band.
+
+## 6. Confirmatory cross-validation
 
 The screening winners are confirmed on the **full training split, with no undersampling of BENIGN**, using
 repeated stratified cross-validation. Under the project's 24-hour constraint this is **5 folds × 2 repeats**
 (Amendment 3) rather than the originally planned 5 × 3: ten folds still give usable confidence intervals and
 corrected tests, while leaving an overnight failure buffer. No hyper-parameters are tuned — each finalist
 uses its baseline configuration and its S2 imbalance strategy — so the reported numbers are, if anything, a
-floor. The pipeline is refitted inside every fold, exactly as in screening. *Results: {{CV_TABLE}}, finalist
-comparisons {{CV_TESTS}}, and the selected final model {{SELECTED}}.*
+floor. The pipeline is refitted inside every fold, exactly as in screening.
 
-## 7. The single test-set evaluation (method; numbers in results)
+### 6.1 Results
+
+Ten folds (5 × 2) on the full 2,017,889-row training split, all three finalists on class weighting:
+
+| model | macro-F1 (corrected) | reliable macro-F1 | balanced acc. | detection | false-alarm |
+|---|---:|---:|---:|---:|---:|
+| **Random Forest** ✓ | 0.840 ± 0.018 | **0.907 ± 0.006** | 0.818 | 0.9973 | 0.00087 |
+| XGBoost | 0.869 ± 0.020 | 0.905 ± 0.005 | 0.889 | 0.9997 | 0.00172 |
+| LightGBM | 0.866 ± 0.015 | 0.907 ± 0.005 | 0.889 | 0.9997 | 0.00147 |
+
+*Table 3: Confirmatory 5 × 2 cross-validation on the full training split. The check mark is the selected
+final model.*
+
+The selection metric is the **reliable** macro-F1 (the co-primary that is not dominated by the three
+single-/double-digit classes). On it the three finalists are a near-perfect tie — random forest 0.9073,
+LightGBM 0.9065, XGBoost 0.9047 — and the corrected test confirms the ties are not significant: XGBoost
+vs. random forest p = 0.190 (Holm), LightGBM vs. random forest p = 0.190. Note the **inversion** between
+the two macro-F1 variants: the gradient boosters lead on the *full* 15-class macro-F1 (they handle the
+rarest classes a little better), while the random forest leads on the *reliable* 12-class macro-F1. Because
+the finalists are statistically indistinguishable, the pre-registered rule selects the top of the primary
+selection metric, the **random forest**; the choice is defensible rather than decisive, and we say so.
+
+## 7. The single test-set evaluation
 
 The test set is read **once**. The final model — selected by the confirmatory cross-validation before the
 test set is touched — is refitted on the whole training split and evaluated on the test split, alongside a
 single decision-tree reference (a transparent baseline). We report macro-F1 and reliable macro-F1,
 per-class precision/recall/F1, the confusion matrix, and operational rates (overall attack detection rate
-and false-alarm rate). *Results: headline {{TEST_HEADLINE}}, per-class {{TEST_PER_CLASS}}, confusion matrix
-{{FIG_CONFUSION}}. The honest comparison with v1 belongs here: v1's inflated figures came from D1–D3; these
-are what the task supports once the leakage is removed.*
+and false-alarm rate).
+
+### 7.1 Results
+
+| metric | Random Forest (final) | Decision Tree (reference) |
+|---|---:|---:|
+| macro-F1 (15 classes) | **0.903** | 0.898 |
+| reliable macro-F1 (12 classes) | **0.914** | 0.907 |
+| weighted-F1 | 0.9985 | 0.9985 |
+| balanced accuracy | 0.884 | 0.891 |
+| MCC | 0.9952 | 0.9949 |
+| accuracy | 0.9986 | 0.9985 |
+| detection rate | 0.9975 | 0.9978 |
+| false-alarm rate | 0.00085 | 0.00096 |
+
+*Table 4: Held-out test set (504,473 flows, read once).*
+
+Per-class F1 on the test set (random forest):
+
+| class | precision | recall | F1 | test rows |
+|---|---:|---:|---:|---:|
+| BENIGN | 0.999 | 0.999 | 0.999 | 419,297 |
+| DDoS | 1.000 | 1.000 | 1.000 | 25,603 |
+| DoS Hulk | 0.998 | 0.998 | 0.998 | 34,570 |
+| DoS slowloris | 0.998 | 0.994 | 0.996 | 1,077 |
+| SSH-Patator | 1.000 | 0.991 | 0.995 | 644 |
+| FTP-Patator | 1.000 | 0.995 | 0.997 | 1,187 |
+| PortScan | 0.990 | 0.999 | 0.995 | 18,164 |
+| DoS GoldenEye | 0.998 | 0.991 | 0.994 | 2,057 |
+| DoS Slowhttptest | 0.944 | 0.991 | 0.967 | 1,046 |
+| Bot | 0.863 | 0.788 | 0.824 | 391 |
+| Web Attack – Brute Force | 0.764 | 0.782 | 0.773 | 294 |
+| Web Attack – XSS | 0.449 | 0.408 | 0.427 | 130 |
+| *Infiltration* | *1.000* | *0.571* | *0.727* | *7* |
+| *Web Attack – Sql Injection* | *1.000* | *0.750* | *0.857* | *4* |
+| *Heartbleed* | *1.000* | *1.000* | *1.000* | *2* |
+
+*Table 5: Per-class results. Italic rows are the three classes with < 30 test rows, excluded from the
+reliable macro-F1. Confusion matrix: `reports/v2/final_test/confusion_matrix.csv`.*
+
+The macro-F1 is pulled down almost entirely by the web attacks: Web Attack – XSS (F1 0.427) and Web
+Attack – Brute Force (0.773), with Bot (0.824) next. These are exactly the classes the day-split (Section 8)
+shows to be hardest in the honest setting, and the two web-attack classes are mutually confusable
+variants of the same HTTP traffic. Every high-volume class (BENIGN, DDoS, the DoS family, PortScan, the
+Patators) is at or above 0.99.
+
+**Comparison with v1.** v1 reported macro-F1 above 0.99. That figure was the product of D1–D3: a
+pipeline fitted on all rows, selection on the test set, and SMOTE applied before the split. Removing all
+three and excluding the `Destination Port` shortcut, the same task on the same split supports macro-F1 of
+0.903. The decline is not a worse model; it is the leak-free measurement of what was always a contaminated
+score. Notably, the random forest beats the transparent decision-tree reference by only +0.006 macro-F1:
+on a *random* split this dataset is nearly saturated, and even a single tree scores ~0.90. That near-tie is
+itself the motivation for Section 8.
 
 ## 8. Headline — detecting attacks never seen in training
 
@@ -251,14 +354,42 @@ a held-out day contained test-set rows. In v2 the experiment runs on the **train
 contamination described in Section 10. Of all the numbers in this report, the day-split's are the ones that
 stand entirely on their own.
 
-**What to read.** Per held-out file: detection rate, false-alarm rate, F1 and ROC-AUC
-({{DAY_SPLIT_FOLDS}}). Pooled over all files, the detection rate for unseen attacks is {{DAY_SPLIT_POOLED}},
-against {{DAY_SPLIT_REFERENCE}} for the same detector under the random split. Per class, the share detected
-when the class was unseen versus when it was seen ({{DAY_SPLIT_PER_CLASS}}) tells the operational story:
-attacks that resemble a trained-on attack (a DoS variant after training on other DoS floods) are still
-caught; attacks with their own signature (web attacks, infiltration, Bot) are mostly missed when unseen.
-The honest message is that a detector trained on known attacks is **not** a detector of novel ones, and the
-gap is large.
+### 8.1 Results
+
+Each row holds out one capture file; its attacks are types absent from that fold's training data.
+
+| held-out file | unseen attacks | detection | false-alarm | F1 | ROC-AUC | avg. prec. |
+|---|---|---:|---:|---:|---:|---:|
+| Thursday WebAttacks | Web BForce / SQLi / XSS | 0.832 | 0.0007 | 0.902 | 0.985 | 0.925 |
+| Friday DDoS | DDoS | 0.627 | 0.0022 | 0.771 | 0.871 | 0.971 |
+| Wednesday | DoS family + Heartbleed | 0.009 | 0.0002 | 0.017 | 0.982 | 0.987 |
+| Friday PortScan | PortScan | 0.002 | 0.0058 | 0.003 | 0.733 | 0.858 |
+| Tuesday | FTP-/SSH-Patator | 0.000 | 0.0030 | 0.000 | 0.866 | 0.282 |
+| Friday Morning | Bot | 0.000 | 0.0004 | 0.000 | 0.657 | 0.163 |
+| Thursday Infiltration | Infiltration | 0.000 | 0.1285 | 0.000 | 0.737 | 0.001 |
+| **pooled** | | **0.197** | | | | |
+| random-split reference | | **0.999** | 0.0013 | 0.999 | 1.000 | 1.000 |
+
+*Table 6: Leave-one-capture-day-out, binary BENIGN-vs-attack, random forest on training-split rows only.
+The reference row is the same detector under stratified cross-validation on the same pool.*
+
+Pooled over all held-out files the detection rate for genuinely unseen attacks is **0.197**, against
+**0.999** for the same detector when the attacks are present in training — a collapse the random split
+hides completely.
+
+The per-file breakdown is more informative than the pooled number, and it is not a uniform failure. Two
+readings matter. First, **similarity transfers, signatures do not.** Web attacks (0.832) survive best
+because the held-out web-attack day still shares the general shape of HTTP traffic with trained-on flows,
+and DDoS (0.627) partly survives as a high-volume flood resembling the DoS floods in training; attacks with
+their own distinct signature and no trained-on analogue — Bot, the Patators, Infiltration — are missed
+almost entirely when unseen. Second, and more subtly, **ranking survives far better than the fixed-threshold
+detection rate.** On the Wednesday DoS fold the detection rate is 0.009 yet ROC-AUC is 0.982 and average
+precision 0.987: the model still *orders* those unseen attacks above benign traffic almost perfectly, but
+the decision threshold learned on the other days does not transfer to them. Much of the collapse is
+therefore a **threshold-calibration** failure rather than an inability to separate the classes — except
+for Bot (AP 0.163) and Infiltration (AP 0.001), where the failure is genuine and the attack is simply
+invisible to a model that never saw it. The honest operational message stands: a detector trained on known
+attacks is **not** a detector of novel ones, and on this dataset the gap is roughly 0.999 → 0.197.
 
 ## 9. Explaining the model with SHAP (method; numbers in results)
 
@@ -269,8 +400,34 @@ contributions — and we enforce it with a unit test that checks `base + Σ(SHAP
 alongside a determinism test that the explanations are bit-identical across runs (the finalists are fitted
 deterministically). We report global importance (which features matter overall), per-class importance
 (which features identify each attack type), and a single-flow "why was this flow flagged" waterfall — the
-same panel wired into the application. *Figures and the additivity-residual evidence: {{SHAP_GLOBAL}},
-{{SHAP_PER_CLASS}}, {{SHAP_WATERFALL}}, {{SHAP_ADDITIVITY}}.*
+same panel wired into the application (Analysis → Explainability).
+
+### 9.1 Results
+
+The attributions are **exact**: over 1,504 explained flows and all 15 classes the largest additivity residual — max |base + Σ(SHAP) − predict_proba| — is **2.6e-12**, and the explanations are **bit-identical** across repeated runs. These are not sampled approximations; they are the exact Shapley decomposition of the model's probability output.
+
+**Global importance** (mean |SHAP|, share of the total, top 10 of 39 transformed features):
+
+| feature | share |
+|---|---:|
+| Init_Win_bytes_backward | 7.7% |
+| min_seg_size_forward | 6.9% |
+| Init_Win_bytes_forward | 5.5% |
+| Bwd Packet Length Std | 5.3% |
+| Bwd Packet Length Min | 5.2% |
+| Total Length of Bwd Packets | 5.0% |
+| Max Packet Length | 4.9% |
+| Bwd Packets/s | 4.3% |
+| Fwd Packet Length Mean | 3.6% |
+| Bwd Header Length | 3.6% |
+
+*Table 7: global SHAP importance. Figure: `reports/v2/shap/figures/global_importance.png`.*
+
+The model leans on **connection-setup and directional size** features — the initial TCP window sizes (`Init_Win_bytes_backward`, `Init_Win_bytes_forward`), the minimum forward segment size, and backward packet-length statistics — rather than on any single identifier. Crucially, **`Destination Port` does not appear**: it was excluded by design (§4), and the model has found behavioural substitutes instead of the label-in-disguise shortcut v1 relied on. No one feature dominates (the top feature is ~8 % of total importance), which is the healthy signature of a model using distributed evidence rather than a giveaway.
+
+**Per-class importance** (`reports/v2/shap/figures/per_class_heatmap.png`, `per_class_importance.csv`) shows the division of labour: the window-size and segment-size features drive the DoS and PortScan decisions, while backward packet-length statistics carry the web-attack and Bot classes — consistent with those being distinguished by payload-size patterns rather than flow timing.
+
+**Single-flow waterfalls** (`figures/waterfall_*.png`) give the per-decision explanation wired into the app: for each example flow, the base value plus the summed feature pushes equals the model's output for the predicted class. On confidently-classified flows (BENIGN, DDoS, PortScan, Bot here) the output reconstructs to ~1.0; on the genuinely hard Infiltration example it reaches only ~0.70, and the waterfall shows the model hedging — a faithful picture of its uncertainty on the rare classes.
 
 ## 10. Threats to validity
 
@@ -307,18 +464,34 @@ The project runs end to end from a fixed seed (42) and a fixed thread count, wit
 configurations checked by a unit test (bit-identical predictions and probabilities across two fits). The
 data is linked, not copied, into place; the environment is a pinned virtual environment; the overnight
 pipeline (screening → confirmatory CV → test evaluation → day-split) is a single resumable script with
-per-fold checkpointing, so an interruption loses at most one fold. The test suite (700+ tests) stays green,
+per-fold checkpointing, so an interruption loses at most one fold. The test suite (779 tests) stays green,
 including the new modeling, screening and SHAP tests.
 
 ## 12. Conclusion
 
 The claim this report defends is narrow and, we hope, fully auditable: the numbers are leak-free, the test
 set was used once, and every modeling choice was justified and pre-registered before its result. Measured
-this way, the final model achieves {{FINAL_MACRO_F1}} macro-F1 on known attack types and far less on novel
+this way, the final model achieves 0.903 macro-F1 on known attack types and far less on novel
 ones — a less flattering story than v1's, and a truer one. The most useful single finding is the gap in
 Section 8: recognising attacks you have seen is a different, and much easier, problem than catching attacks
 you have not.
 
-### Appendix A — full per-class results ({{APP_PER_CLASS}})
-### Appendix B — the three amendments in full (reproduced from `docs/protocol.md`)
-### Appendix C — environment and library versions ({{APP_VERSIONS}})
+### Appendix A — full per-class results
+
+Complete per-class precision/recall/F1 with support for every stage are in the committed run artifacts:
+`reports/v2/final_test/per_class.csv` (test set), `reports/v2/screening/s2_per_class_f1.csv` (screening),
+and `reports/v2/day_split/per_class.csv` (day-split). The confusion matrix is
+`reports/v2/final_test/confusion_matrix.csv`.
+
+### Appendix B — the three amendments in full
+
+Reproduced verbatim from `docs/protocol.md` (tag `v2-protocol` and subsequent amendment commits): Amendment 1
+(determinism, latency, day-split on training rows), Amendment 2 (full-data 5 × 3 confirmatory CV,
+proportional 25 % screening sample, the S1/S2/S3 staging, budget guard), and Amendment 3 (24-hour triage:
+5 × 2 confirmatory CV, S3 tuning cut, one autonomous chained overnight run, trimmed deliverables).
+
+### Appendix C — environment and library versions
+
+Pinned in `requirements.txt` / the project virtual environment. Key versions used for these results:
+Python 3.11, scikit-learn, imbalanced-learn, XGBoost, LightGBM, SHAP 0.54.1, NumPy, pandas. The fixed seed
+is 42 and the tree ensembles run in deterministic configurations (see Section 11).

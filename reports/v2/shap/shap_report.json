@@ -1,0 +1,400 @@
+{
+  "generated_at": "2026-12-05T02:30:02",
+  "model": "random_forest",
+  "strategy": "class_weight",
+  "explained_rows": 1504,
+  "transformed_features": [
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Min",
+    "Fwd Packet Length Mean",
+    "Fwd Packet Length Std",
+    "Bwd Packet Length Min",
+    "Bwd Packet Length Std",
+    "Flow Bytes/s",
+    "Flow IAT Std",
+    "Flow IAT Min",
+    "Fwd IAT Total",
+    "Fwd IAT Std",
+    "Fwd IAT Min",
+    "Bwd IAT Total",
+    "Bwd IAT Std",
+    "Bwd IAT Min",
+    "Fwd PSH Flags",
+    "Fwd URG Flags",
+    "Fwd Header Length",
+    "Bwd Header Length",
+    "Bwd Packets/s",
+    "Max Packet Length",
+    "FIN Flag Count",
+    "RST Flag Count",
+    "PSH Flag Count",
+    "ACK Flag Count",
+    "URG Flag Count",
+    "Down/Up Ratio",
+    "Init_Win_bytes_forward",
+    "Init_Win_bytes_backward",
+    "act_data_pkt_fwd",
+    "min_seg_size_forward",
+    "Active Mean",
+    "Active Std",
+    "Idle Mean",
+    "Idle Std"
+  ],
+  "additivity_residual_max": 2.6212504389278024e-12,
+  "additivity_note": "max |base + sum(shap) - predict_proba| over 200 rows and all classes (probability space); margin-space models fall back to shap's internal check (0.0 = passed).",
+  "deterministic": true,
+  "global_top": [
+    {
+      "feature": "Init_Win_bytes_backward",
+      "mean_abs_shap": 0.012386194118972547,
+      "importance": 0.07656186561065557
+    },
+    {
+      "feature": "min_seg_size_forward",
+      "mean_abs_shap": 0.011144134430993291,
+      "importance": 0.06888441392549106
+    },
+    {
+      "feature": "Init_Win_bytes_forward",
+      "mean_abs_shap": 0.008834809707930661,
+      "importance": 0.05460995581509679
+    },
+    {
+      "feature": "Bwd Packet Length Std",
+      "mean_abs_shap": 0.008621026052657358,
+      "importance": 0.053288510718437265
+    },
+    {
+      "feature": "Bwd Packet Length Min",
+      "mean_abs_shap": 0.00838819231246674,
+      "importance": 0.05184931274084419
+    },
+    {
+      "feature": "Total Length of Bwd Packets",
+      "mean_abs_shap": 0.008058457064663396,
+      "importance": 0.049811144641189874
+    },
+    {
+      "feature": "Max Packet Length",
+      "mean_abs_shap": 0.007991104363873108,
+      "importance": 0.04939482237327692
+    },
+    {
+      "feature": "Bwd Packets/s",
+      "mean_abs_shap": 0.006927707386989848,
+      "importance": 0.04282172529011357
+    },
+    {
+      "feature": "Fwd Packet Length Mean",
+      "mean_abs_shap": 0.005821594396058173,
+      "importance": 0.035984590868637534
+    },
+    {
+      "feature": "Bwd Header Length",
+      "mean_abs_shap": 0.005766182923915797,
+      "importance": 0.035642080034179124
+    },
+    {
+      "feature": "Flow Duration",
+      "mean_abs_shap": 0.00548887448236284,
+      "importance": 0.03392797387445433
+    },
+    {
+      "feature": "Total Length of Fwd Packets",
+      "mean_abs_shap": 0.005476039037020781,
+      "importance": 0.03384863508548554
+    },
+    {
+      "feature": "Flow IAT Std",
+      "mean_abs_shap": 0.005451685222193,
+      "importance": 0.03369809865112631
+    },
+    {
+      "feature": "Fwd IAT Std",
+      "mean_abs_shap": 0.005411122257884337,
+      "importance": 0.03344736979992797
+    },
+    {
+      "feature": "Flow Bytes/s",
+      "mean_abs_shap": 0.004619671831199235,
+      "importance": 0.028555235814029543
+    },
+    {
+      "feature": "Fwd Packet Length Std",
+      "mean_abs_shap": 0.004611173733129919,
+      "importance": 0.028502707148962643
+    },
+    {
+      "feature": "Fwd Header Length",
+      "mean_abs_shap": 0.004585471196182432,
+      "importance": 0.028343833958317893
+    },
+    {
+      "feature": "Fwd IAT Total",
+      "mean_abs_shap": 0.004230483781773021,
+      "importance": 0.026149576508900332
+    },
+    {
+      "feature": "Total Backward Packets",
+      "mean_abs_shap": 0.0038473769455022832,
+      "importance": 0.023781506556875658
+    },
+    {
+      "feature": "Fwd IAT Min",
+      "mean_abs_shap": 0.0036221326197163318,
+      "importance": 0.022389220465220475
+    }
+  ],
+  "waterfalls": [
+    {
+      "true_class": "BENIGN",
+      "predicted_class": "BENIGN",
+      "base_value": 0.06651118635288382,
+      "output": 1.0000000000004376,
+      "top_features": [
+        {
+          "feature": "Init_Win_bytes_backward",
+          "shap_value": 0.06797519433252336
+        },
+        {
+          "feature": "Bwd Packet Length Min",
+          "shap_value": 0.06783093757854296
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "shap_value": 0.06283029410852975
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "shap_value": 0.06089422925133002
+        },
+        {
+          "feature": "min_seg_size_forward",
+          "shap_value": 0.05754819762832894
+        },
+        {
+          "feature": "Max Packet Length",
+          "shap_value": 0.05226465766390521
+        },
+        {
+          "feature": "Bwd Packet Length Std",
+          "shap_value": 0.04474290835576661
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "shap_value": 0.041926179134822286
+        }
+      ],
+      "figure": "figures\\waterfall_BENIGN.png"
+    },
+    {
+      "true_class": "DDoS",
+      "predicted_class": "DDoS",
+      "base_value": 0.06649728254306919,
+      "output": 1.0000000000002254,
+      "top_features": [
+        {
+          "feature": "min_seg_size_forward",
+          "shap_value": 0.14150187089612495
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "shap_value": 0.11227614680920675
+        },
+        {
+          "feature": "Bwd Packet Length Std",
+          "shap_value": 0.09339236101814741
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "shap_value": 0.08529230823900656
+        },
+        {
+          "feature": "Max Packet Length",
+          "shap_value": 0.07557942015521231
+        },
+        {
+          "feature": "Fwd Packet Length Std",
+          "shap_value": 0.0724223704227957
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "shap_value": 0.060105275003711746
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "shap_value": 0.05943256273754007
+        }
+      ],
+      "figure": "figures\\waterfall_DDoS.png"
+    },
+    {
+      "true_class": "PortScan",
+      "predicted_class": "PortScan",
+      "base_value": 0.06650303601571725,
+      "output": 1.0000000000002855,
+      "top_features": [
+        {
+          "feature": "Bwd Packet Length Min",
+          "shap_value": 0.1635247006658301
+        },
+        {
+          "feature": "min_seg_size_forward",
+          "shap_value": 0.062365875201022054
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "shap_value": 0.06202570823877456
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "shap_value": 0.06098634131844783
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "shap_value": 0.04299329882008579
+        },
+        {
+          "feature": "Bwd Packets/s",
+          "shap_value": 0.04125134504719709
+        },
+        {
+          "feature": "Bwd Header Length",
+          "shap_value": 0.04044611793996855
+        },
+        {
+          "feature": "Flow Duration",
+          "shap_value": 0.038002297983496185
+        }
+      ],
+      "figure": "figures\\waterfall_PortScan.png"
+    },
+    {
+      "true_class": "Bot",
+      "predicted_class": "Bot",
+      "base_value": 0.06646710235946263,
+      "output": 0.9998102503689358,
+      "top_features": [
+        {
+          "feature": "Bwd Packet Length Min",
+          "shap_value": 0.13119159762348948
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "shap_value": 0.1172459813448399
+        },
+        {
+          "feature": "min_seg_size_forward",
+          "shap_value": 0.10293903686668357
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "shap_value": 0.04883064319575268
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "shap_value": 0.043296700822830166
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "shap_value": 0.039700091987891775
+        },
+        {
+          "feature": "Bwd Packets/s",
+          "shap_value": 0.039522619941973564
+        },
+        {
+          "feature": "Flow Duration",
+          "shap_value": 0.036128353924412195
+        }
+      ],
+      "figure": "figures\\waterfall_Bot.png"
+    },
+    {
+      "true_class": "Infiltration",
+      "predicted_class": "Infiltration",
+      "base_value": 0.0675127991443668,
+      "output": 0.695000000000248,
+      "top_features": [
+        {
+          "feature": "min_seg_size_forward",
+          "shap_value": 0.08496437124863972
+        },
+        {
+          "feature": "Bwd Packet Length Min",
+          "shap_value": 0.0751765954485598
+        },
+        {
+          "feature": "Bwd Packets/s",
+          "shap_value": 0.046164627945556855
+        },
+        {
+          "feature": "Flow IAT Std",
+          "shap_value": 0.030711709761010876
+        },
+        {
+          "feature": "Flow Duration",
+          "shap_value": 0.029154807642105908
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "shap_value": 0.02902441268715944
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "shap_value": 0.02820465427477601
+        },
+        {
+          "feature": "Fwd IAT Total",
+          "shap_value": 0.02691056137701755
+        }
+      ],
+      "figure": "figures\\waterfall_Infiltration.png"
+    },
+    {
+      "true_class": "Web Attack - Brute Force",
+      "predicted_class": "Web Attack - Brute Force",
+      "base_value": 0.06636681243822229,
+      "output": 0.9900000000005663,
+      "top_features": [
+        {
+          "feature": "Init_Win_bytes_backward",
+          "shap_value": 0.19941015185812322
+        },
+        {
+          "feature": "Fwd IAT Std",
+          "shap_value": 0.11095569390669141
+        },
+        {
+          "feature": "Flow IAT Std",
+          "shap_value": 0.09441817228526486
+        },
+        {
+          "feature": "Bwd Packets/s",
+          "shap_value": 0.09270322799488614
+        },
+        {
+          "feature": "Flow Duration",
+          "shap_value": 0.06657188513506258
+        },
+        {
+          "feature": "Fwd IAT Total",
+          "shap_value": 0.06453075004714899
+        },
+        {
+          "feature": "Fwd IAT Min",
+          "shap_value": 0.040148083473209174
+        },
+        {
+          "feature": "min_seg_size_forward",
+          "shap_value": 0.0346070263128793
+        }
+      ],
+      "figure": "figures\\waterfall_Web_Attack_-_Brute_Force.png"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""The four analysis pages of the app (quality, EDA, statistics, benchmark) run headlessly without an exception.
+"""The five analysis pages of the app (quality, EDA, statistics, benchmark, SHAP) run headlessly without an exception.
 
 They read only small files committed in ``reports/``; when one is missing the page must say which script
 to run instead of crashing.  The detection page is covered by ``test_app_integration.py``.
@@ -14,7 +14,7 @@ streamlit_testing = pytest.importorskip("streamlit.testing.v1")
 AppTest = streamlit_testing.AppTest
 
 APP_DIR = Path(__file__).resolve().parents[1] / "app"
-PAGES = ["page_quality", "page_eda", "page_stats", "page_benchmark"]
+PAGES = ["page_quality", "page_eda", "page_stats", "page_benchmark", "page_explain"]
 
 
 def _run(module: str) -> AppTest:
