@@ -14,7 +14,8 @@ streamlit_testing = pytest.importorskip("streamlit.testing.v1")
 AppTest = streamlit_testing.AppTest
 
 APP_DIR = Path(__file__).resolve().parents[1] / "app"
-PAGES = ["page_quality", "page_eda", "page_stats", "page_benchmark", "page_explain"]
+PAGES = ["page_quality", "page_eda", "page_stats", "page_benchmark", "page_explain",
+         "page_daysplit", "page_evaluation", "page_selection", "page_pipeline"]
 
 
 def _run(module: str) -> AppTest:

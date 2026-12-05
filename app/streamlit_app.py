@@ -4,12 +4,17 @@ Start it from the project folder (virtual environment active)::
 
     streamlit run app\\streamlit_app.py
 
-Five pages (``st.navigation``):
+Three navigation groups:
 
 * **Detection** (default): composes the building blocks of ``ui_components.py``; the work is done by
   ``nids.prediction.predictor`` (input check, preprocessing, the 11 models, the majority vote).
-* **Analysis**: data quality, exploratory analysis, statistical tests, benchmark and batch inference
-  (``page_*.py``); they read small committed files in ``reports/`` and work without the trained models.
+* **Analysis**: data quality, exploratory analysis, statistical tests, benchmark and batch inference,
+  and SHAP explainability (``page_*.py``).
+* **Leak-free rebuild (v2)**: pipeline & features, model selection, test-set evaluation and the day-split
+  headline (``page_pipeline/selection/evaluation/daysplit.py``).
+
+All the Analysis and v2 pages read small committed files in ``reports/`` and work from a fresh clone,
+without the dataset and without the trained models of the detection page.
 
 Nothing is trained or tuned here, and nothing typed in the page is stored.
 """
@@ -25,9 +30,13 @@ import streamlit as st  # noqa: E402
 
 import capture_view  # noqa: E402
 import page_benchmark  # noqa: E402
+import page_daysplit  # noqa: E402
 import page_eda  # noqa: E402
+import page_evaluation  # noqa: E402
 import page_explain  # noqa: E402
+import page_pipeline  # noqa: E402
 import page_quality  # noqa: E402
+import page_selection  # noqa: E402
 import page_stats  # noqa: E402
 import style  # noqa: E402
 import ui_components as ui  # noqa: E402
@@ -181,6 +190,12 @@ def main() -> None:
             st.Page(page_stats.render, title="3. Statistical tests", icon=":material/functions:", url_path="statistics"),
             st.Page(page_benchmark.render, title="4. Benchmark & batch inference", icon=":material/leaderboard:", url_path="benchmark"),
             st.Page(page_explain.render, title="5. Explainability (SHAP)", icon=":material/lightbulb:", url_path="explain"),
+        ],
+        "Leak-free rebuild (v2)": [
+            st.Page(page_pipeline.render, title="Pipeline & features", icon=":material/account_tree:", url_path="pipeline"),
+            st.Page(page_selection.render, title="Model selection", icon=":material/rule:", url_path="selection"),
+            st.Page(page_evaluation.render, title="Test-set evaluation", icon=":material/verified:", url_path="evaluation"),
+            st.Page(page_daysplit.render, title="Day-split generalisation", icon=":material/travel_explore:", url_path="daysplit"),
         ],
     }
     st.navigation(pages).run()
