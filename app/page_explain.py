@@ -17,6 +17,7 @@ from config import settings
 
 SHAP_DIR = settings.REPORTS_DIR / "v2" / "shap"
 FIG_DIR = SHAP_DIR / "figures"
+LIME_DIR = settings.REPORTS_DIR / "v2" / "lime"
 
 
 def _evidence(report: dict) -> None:
@@ -96,12 +97,44 @@ def _waterfall_section(report: dict) -> None:
     )
 
 
+def _lime_section() -> None:
+    report = D.read_json(str(LIME_DIR / "lime_report.json"))
+    if report is None:
+        st.info("LIME results not found. Regenerate with `python scripts\\27_lime_report.py`.")
+        return
+    rho = report.get("shap_lime_spearman_mean")
+    rho_med = report.get("shap_lime_spearman_median")
+    style.kpi_row(
+        [
+            ("SHAP–LIME agreement", f"{rho_med:+.2f}" if rho_med is not None else "n/a",
+             f"median Spearman, {report.get('shap_lime_spearman_n', 0)} flows", style.MUTED),
+            ("Mean local fidelity", f"{report.get('mean_local_fidelity', float('nan')):.2f}", "LIME surrogate R²", style.ACCENT),
+            ("Reproducible", "yes" if report.get("deterministic") else "no", "fixed-seed LIME (to 1e-6)", style.BENIGN if report.get("deterministic") else style.WARN),
+            ("Flows explained", str(report.get("flows_explained", 0)), f"{report.get('num_samples', 0)} perturbations each", None),
+        ]
+    )
+    c1, c2 = st.columns(2)
+    ex = LIME_DIR / "figures" / "lime_example.png"
+    ag = LIME_DIR / "figures" / "agreement.png"
+    if ex.is_file():
+        c1.image(str(ex), caption="A single flow explained by LIME (local linear surrogate).", width="stretch")
+    if ag.is_file():
+        c2.image(str(ag), caption="Per-flow rank agreement between LIME and exact TreeSHAP.", width="stretch")
+    style.verdict(
+        False, "The two methods disagree — and that is informative",
+        "SHAP and LIME agree only weakly here. This is expected: the random forest classifies most flows with "
+        "near-certainty, so the probability surface is locally flat and LIME's local linear surrogate is poorly "
+        "conditioned — a documented LIME limitation. We therefore treat exact TreeSHAP as the primary explanation "
+        "and offer LIME as an independent, model-agnostic second opinion, reported honestly rather than tuned to agree.",
+    )
+
+
 def render() -> None:
-    st.title("Explainability (SHAP)")
+    st.title("Explainability (SHAP + LIME)")
     style.hero(
-        "Exact TreeSHAP over the v2 leak-free pipeline: which features the final model relies on, per class, "
-        "and the full reason any single flow was flagged.",
-        ["TreeSHAP", "additivity < 1e-6", "deterministic", "global · per-class · per-flow"],
+        "Two explanation methods over the v2 leak-free pipeline: exact TreeSHAP (global, per-class, per-flow) and "
+        "model-agnostic LIME, plus how well they agree.",
+        ["TreeSHAP", "LIME", "additivity < 1e-6", "deterministic", "SHAP–LIME agreement"],
     )
     report = D.read_json(str(SHAP_DIR / "shap_report.json"))
     if report is None:
@@ -112,6 +145,9 @@ def render() -> None:
     _global_section(report)
     st.divider()
     _waterfall_section(report)
+    st.divider()
+    st.subheader("C. A second opinion: LIME, and SHAP–LIME agreement")
+    _lime_section()
     st.markdown(
         "**How to read this.** Global importance (A) answers *what the model uses*; the per-class heatmap shows "
         "*which features identify each attack type*; the waterfall (B) answers *why this particular flow was "

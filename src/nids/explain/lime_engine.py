@@ -123,8 +123,17 @@ class LimeFlowExplainer:
                 best = name
         return best or description
 
-    def is_deterministic(self, x_row, num_features: int = 10) -> bool:
-        """True if explaining the same flow twice gives identical weights (fixed seed re-applied each call)."""
+    def is_deterministic(self, x_row, num_features: int = 10, atol: float = 1e-6) -> bool:
+        """True if explaining the same flow twice is reproducible to numerical precision (fixed seed re-applied).
+
+        LIME fits a local linear surrogate, so with a fixed seed the perturbations are identical but the
+        regression can differ in the last floating-point bits (multithreaded BLAS); reproducibility is
+        therefore checked to ``atol`` rather than bit-exactly. The selected feature *set* must still match.
+        """
         a = self.explain_flow(x_row, num_features=num_features)
         b = self.explain_flow(x_row, num_features=num_features)
-        return bool(a.weights.equals(b.weights) and a.intercept == b.intercept)
+        wa = a.weights.set_index("feature")["weight"].sort_index()
+        wb = b.weights.set_index("feature")["weight"].sort_index()
+        if list(wa.index) != list(wb.index):
+            return False
+        return bool(np.allclose(wa.values, wb.values, atol=atol) and abs(a.intercept - b.intercept) <= atol)

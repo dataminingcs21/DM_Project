@@ -28,8 +28,14 @@ pre-registers every modeling decision. See `docs/report/v2_report.md` for the fu
 - **TreeSHAP explainability** (`src/nids/explain/shap_engine.py`, `scripts/26_shap_report.py`) — exact
   global, per-class and single-flow attributions with a unit-tested additivity identity
   (`base + Σ(SHAP) = output`, residual < 1e-6) and a determinism check.
-- **SHAP app page** — a fifth Analysis page ("Explainability (SHAP)") showing global/per-class importance and
-  a "why this flow was flagged" waterfall, reading only committed artifacts.
+- **LIME explainability** (`src/nids/explain/lime_engine.py`, `scripts/27_lime_report.py`) — a model-agnostic
+  local linear surrogate over the full pipeline, with unit-tested local fidelity and fixed-seed
+  reproducibility, plus an honest SHAP-vs-LIME agreement study (weak on this near-saturated model, reported
+  as a limitation of LIME, not tuned to agree).
+- **Explainability app page** — an Analysis page ("Explainability (SHAP + LIME)") showing global/per-class
+  importance, a "why this flow was flagged" waterfall, and the LIME second opinion, reading only committed artifacts.
+- **Four more v2 Analysis pages** — "Leak-free rebuild (v2)" group: pipeline & features, model selection,
+  test-set evaluation (per-class + confusion matrix), and the day-split headline; ~10 app modules in total.
 - **Autonomous overnight chain** (`scripts/run_24h.sh`) — screening → confirmatory → final test → day-split,
   each independently resumable with per-fold checkpointing.
 - **Corrected statistics** — Nadeau–Bengio corrected resampled t-test with Holm correction for model

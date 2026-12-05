@@ -391,7 +391,7 @@ for Bot (AP 0.163) and Infiltration (AP 0.001), where the failure is genuine and
 invisible to a model that never saw it. The honest operational message stands: a detector trained on known
 attacks is **not** a detector of novel ones, and on this dataset the gap is roughly 0.999 → 0.197.
 
-## 9. Explaining the model with SHAP (method; numbers in results)
+## 9. Explaining the model with SHAP and LIME
 
 A detector that cannot explain itself is hard to trust and hard to debug. We attribute each prediction to
 its features with **TreeSHAP**, the exact Shapley-value method for tree ensembles. SHAP has an exact
@@ -428,6 +428,24 @@ The model leans on **connection-setup and directional size** features — the in
 **Per-class importance** (`reports/v2/shap/figures/per_class_heatmap.png`, `per_class_importance.csv`) shows the division of labour: the window-size and segment-size features drive the DoS and PortScan decisions, while backward packet-length statistics carry the web-attack and Bot classes — consistent with those being distinguished by payload-size patterns rather than flow timing.
 
 **Single-flow waterfalls** (`figures/waterfall_*.png`) give the per-decision explanation wired into the app: for each example flow, the base value plus the summed feature pushes equals the model's output for the predicted class. On confidently-classified flows (BENIGN, DDoS, PortScan, Bot here) the output reconstructs to ~1.0; on the genuinely hard Infiltration example it reaches only ~0.70, and the waterfall shows the model hedging — a faithful picture of its uncertainty on the rare classes.
+
+### 9.2 A second, model-agnostic opinion: LIME
+
+To avoid resting the explanations on a single method we also fit **LIME** (`scripts/27_lime_report.py`,
+`nids.explain.lime_engine`), a model-agnostic local linear surrogate, in the original feature space with the
+whole pipeline as a black box. It is unit-tested for local fidelity and is reproducible to numerical
+precision under a fixed seed (not bit-exact like TreeSHAP, because the surrogate is a least-squares fit).
+
+We measured agreement between LIME and exact TreeSHAP as the per-flow Spearman rank correlation of their
+feature attributions over the shared features (`reports/v2/lime/lime_report.json`). The agreement is **weak**
+(mean Spearman ≈ 0.02, median ≈ 0.06 over 20 flows), and we report that honestly rather than tuning it to
+look better. The reason is instructive and not a defect of either implementation: the random forest
+classifies the large majority of flows with near-certainty, so the local probability surface is flat and
+LIME's local linear surrogate is poorly conditioned there — a documented limitation of LIME on confident
+predictions. Where both are reliable they do point to the same *families* of features (e.g.
+`min_seg_size_forward` appears high in both). We therefore treat exact TreeSHAP as the primary explanation
+and present LIME as an independent cross-check, with its limitation stated. Having both — and being candid
+about where they diverge — is stronger evidence of a trustworthy model than either method alone.
 
 ## 10. Threats to validity
 

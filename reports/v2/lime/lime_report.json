@@ -1,0 +1,92 @@
+{
+  "generated_at": "2026-12-05T19:48:26",
+  "model": "random_forest",
+  "strategy": "class_weight",
+  "flows_explained": 20,
+  "num_samples": 1200,
+  "deterministic": true,
+  "shap_lime_spearman_mean": 0.021557788023172753,
+  "shap_lime_spearman_median": 0.05870445344129555,
+  "shap_lime_spearman_n": 20,
+  "mean_local_fidelity": 0.35836124858313084,
+  "examples": [
+    {
+      "true_class": "BENIGN",
+      "predicted_class": "BENIGN",
+      "local_fidelity": 0.3609399775586596,
+      "top_features": [
+        {
+          "feature": "Bwd Packet Length Std",
+          "weight": -0.014135175328740457
+        },
+        {
+          "feature": "Total Backward Packets",
+          "weight": 0.009957612325253218
+        },
+        {
+          "feature": "Total Fwd Packets",
+          "weight": 0.008775499671693216
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "weight": 0.008464392778968642
+        },
+        {
+          "feature": "min_seg_size_forward",
+          "weight": -0.00751788175542947
+        },
+        {
+          "feature": "Bwd Header Length",
+          "weight": 0.007462056592088238
+        },
+        {
+          "feature": "Bwd Packet Length Min",
+          "weight": 0.005974447319645133
+        },
+        {
+          "feature": "Bwd Packets/s",
+          "weight": 0.005774724921632484
+        }
+      ]
+    },
+    {
+      "true_class": "DDoS",
+      "predicted_class": "DDoS",
+      "local_fidelity": 0.3557825196076021,
+      "top_features": [
+        {
+          "feature": "Bwd Packet Length Std",
+          "weight": 0.014749230475860258
+        },
+        {
+          "feature": "Packet Length Std",
+          "weight": 0.014531787636543581
+        },
+        {
+          "feature": "Average Packet Size",
+          "weight": 0.012125978133696093
+        },
+        {
+          "feature": "Max Packet Length",
+          "weight": 0.012027915005222602
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "weight": 0.011483489266456712
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "weight": 0.010418765498001305
+        },
+        {
+          "feature": "Down/Up Ratio",
+          "weight": 0.01023902659788983
+        },
+        {
+          "feature": "Packet Length Mean",
+          "weight": 0.010004342949403746
+        }
+      ]
+    }
+  ]
+}
