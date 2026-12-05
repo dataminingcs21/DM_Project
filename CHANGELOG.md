@@ -36,6 +36,9 @@ pre-registers every modeling decision. See `docs/report/v2_report.md` for the fu
   importance, a "why this flow was flagged" waterfall, and the LIME second opinion, reading only committed artifacts.
 - **Four more v2 Analysis pages** — "Leak-free rebuild (v2)" group: pipeline & features, model selection,
   test-set evaluation (per-class + confusion matrix), and the day-split headline; ~10 app modules in total.
+- **Three executed v2 notebooks** (`notebooks/03..05_*_v2.ipynb`, built by `scripts/28_build_v2_notebooks.py`):
+  rebuild EDA, leak-free pipeline + model selection, and explainability + the day-split. Each reads only
+  committed `reports/v2/` artifacts, so they execute from a fresh clone.
 - **Autonomous overnight chain** (`scripts/run_24h.sh`) — screening → confirmatory → final test → day-split,
   each independently resumable with per-fold checkpointing.
 - **Corrected statistics** — Nadeau–Bengio corrected resampled t-test with Holm correction for model
