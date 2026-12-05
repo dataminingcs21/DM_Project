@@ -18,6 +18,7 @@ joblib==1.5.3          # model persistence
 mlxtend==0.25.0        # FP-Growth and association rules
 imbalanced-learn==0.14.2  # SMOTE / resampling inside imblearn Pipelines
 shap==0.54.1           # SHAP explanations (TreeExplainer) of the final model
+lime==0.2.0.1          # LIME explanations (model-agnostic, alongside SHAP) of the final model
 dpkt==1.9.8            # reading .pcap / .pcapng captures in the app
 reportlab==4.5.1       # the PDF report (scripts/18); 5.x needs Pillow 13, which Streamlit 1.52 refuses
 
