@@ -223,15 +223,28 @@ Streamlit prints a local address, normally <http://localhost:8501>. The sidebar 
 
 A missing value is refused by default; the sidebar can switch to "fill with the training median", and the page then says so. The app loads every model it can; a model that cannot be loaded is named on the page and the vote continues with the others.
 
-### Open the app from a clone (no dataset, no training)
+### Open the app from a clone (nothing to download)
 
-The trained models and fitted preprocessing artifacts are too large for the repository; they are distributed separately. **You do not need CIC-IDS2017, the preprocessing run or any training to run the application.**
+**The application runs straight from a clone — no dataset, no training, no extra download.** A compact demonstration model (about 0.5 MB, `demo\demo_model.joblib`) and the fitted preprocessing bundle (`data\preprocessed\`: the pipeline, the label encoder, the feature schema and 71 real example flows) are committed to the repository, so every page works out of the box:
 
-1. Download `DM_Project_Inference_Bundle.zip` from <https://drive.google.com/file/d/1nQbKxl84xnVSq0zpluSfuUBq-jJJ3HQ7/view?usp=sharing> (about 20 MB; 33 files, about 150 MB once extracted).
-2. Extract it **into the root of the cloned repository, keeping its folder structure**. It restores `artifacts\models\trained\`, `artifacts\models\tuned\`, `data\preprocessed\` and `reports\evaluation\`: the 11 selected model binaries (`.joblib`) and their metadata (`.json`), the fitted preprocessing pipeline, the label encoder, the feature schema, the preprocessing metadata, and optional sample flows and evaluation files.
-3. Install (see "Install") and run `streamlit run app\streamlit_app.py`.
+```powershell
+git clone https://github.com/dataminingcs21/DM_Project.git
+cd DM_Project
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+pip install -e .
+streamlit run app\streamlit_app.py
+```
 
-The training arrays (`X_train.npy`, `X_test.npy`, `y_train.npy`, `y_test.npy`) are not needed for inference. To reproduce training and evaluation from scratch, download the dataset and run the pipeline above.
+The detection page then runs in **demonstration mode**: live predictions (typed flow, uploaded CSV, packet capture) use the single committed model, and the page says so. The analysis and v2 pages read small committed files in `reports\`. The headline evaluation numbers shown in the app and the reports describe the **full eleven-model system**, an optional download (see *Full artifacts* below); when its trained models are restored under `artifacts\models\`, the detection page uses the full majority vote automatically instead of the demo model.
+
+## Full artifacts (optional)
+
+**None of these is needed to run the application.** The committed demo model and preprocessing bundle cover every page; the items below only reproduce the full system and the experiments from scratch, and they live outside the normal git history because of their size.
+
+- **Dataset — CIC-IDS2017, via Git LFS.** The eight raw flow-feature CSV files (844 MB) are tracked with Git LFS under `dataset\`; a normal clone fetches only small pointer files. Download the real CSVs with `git lfs install` then `git lfs pull`, or get them from the [official CIC page](https://www.unb.ca/cic/datasets/ids-2017.html) into `data\raw\`. The dataset is needed only to reproduce the pipeline (`scripts\03`–`07` and the experiments), never to run the app.
+- **Full trained models — GitHub release `v2.0.0`.** The trained model binaries and fitted artifacts are published as an asset on the release tagged [`v2.0.0`](https://github.com/dataminingcs21/DM_Project/releases/tag/v2.0.0) (the inference bundle is also mirrored at <https://drive.google.com/file/d/1nQbKxl84xnVSq0zpluSfuUBq-jJJ3HQ7/view?usp=sharing>). Extract them under `artifacts\models\`, keeping the folder structure, and the detection page switches from the demo model to the full eleven-model vote; otherwise rebuild them with `scripts\05_train.py` and `scripts\07_optimize.py`. The training arrays (`X_train.npy`, `X_test.npy`, …) are not needed for inference.
 
 ## Compare predictions with true labels
 
