@@ -1,0 +1,4430 @@
+ligne,classe_reelle,classe_predite,correct
+1,DoS Hulk,DoS Hulk,True
+2,SSH-Patator,SSH-Patator,True
+3,DoS GoldenEye,DoS GoldenEye,True
+4,DoS slowloris,DoS slowloris,True
+5,PortScan,PortScan,True
+6,DDoS,DDoS,True
+7,Web Attack - Brute Force,Web Attack - Brute Force,True
+8,DoS GoldenEye,DoS GoldenEye,True
+9,DoS Hulk,DoS Hulk,True
+10,PortScan,PortScan,True
+11,SSH-Patator,SSH-Patator,True
+12,FTP-Patator,FTP-Patator,True
+13,DoS Hulk,DoS Hulk,True
+14,Web Attack - Brute Force,Web Attack - Brute Force,True
+15,Web Attack - XSS,Web Attack - Brute Force,False
+16,DoS Slowhttptest,DoS Slowhttptest,True
+17,BENIGN,BENIGN,True
+18,DoS GoldenEye,DoS GoldenEye,True
+19,PortScan,PortScan,True
+20,DDoS,DDoS,True
+21,Bot,Bot,True
+22,PortScan,PortScan,True
+23,Bot,Bot,True
+24,DDoS,DDoS,True
+25,DDoS,DDoS,True
+26,DoS slowloris,DoS slowloris,True
+27,Bot,Bot,True
+28,BENIGN,BENIGN,True
+29,DoS slowloris,DoS slowloris,True
+30,DoS Hulk,DoS Hulk,True
+31,DoS GoldenEye,DoS GoldenEye,True
+32,PortScan,PortScan,True
+33,FTP-Patator,FTP-Patator,True
+34,Web Attack - XSS,Web Attack - Brute Force,False
+35,PortScan,PortScan,True
+36,Web Attack - XSS,Web Attack - XSS,True
+37,PortScan,PortScan,True
+38,DDoS,DDoS,True
+39,DoS Hulk,DoS Hulk,True
+40,PortScan,PortScan,True
+41,SSH-Patator,SSH-Patator,True
+42,Bot,Bot,True
+43,Bot,Bot,True
+44,Bot,Bot,True
+45,Web Attack - Brute Force,Web Attack - XSS,False
+46,DoS GoldenEye,DoS GoldenEye,True
+47,PortScan,PortScan,True
+48,Web Attack - Brute Force,Web Attack - XSS,False
+49,DoS GoldenEye,DoS GoldenEye,True
+50,Web Attack - Brute Force,Web Attack - Brute Force,True
+51,FTP-Patator,FTP-Patator,True
+52,PortScan,PortScan,True
+53,SSH-Patator,SSH-Patator,True
+54,Web Attack - Brute Force,Web Attack - Brute Force,True
+55,FTP-Patator,FTP-Patator,True
+56,BENIGN,BENIGN,True
+57,PortScan,PortScan,True
+58,PortScan,PortScan,True
+59,DoS slowloris,DoS slowloris,True
+60,SSH-Patator,SSH-Patator,True
+61,SSH-Patator,SSH-Patator,True
+62,Bot,Bot,True
+63,DDoS,DDoS,True
+64,DoS Slowhttptest,DoS Slowhttptest,True
+65,Web Attack - Brute Force,Web Attack - XSS,False
+66,DoS slowloris,DoS slowloris,True
+67,FTP-Patator,FTP-Patator,True
+68,Bot,Bot,True
+69,DoS Hulk,DoS Hulk,True
+70,SSH-Patator,SSH-Patator,True
+71,DoS Slowhttptest,DoS Slowhttptest,True
+72,DDoS,DDoS,True
+73,DoS Slowhttptest,DoS Slowhttptest,True
+74,DoS Hulk,DoS Hulk,True
+75,Bot,Bot,True
+76,DoS GoldenEye,DoS GoldenEye,True
+77,PortScan,PortScan,True
+78,DoS Hulk,DoS Hulk,True
+79,PortScan,PortScan,True
+80,SSH-Patator,SSH-Patator,True
+81,BENIGN,BENIGN,True
+82,FTP-Patator,FTP-Patator,True
+83,DoS Slowhttptest,DoS Slowhttptest,True
+84,PortScan,PortScan,True
+85,DoS Hulk,DoS Hulk,True
+86,DoS Hulk,DoS Hulk,True
+87,PortScan,PortScan,True
+88,BENIGN,BENIGN,True
+89,PortScan,PortScan,True
+90,DDoS,DDoS,True
+91,PortScan,PortScan,True
+92,DDoS,DDoS,True
+93,Web Attack - Brute Force,Web Attack - XSS,False
+94,Web Attack - Brute Force,Web Attack - Brute Force,True
+95,DDoS,DDoS,True
+96,DoS GoldenEye,DoS GoldenEye,True
+97,DDoS,DDoS,True
+98,Bot,Bot,True
+99,PortScan,PortScan,True
+100,FTP-Patator,FTP-Patator,True
+101,DoS Slowhttptest,DoS Slowhttptest,True
+102,DoS slowloris,DoS slowloris,True
+103,PortScan,PortScan,True
+104,DoS GoldenEye,DoS GoldenEye,True
+105,Bot,Bot,True
+106,SSH-Patator,SSH-Patator,True
+107,Bot,Bot,True
+108,BENIGN,BENIGN,True
+109,Bot,Bot,True
+110,DDoS,DDoS,True
+111,PortScan,PortScan,True
+112,DoS slowloris,DoS slowloris,True
+113,DDoS,DDoS,True
+114,PortScan,PortScan,True
+115,SSH-Patator,SSH-Patator,True
+116,DoS GoldenEye,DoS GoldenEye,True
+117,SSH-Patator,SSH-Patator,True
+118,Bot,Bot,True
+119,BENIGN,BENIGN,True
+120,Web Attack - Brute Force,Web Attack - Brute Force,True
+121,DoS Hulk,DoS Hulk,True
+122,FTP-Patator,FTP-Patator,True
+123,FTP-Patator,FTP-Patator,True
+124,BENIGN,BENIGN,True
+125,DoS slowloris,DoS slowloris,True
+126,DoS GoldenEye,DoS GoldenEye,True
+127,DoS Slowhttptest,DoS Slowhttptest,True
+128,DoS Slowhttptest,DoS Slowhttptest,True
+129,DDoS,DDoS,True
+130,Infiltration,Infiltration,True
+131,PortScan,PortScan,True
+132,PortScan,PortScan,True
+133,DDoS,DDoS,True
+134,PortScan,PortScan,True
+135,DoS Hulk,DoS Hulk,True
+136,DoS Slowhttptest,DoS Slowhttptest,True
+137,SSH-Patator,SSH-Patator,True
+138,BENIGN,BENIGN,True
+139,SSH-Patator,SSH-Patator,True
+140,SSH-Patator,SSH-Patator,True
+141,DoS slowloris,DoS slowloris,True
+142,DoS Slowhttptest,DoS Slowhttptest,True
+143,BENIGN,BENIGN,True
+144,BENIGN,BENIGN,True
+145,DDoS,DDoS,True
+146,PortScan,PortScan,True
+147,Web Attack - Brute Force,Web Attack - Brute Force,True
+148,PortScan,PortScan,True
+149,DoS Hulk,DoS Hulk,True
+150,DoS GoldenEye,DoS GoldenEye,True
+151,SSH-Patator,SSH-Patator,True
+152,DDoS,DDoS,True
+153,Bot,Bot,True
+154,DoS Slowhttptest,DoS Slowhttptest,True
+155,DoS Hulk,DoS Hulk,True
+156,DoS Hulk,DoS Hulk,True
+157,Bot,Bot,True
+158,DoS Slowhttptest,DoS Slowhttptest,True
+159,DoS Hulk,DoS Hulk,True
+160,DoS Hulk,DoS Hulk,True
+161,SSH-Patator,SSH-Patator,True
+162,Web Attack - Brute Force,Web Attack - Brute Force,True
+163,DoS Slowhttptest,DoS Slowhttptest,True
+164,SSH-Patator,SSH-Patator,True
+165,SSH-Patator,SSH-Patator,True
+166,DoS slowloris,DoS slowloris,True
+167,FTP-Patator,FTP-Patator,True
+168,PortScan,PortScan,True
+169,BENIGN,BENIGN,True
+170,SSH-Patator,SSH-Patator,True
+171,DoS slowloris,DoS slowloris,True
+172,DoS Slowhttptest,DoS Slowhttptest,True
+173,FTP-Patator,FTP-Patator,True
+174,Web Attack - Brute Force,Web Attack - XSS,False
+175,FTP-Patator,FTP-Patator,True
+176,DoS slowloris,DoS slowloris,True
+177,Heartbleed,Heartbleed,True
+178,FTP-Patator,FTP-Patator,True
+179,SSH-Patator,SSH-Patator,True
+180,Bot,Bot,True
+181,BENIGN,BENIGN,True
+182,DoS Slowhttptest,DoS Slowhttptest,True
+183,DoS slowloris,DoS slowloris,True
+184,DoS GoldenEye,DoS GoldenEye,True
+185,FTP-Patator,FTP-Patator,True
+186,FTP-Patator,FTP-Patator,True
+187,PortScan,PortScan,True
+188,DoS Hulk,DoS Hulk,True
+189,DDoS,DDoS,True
+190,DDoS,DDoS,True
+191,SSH-Patator,SSH-Patator,True
+192,PortScan,PortScan,True
+193,SSH-Patator,SSH-Patator,True
+194,DoS Slowhttptest,DoS Slowhttptest,True
+195,PortScan,PortScan,True
+196,Bot,Bot,True
+197,Bot,Bot,True
+198,Web Attack - XSS,Web Attack - Brute Force,False
+199,DoS slowloris,DoS slowloris,True
+200,DoS slowloris,DoS slowloris,True
+201,FTP-Patator,FTP-Patator,True
+202,Bot,Bot,True
+203,DDoS,DDoS,True
+204,SSH-Patator,SSH-Patator,True
+205,Web Attack - Brute Force,Web Attack - Brute Force,True
+206,DoS GoldenEye,DoS GoldenEye,True
+207,Web Attack - XSS,Web Attack - Brute Force,False
+208,DoS Slowhttptest,DoS Slowhttptest,True
+209,BENIGN,BENIGN,True
+210,DoS Slowhttptest,DoS Slowhttptest,True
+211,FTP-Patator,FTP-Patator,True
+212,BENIGN,BENIGN,True
+213,DoS Hulk,DoS Hulk,True
+214,Bot,Bot,True
+215,SSH-Patator,SSH-Patator,True
+216,DoS slowloris,DoS slowloris,True
+217,Web Attack - Brute Force,Web Attack - Brute Force,True
+218,DoS GoldenEye,DoS GoldenEye,True
+219,PortScan,PortScan,True
+220,DoS GoldenEye,DoS GoldenEye,True
+221,BENIGN,BENIGN,True
+222,DoS Hulk,DoS Hulk,True
+223,DDoS,DDoS,True
+224,DDoS,DDoS,True
+225,DoS slowloris,DoS slowloris,True
+226,DoS Hulk,DoS Hulk,True
+227,DoS slowloris,DoS slowloris,True
+228,SSH-Patator,SSH-Patator,True
+229,DoS Hulk,DoS Hulk,True
+230,DoS GoldenEye,DoS GoldenEye,True
+231,DoS Slowhttptest,DoS Slowhttptest,True
+232,DoS Slowhttptest,DoS Slowhttptest,True
+233,DoS slowloris,DoS slowloris,True
+234,SSH-Patator,SSH-Patator,True
+235,DDoS,DDoS,True
+236,DoS GoldenEye,DoS GoldenEye,True
+237,DDoS,DDoS,True
+238,Web Attack - Brute Force,Web Attack - Brute Force,True
+239,DoS GoldenEye,DoS GoldenEye,True
+240,BENIGN,BENIGN,True
+241,DoS GoldenEye,DoS GoldenEye,True
+242,FTP-Patator,FTP-Patator,True
+243,FTP-Patator,FTP-Patator,True
+244,DDoS,DDoS,True
+245,DoS Hulk,DoS Hulk,True
+246,BENIGN,BENIGN,True
+247,DDoS,DDoS,True
+248,SSH-Patator,SSH-Patator,True
+249,DoS Slowhttptest,DoS Slowhttptest,True
+250,Bot,Bot,True
+251,DoS slowloris,DoS slowloris,True
+252,FTP-Patator,FTP-Patator,True
+253,Bot,Bot,True
+254,DoS Hulk,DoS Hulk,True
+255,DoS GoldenEye,DoS GoldenEye,True
+256,BENIGN,BENIGN,True
+257,DDoS,DDoS,True
+258,Web Attack - XSS,Web Attack - XSS,True
+259,DoS GoldenEye,DoS GoldenEye,True
+260,DoS Hulk,DoS Hulk,True
+261,PortScan,PortScan,True
+262,DoS Slowhttptest,DoS Slowhttptest,True
+263,SSH-Patator,SSH-Patator,True
+264,BENIGN,Web Attack - Brute Force,False
+265,FTP-Patator,FTP-Patator,True
+266,PortScan,PortScan,True
+267,SSH-Patator,SSH-Patator,True
+268,DoS Hulk,DoS Hulk,True
+269,FTP-Patator,FTP-Patator,True
+270,Bot,Bot,True
+271,Web Attack - XSS,Web Attack - XSS,True
+272,DDoS,DDoS,True
+273,Bot,Bot,True
+274,BENIGN,BENIGN,True
+275,DDoS,DDoS,True
+276,DDoS,DDoS,True
+277,PortScan,PortScan,True
+278,DoS Hulk,DoS Hulk,True
+279,DDoS,DDoS,True
+280,Web Attack - XSS,Web Attack - XSS,True
+281,BENIGN,BENIGN,True
+282,DoS Slowhttptest,DoS Slowhttptest,True
+283,DDoS,DDoS,True
+284,PortScan,PortScan,True
+285,FTP-Patator,FTP-Patator,True
+286,DoS Hulk,DoS Hulk,True
+287,DoS Slowhttptest,DoS Slowhttptest,True
+288,Web Attack - Brute Force,Web Attack - Brute Force,True
+289,DoS Slowhttptest,DoS Slowhttptest,True
+290,DDoS,DDoS,True
+291,DoS Hulk,DoS Hulk,True
+292,SSH-Patator,SSH-Patator,True
+293,DoS slowloris,DoS slowloris,True
+294,PortScan,PortScan,True
+295,DoS Hulk,DoS Hulk,True
+296,Web Attack - Brute Force,Web Attack - Brute Force,True
+297,DoS GoldenEye,DoS GoldenEye,True
+298,SSH-Patator,SSH-Patator,True
+299,FTP-Patator,FTP-Patator,True
+300,Bot,Bot,True
+301,DoS Slowhttptest,DoS Slowhttptest,True
+302,DoS Hulk,DoS Hulk,True
+303,Web Attack - XSS,Web Attack - XSS,True
+304,PortScan,PortScan,True
+305,Web Attack - Brute Force,Web Attack - Brute Force,True
+306,DoS Slowhttptest,DoS Slowhttptest,True
+307,BENIGN,BENIGN,True
+308,Web Attack - XSS,Web Attack - XSS,True
+309,SSH-Patator,SSH-Patator,True
+310,Bot,Bot,True
+311,BENIGN,BENIGN,True
+312,DoS GoldenEye,DoS GoldenEye,True
+313,DoS Hulk,DoS Hulk,True
+314,SSH-Patator,SSH-Patator,True
+315,SSH-Patator,SSH-Patator,True
+316,Web Attack - Brute Force,Web Attack - Brute Force,True
+317,DDoS,DDoS,True
+318,DoS GoldenEye,DoS GoldenEye,True
+319,DDoS,DDoS,True
+320,FTP-Patator,FTP-Patator,True
+321,BENIGN,BENIGN,True
+322,Bot,Bot,True
+323,SSH-Patator,SSH-Patator,True
+324,DoS Slowhttptest,DoS Slowhttptest,True
+325,DoS GoldenEye,DoS GoldenEye,True
+326,PortScan,PortScan,True
+327,FTP-Patator,FTP-Patator,True
+328,BENIGN,BENIGN,True
+329,DoS Slowhttptest,DoS Slowhttptest,True
+330,FTP-Patator,FTP-Patator,True
+331,BENIGN,BENIGN,True
+332,DoS Hulk,DoS Hulk,True
+333,SSH-Patator,SSH-Patator,True
+334,DoS Slowhttptest,DoS Slowhttptest,True
+335,BENIGN,BENIGN,True
+336,Bot,Bot,True
+337,SSH-Patator,SSH-Patator,True
+338,DoS GoldenEye,DoS GoldenEye,True
+339,DoS GoldenEye,DoS GoldenEye,True
+340,DDoS,DDoS,True
+341,FTP-Patator,FTP-Patator,True
+342,SSH-Patator,SSH-Patator,True
+343,Bot,Bot,True
+344,DoS slowloris,DoS slowloris,True
+345,DoS GoldenEye,DoS GoldenEye,True
+346,DoS Hulk,DoS Hulk,True
+347,SSH-Patator,SSH-Patator,True
+348,BENIGN,BENIGN,True
+349,DoS slowloris,DoS slowloris,True
+350,Web Attack - Brute Force,Web Attack - Brute Force,True
+351,SSH-Patator,SSH-Patator,True
+352,FTP-Patator,FTP-Patator,True
+353,DDoS,DDoS,True
+354,DoS Hulk,DoS Hulk,True
+355,DoS slowloris,DoS slowloris,True
+356,Bot,Bot,True
+357,FTP-Patator,FTP-Patator,True
+358,Web Attack - XSS,Web Attack - XSS,True
+359,Bot,Bot,True
+360,DDoS,DDoS,True
+361,DDoS,DDoS,True
+362,Web Attack - XSS,Web Attack - Brute Force,False
+363,PortScan,PortScan,True
+364,BENIGN,BENIGN,True
+365,Bot,Bot,True
+366,DoS slowloris,DoS slowloris,True
+367,DoS slowloris,DoS slowloris,True
+368,BENIGN,BENIGN,True
+369,SSH-Patator,SSH-Patator,True
+370,FTP-Patator,FTP-Patator,True
+371,DoS GoldenEye,DoS GoldenEye,True
+372,DDoS,DDoS,True
+373,DoS slowloris,DoS slowloris,True
+374,DoS slowloris,DoS slowloris,True
+375,DoS GoldenEye,DoS GoldenEye,True
+376,SSH-Patator,SSH-Patator,True
+377,DoS Slowhttptest,DoS Slowhttptest,True
+378,DoS GoldenEye,DoS GoldenEye,True
+379,Web Attack - Brute Force,Web Attack - Brute Force,True
+380,SSH-Patator,SSH-Patator,True
+381,FTP-Patator,FTP-Patator,True
+382,DoS Hulk,DoS Hulk,True
+383,DoS slowloris,DoS slowloris,True
+384,DDoS,DDoS,True
+385,Web Attack - Brute Force,Web Attack - Brute Force,True
+386,BENIGN,BENIGN,True
+387,Bot,Bot,True
+388,DoS GoldenEye,DoS GoldenEye,True
+389,SSH-Patator,SSH-Patator,True
+390,DDoS,DDoS,True
+391,Bot,Bot,True
+392,DoS Slowhttptest,DoS Slowhttptest,True
+393,DoS Slowhttptest,DoS Slowhttptest,True
+394,DoS slowloris,DoS slowloris,True
+395,DoS Hulk,DoS Hulk,True
+396,Web Attack - Brute Force,Web Attack - XSS,False
+397,FTP-Patator,FTP-Patator,True
+398,BENIGN,BENIGN,True
+399,SSH-Patator,SSH-Patator,True
+400,DDoS,DDoS,True
+401,DoS GoldenEye,DoS GoldenEye,True
+402,Web Attack - Brute Force,Web Attack - XSS,False
+403,DoS Hulk,DoS Hulk,True
+404,Web Attack - Brute Force,Web Attack - Brute Force,True
+405,SSH-Patator,SSH-Patator,True
+406,PortScan,PortScan,True
+407,DoS Slowhttptest,DoS Slowhttptest,True
+408,DoS Hulk,DoS Hulk,True
+409,PortScan,PortScan,True
+410,PortScan,PortScan,True
+411,DoS GoldenEye,DoS GoldenEye,True
+412,DoS Slowhttptest,DoS Slowhttptest,True
+413,DoS Slowhttptest,DoS Slowhttptest,True
+414,DoS GoldenEye,DoS GoldenEye,True
+415,DDoS,DDoS,True
+416,DoS Hulk,DoS Hulk,True
+417,DoS Slowhttptest,DoS Slowhttptest,True
+418,Bot,Bot,True
+419,DDoS,DDoS,True
+420,DDoS,DDoS,True
+421,Bot,Bot,True
+422,SSH-Patator,SSH-Patator,True
+423,DoS slowloris,DoS slowloris,True
+424,DDoS,DDoS,True
+425,DDoS,DDoS,True
+426,DoS GoldenEye,DoS GoldenEye,True
+427,SSH-Patator,SSH-Patator,True
+428,Bot,Bot,True
+429,DDoS,DDoS,True
+430,FTP-Patator,FTP-Patator,True
+431,DoS GoldenEye,DoS GoldenEye,True
+432,DoS Hulk,DoS Hulk,True
+433,BENIGN,BENIGN,True
+434,DoS Slowhttptest,DoS Slowhttptest,True
+435,DoS slowloris,DoS slowloris,True
+436,Web Attack - XSS,Web Attack - Brute Force,False
+437,BENIGN,BENIGN,True
+438,Web Attack - Brute Force,Web Attack - Brute Force,True
+439,Web Attack - Brute Force,Web Attack - XSS,False
+440,DoS slowloris,DoS slowloris,True
+441,FTP-Patator,FTP-Patator,True
+442,DoS slowloris,DoS slowloris,True
+443,PortScan,PortScan,True
+444,FTP-Patator,FTP-Patator,True
+445,PortScan,PortScan,True
+446,DDoS,DDoS,True
+447,DoS GoldenEye,DoS GoldenEye,True
+448,DoS Slowhttptest,DoS Slowhttptest,True
+449,DoS slowloris,DoS slowloris,True
+450,BENIGN,BENIGN,True
+451,DoS GoldenEye,DoS GoldenEye,True
+452,PortScan,PortScan,True
+453,Bot,Bot,True
+454,DoS slowloris,DoS slowloris,True
+455,Web Attack - Brute Force,Web Attack - Brute Force,True
+456,DoS slowloris,DoS slowloris,True
+457,PortScan,PortScan,True
+458,PortScan,PortScan,True
+459,DoS slowloris,DoS slowloris,True
+460,DoS Hulk,DoS Hulk,True
+461,DoS GoldenEye,DoS GoldenEye,True
+462,BENIGN,BENIGN,True
+463,DoS GoldenEye,DoS GoldenEye,True
+464,DoS GoldenEye,DoS GoldenEye,True
+465,SSH-Patator,SSH-Patator,True
+466,SSH-Patator,SSH-Patator,True
+467,DDoS,DDoS,True
+468,DoS Hulk,DoS Hulk,True
+469,Bot,Bot,True
+470,DoS Hulk,DoS Hulk,True
+471,DDoS,DDoS,True
+472,DoS Hulk,DoS Hulk,True
+473,Bot,Bot,True
+474,FTP-Patator,FTP-Patator,True
+475,DoS GoldenEye,DoS GoldenEye,True
+476,DoS GoldenEye,DoS GoldenEye,True
+477,SSH-Patator,SSH-Patator,True
+478,DoS Slowhttptest,DoS Slowhttptest,True
+479,BENIGN,SSH-Patator,False
+480,BENIGN,BENIGN,True
+481,DoS Slowhttptest,DoS Slowhttptest,True
+482,DoS GoldenEye,DoS GoldenEye,True
+483,DoS Slowhttptest,DoS Slowhttptest,True
+484,BENIGN,BENIGN,True
+485,Web Attack - Brute Force,Web Attack - Brute Force,True
+486,DoS Slowhttptest,DoS Slowhttptest,True
+487,DoS Slowhttptest,DoS Slowhttptest,True
+488,DoS GoldenEye,DoS GoldenEye,True
+489,FTP-Patator,FTP-Patator,True
+490,DoS Hulk,DoS Hulk,True
+491,PortScan,PortScan,True
+492,DoS Hulk,DoS Hulk,True
+493,PortScan,PortScan,True
+494,DoS GoldenEye,DoS GoldenEye,True
+495,DoS Hulk,DoS Hulk,True
+496,DoS Hulk,DoS Hulk,True
+497,FTP-Patator,FTP-Patator,True
+498,SSH-Patator,SSH-Patator,True
+499,DoS Hulk,DoS Hulk,True
+500,Bot,Bot,True
+501,BENIGN,BENIGN,True
+502,Web Attack - Brute Force,Web Attack - XSS,False
+503,PortScan,PortScan,True
+504,DoS Hulk,DoS Hulk,True
+505,DDoS,DDoS,True
+506,DoS GoldenEye,DoS GoldenEye,True
+507,DoS Hulk,DoS Hulk,True
+508,DoS GoldenEye,DoS GoldenEye,True
+509,PortScan,PortScan,True
+510,FTP-Patator,FTP-Patator,True
+511,SSH-Patator,SSH-Patator,True
+512,DoS Hulk,BENIGN,False
+513,DDoS,DDoS,True
+514,Bot,Bot,True
+515,SSH-Patator,SSH-Patator,True
+516,DDoS,DDoS,True
+517,DoS slowloris,DoS slowloris,True
+518,DDoS,DDoS,True
+519,DoS Hulk,DoS Hulk,True
+520,Web Attack - Brute Force,Web Attack - Brute Force,True
+521,FTP-Patator,FTP-Patator,True
+522,FTP-Patator,FTP-Patator,True
+523,FTP-Patator,FTP-Patator,True
+524,SSH-Patator,SSH-Patator,True
+525,BENIGN,BENIGN,True
+526,DoS Slowhttptest,DoS Slowhttptest,True
+527,Bot,Bot,True
+528,Web Attack - Brute Force,Web Attack - Brute Force,True
+529,DoS Hulk,DoS Hulk,True
+530,Web Attack - Brute Force,Web Attack - Brute Force,True
+531,Bot,Bot,True
+532,Bot,Bot,True
+533,DoS slowloris,DoS slowloris,True
+534,FTP-Patator,FTP-Patator,True
+535,DoS Slowhttptest,DoS Slowhttptest,True
+536,Bot,Bot,True
+537,DoS Hulk,DoS Hulk,True
+538,Web Attack - Brute Force,Web Attack - Brute Force,True
+539,Bot,Bot,True
+540,Bot,Bot,True
+541,DoS Slowhttptest,DoS Slowhttptest,True
+542,DoS Hulk,DoS Hulk,True
+543,SSH-Patator,SSH-Patator,True
+544,DoS slowloris,DoS slowloris,True
+545,DoS Hulk,DoS Hulk,True
+546,DDoS,DDoS,True
+547,Bot,Bot,True
+548,Bot,Bot,True
+549,DoS Hulk,DoS Hulk,True
+550,DoS slowloris,DoS slowloris,True
+551,DoS slowloris,DoS slowloris,True
+552,DoS GoldenEye,DoS GoldenEye,True
+553,DoS slowloris,DoS slowloris,True
+554,BENIGN,BENIGN,True
+555,DoS GoldenEye,DoS GoldenEye,True
+556,PortScan,PortScan,True
+557,Bot,Bot,True
+558,DoS Slowhttptest,DoS Slowhttptest,True
+559,DDoS,DDoS,True
+560,DoS Hulk,DoS Hulk,True
+561,DDoS,DDoS,True
+562,DDoS,DDoS,True
+563,DoS slowloris,DoS slowloris,True
+564,DoS Hulk,DoS Hulk,True
+565,DoS slowloris,DoS slowloris,True
+566,PortScan,PortScan,True
+567,Bot,Bot,True
+568,Bot,Bot,True
+569,Web Attack - XSS,Web Attack - XSS,True
+570,Web Attack - XSS,Web Attack - Brute Force,False
+571,Web Attack - Brute Force,Web Attack - Brute Force,True
+572,FTP-Patator,FTP-Patator,True
+573,DoS slowloris,DoS slowloris,True
+574,DoS Slowhttptest,DoS Slowhttptest,True
+575,DoS Slowhttptest,DoS Slowhttptest,True
+576,DoS Slowhttptest,DoS Slowhttptest,True
+577,Bot,Bot,True
+578,DDoS,DDoS,True
+579,DoS slowloris,DoS slowloris,True
+580,Web Attack - Brute Force,Web Attack - Brute Force,True
+581,PortScan,PortScan,True
+582,DoS slowloris,DoS slowloris,True
+583,DoS GoldenEye,DoS GoldenEye,True
+584,BENIGN,BENIGN,True
+585,DoS Slowhttptest,DoS Slowhttptest,True
+586,DoS Slowhttptest,DoS Slowhttptest,True
+587,Bot,Bot,True
+588,BENIGN,BENIGN,True
+589,PortScan,PortScan,True
+590,DoS Slowhttptest,DoS Slowhttptest,True
+591,Web Attack - XSS,Web Attack - Brute Force,False
+592,DoS Hulk,DoS Hulk,True
+593,PortScan,PortScan,True
+594,PortScan,PortScan,True
+595,PortScan,PortScan,True
+596,SSH-Patator,SSH-Patator,True
+597,PortScan,PortScan,True
+598,DoS slowloris,DoS slowloris,True
+599,DDoS,DDoS,True
+600,DoS Slowhttptest,DoS Slowhttptest,True
+601,BENIGN,BENIGN,True
+602,BENIGN,BENIGN,True
+603,SSH-Patator,SSH-Patator,True
+604,DoS Hulk,DoS Hulk,True
+605,DoS GoldenEye,DoS GoldenEye,True
+606,DDoS,DDoS,True
+607,DoS Slowhttptest,DoS Slowhttptest,True
+608,DoS slowloris,DoS slowloris,True
+609,DoS Hulk,DoS Hulk,True
+610,DoS Hulk,DoS Hulk,True
+611,DoS Hulk,DoS Hulk,True
+612,PortScan,PortScan,True
+613,DoS GoldenEye,DoS GoldenEye,True
+614,DDoS,DDoS,True
+615,DoS slowloris,DoS slowloris,True
+616,Bot,Bot,True
+617,Bot,Bot,True
+618,DoS Slowhttptest,DoS Slowhttptest,True
+619,Bot,Bot,True
+620,FTP-Patator,FTP-Patator,True
+621,FTP-Patator,FTP-Patator,True
+622,DDoS,DDoS,True
+623,SSH-Patator,SSH-Patator,True
+624,DoS GoldenEye,DoS GoldenEye,True
+625,BENIGN,BENIGN,True
+626,DoS Hulk,DoS Hulk,True
+627,DoS Hulk,DoS Hulk,True
+628,DDoS,DDoS,True
+629,DoS slowloris,DoS slowloris,True
+630,DoS Hulk,DoS Hulk,True
+631,FTP-Patator,FTP-Patator,True
+632,PortScan,PortScan,True
+633,DoS Hulk,DoS Hulk,True
+634,FTP-Patator,FTP-Patator,True
+635,Bot,Bot,True
+636,BENIGN,BENIGN,True
+637,PortScan,PortScan,True
+638,SSH-Patator,SSH-Patator,True
+639,DoS slowloris,DoS slowloris,True
+640,Bot,Bot,True
+641,BENIGN,BENIGN,True
+642,DDoS,BENIGN,False
+643,Web Attack - Brute Force,Web Attack - Brute Force,True
+644,Bot,Bot,True
+645,SSH-Patator,SSH-Patator,True
+646,Web Attack - Brute Force,Web Attack - Brute Force,True
+647,SSH-Patator,SSH-Patator,True
+648,Bot,Bot,True
+649,Web Attack - XSS,Web Attack - Brute Force,False
+650,BENIGN,BENIGN,True
+651,BENIGN,BENIGN,True
+652,DoS GoldenEye,DoS GoldenEye,True
+653,DoS slowloris,DoS slowloris,True
+654,Bot,Bot,True
+655,FTP-Patator,FTP-Patator,True
+656,Web Attack - Sql Injection,Web Attack - Brute Force,False
+657,Web Attack - XSS,Web Attack - Brute Force,False
+658,DoS slowloris,DoS slowloris,True
+659,DoS Hulk,DoS Hulk,True
+660,Bot,Bot,True
+661,Web Attack - XSS,Web Attack - Brute Force,False
+662,DoS GoldenEye,DoS GoldenEye,True
+663,Bot,Bot,True
+664,Bot,Bot,True
+665,Web Attack - Brute Force,Web Attack - Brute Force,True
+666,FTP-Patator,FTP-Patator,True
+667,Bot,Bot,True
+668,Web Attack - Brute Force,Web Attack - Brute Force,True
+669,DoS slowloris,DoS slowloris,True
+670,FTP-Patator,FTP-Patator,True
+671,DDoS,DDoS,True
+672,DoS Slowhttptest,DoS Slowhttptest,True
+673,PortScan,PortScan,True
+674,DoS Slowhttptest,DoS Slowhttptest,True
+675,DoS slowloris,DoS slowloris,True
+676,PortScan,PortScan,True
+677,DoS Slowhttptest,DoS Slowhttptest,True
+678,DoS GoldenEye,DoS GoldenEye,True
+679,DoS Slowhttptest,DoS Slowhttptest,True
+680,BENIGN,BENIGN,True
+681,Web Attack - Brute Force,Web Attack - Brute Force,True
+682,SSH-Patator,SSH-Patator,True
+683,Web Attack - Brute Force,Web Attack - Brute Force,True
+684,Web Attack - Brute Force,Web Attack - Brute Force,True
+685,Infiltration,Infiltration,True
+686,DoS GoldenEye,DoS GoldenEye,True
+687,Web Attack - XSS,Web Attack - XSS,True
+688,BENIGN,BENIGN,True
+689,DoS Slowhttptest,DoS Slowhttptest,True
+690,PortScan,PortScan,True
+691,Web Attack - Brute Force,Web Attack - Brute Force,True
+692,BENIGN,BENIGN,True
+693,SSH-Patator,SSH-Patator,True
+694,DDoS,DDoS,True
+695,DoS slowloris,DoS slowloris,True
+696,DoS slowloris,DoS slowloris,True
+697,DoS GoldenEye,DoS GoldenEye,True
+698,PortScan,PortScan,True
+699,Web Attack - Brute Force,Web Attack - Brute Force,True
+700,Infiltration,Infiltration,True
+701,DoS Slowhttptest,DoS Slowhttptest,True
+702,BENIGN,BENIGN,True
+703,Bot,Bot,True
+704,DoS slowloris,DoS slowloris,True
+705,DoS slowloris,DoS slowloris,True
+706,SSH-Patator,SSH-Patator,True
+707,DoS slowloris,DoS slowloris,True
+708,DDoS,DDoS,True
+709,DoS slowloris,DoS slowloris,True
+710,Web Attack - Brute Force,Web Attack - Brute Force,True
+711,BENIGN,BENIGN,True
+712,DoS Slowhttptest,DoS Slowhttptest,True
+713,DoS Hulk,DoS Hulk,True
+714,DoS GoldenEye,DoS GoldenEye,True
+715,Web Attack - Brute Force,Web Attack - Brute Force,True
+716,BENIGN,BENIGN,True
+717,DoS slowloris,DoS slowloris,True
+718,DoS Slowhttptest,DoS Slowhttptest,True
+719,DoS GoldenEye,DoS GoldenEye,True
+720,DoS Hulk,DoS Hulk,True
+721,Web Attack - XSS,Web Attack - XSS,True
+722,SSH-Patator,SSH-Patator,True
+723,DoS Hulk,DoS Hulk,True
+724,BENIGN,BENIGN,True
+725,DoS Hulk,DoS Hulk,True
+726,DoS Slowhttptest,DoS Slowhttptest,True
+727,DoS slowloris,DoS slowloris,True
+728,DoS GoldenEye,DoS GoldenEye,True
+729,DoS Slowhttptest,DoS Slowhttptest,True
+730,DDoS,DDoS,True
+731,Bot,Bot,True
+732,Web Attack - XSS,Web Attack - Brute Force,False
+733,DoS slowloris,DoS slowloris,True
+734,DoS GoldenEye,DoS GoldenEye,True
+735,Bot,Bot,True
+736,DoS slowloris,DoS slowloris,True
+737,DoS Hulk,DoS Hulk,True
+738,Bot,Bot,True
+739,Web Attack - XSS,Web Attack - XSS,True
+740,Web Attack - XSS,Web Attack - Brute Force,False
+741,DoS Slowhttptest,DoS Slowhttptest,True
+742,DoS slowloris,DoS slowloris,True
+743,DoS slowloris,DoS slowloris,True
+744,DoS GoldenEye,DoS GoldenEye,True
+745,Web Attack - XSS,Web Attack - Brute Force,False
+746,BENIGN,BENIGN,True
+747,Web Attack - Sql Injection,DoS Hulk,False
+748,DoS GoldenEye,DoS GoldenEye,True
+749,DoS Slowhttptest,DoS Slowhttptest,True
+750,BENIGN,BENIGN,True
+751,Bot,Bot,True
+752,Web Attack - Brute Force,Web Attack - Brute Force,True
+753,Bot,Bot,True
+754,Web Attack - Brute Force,Web Attack - Brute Force,True
+755,SSH-Patator,SSH-Patator,True
+756,PortScan,PortScan,True
+757,DoS Hulk,DoS Hulk,True
+758,Web Attack - XSS,Web Attack - XSS,True
+759,DoS GoldenEye,DoS GoldenEye,True
+760,DoS Slowhttptest,DoS Slowhttptest,True
+761,DDoS,DDoS,True
+762,BENIGN,BENIGN,True
+763,DDoS,DDoS,True
+764,DoS GoldenEye,DoS GoldenEye,True
+765,DDoS,DDoS,True
+766,Bot,Bot,True
+767,Web Attack - Brute Force,Web Attack - Brute Force,True
+768,SSH-Patator,SSH-Patator,True
+769,DoS Hulk,DoS Hulk,True
+770,DoS Slowhttptest,DoS Slowhttptest,True
+771,DoS slowloris,DoS slowloris,True
+772,PortScan,PortScan,True
+773,DoS GoldenEye,DoS GoldenEye,True
+774,SSH-Patator,SSH-Patator,True
+775,DoS slowloris,DoS slowloris,True
+776,PortScan,PortScan,True
+777,DoS slowloris,DoS slowloris,True
+778,PortScan,PortScan,True
+779,DoS Slowhttptest,DoS Slowhttptest,True
+780,DDoS,DDoS,True
+781,PortScan,PortScan,True
+782,FTP-Patator,FTP-Patator,True
+783,Web Attack - Brute Force,Web Attack - Brute Force,True
+784,Bot,Bot,True
+785,BENIGN,BENIGN,True
+786,DDoS,DDoS,True
+787,PortScan,PortScan,True
+788,PortScan,PortScan,True
+789,SSH-Patator,SSH-Patator,True
+790,Web Attack - XSS,Web Attack - Brute Force,False
+791,DoS Hulk,DoS Hulk,True
+792,DoS Slowhttptest,DoS Slowhttptest,True
+793,FTP-Patator,FTP-Patator,True
+794,Bot,Bot,True
+795,DoS Slowhttptest,DoS Slowhttptest,True
+796,DoS slowloris,DoS slowloris,True
+797,DDoS,DDoS,True
+798,PortScan,PortScan,True
+799,DDoS,DDoS,True
+800,FTP-Patator,FTP-Patator,True
+801,Web Attack - XSS,Web Attack - Brute Force,False
+802,PortScan,PortScan,True
+803,SSH-Patator,SSH-Patator,True
+804,DoS Slowhttptest,DoS Slowhttptest,True
+805,FTP-Patator,FTP-Patator,True
+806,DoS Slowhttptest,DoS Slowhttptest,True
+807,DoS Slowhttptest,DoS Slowhttptest,True
+808,Bot,Bot,True
+809,DoS Slowhttptest,DoS Slowhttptest,True
+810,DoS Slowhttptest,DoS Slowhttptest,True
+811,DoS slowloris,DoS slowloris,True
+812,DoS Hulk,DoS Hulk,True
+813,DoS Slowhttptest,DoS Slowhttptest,True
+814,DoS Slowhttptest,DoS Slowhttptest,True
+815,BENIGN,BENIGN,True
+816,PortScan,PortScan,True
+817,DoS Hulk,DoS Hulk,True
+818,Web Attack - XSS,Web Attack - Brute Force,False
+819,DDoS,DDoS,True
+820,DoS Hulk,DoS Hulk,True
+821,FTP-Patator,FTP-Patator,True
+822,DoS GoldenEye,DoS GoldenEye,True
+823,BENIGN,BENIGN,True
+824,BENIGN,BENIGN,True
+825,FTP-Patator,FTP-Patator,True
+826,Bot,Bot,True
+827,PortScan,PortScan,True
+828,SSH-Patator,SSH-Patator,True
+829,DoS Hulk,DoS Hulk,True
+830,DoS slowloris,DoS slowloris,True
+831,DDoS,DDoS,True
+832,SSH-Patator,SSH-Patator,True
+833,PortScan,PortScan,True
+834,DDoS,DDoS,True
+835,DoS GoldenEye,DoS GoldenEye,True
+836,DoS Hulk,DoS Hulk,True
+837,DDoS,DDoS,True
+838,FTP-Patator,FTP-Patator,True
+839,Web Attack - Brute Force,Web Attack - Brute Force,True
+840,Web Attack - Brute Force,Web Attack - Brute Force,True
+841,DoS Slowhttptest,DoS Slowhttptest,True
+842,SSH-Patator,SSH-Patator,True
+843,DoS slowloris,DoS slowloris,True
+844,SSH-Patator,SSH-Patator,True
+845,Bot,Bot,True
+846,SSH-Patator,SSH-Patator,True
+847,Bot,Bot,True
+848,DoS slowloris,DoS slowloris,True
+849,DDoS,DDoS,True
+850,Bot,Bot,True
+851,BENIGN,BENIGN,True
+852,FTP-Patator,FTP-Patator,True
+853,FTP-Patator,FTP-Patator,True
+854,PortScan,PortScan,True
+855,DoS GoldenEye,DoS GoldenEye,True
+856,PortScan,PortScan,True
+857,DoS Slowhttptest,DoS Slowhttptest,True
+858,SSH-Patator,SSH-Patator,True
+859,DDoS,DDoS,True
+860,DDoS,DDoS,True
+861,DoS GoldenEye,DoS GoldenEye,True
+862,DoS Hulk,DoS Hulk,True
+863,SSH-Patator,SSH-Patator,True
+864,DoS Hulk,DoS Hulk,True
+865,Web Attack - Brute Force,Web Attack - Brute Force,True
+866,DoS GoldenEye,DoS GoldenEye,True
+867,SSH-Patator,SSH-Patator,True
+868,DoS Hulk,DoS Hulk,True
+869,BENIGN,BENIGN,True
+870,DoS Slowhttptest,DoS Slowhttptest,True
+871,FTP-Patator,FTP-Patator,True
+872,Web Attack - XSS,Web Attack - XSS,True
+873,SSH-Patator,SSH-Patator,True
+874,PortScan,PortScan,True
+875,SSH-Patator,SSH-Patator,True
+876,DDoS,DDoS,True
+877,SSH-Patator,SSH-Patator,True
+878,DDoS,DDoS,True
+879,DoS slowloris,DoS slowloris,True
+880,DDoS,DDoS,True
+881,Web Attack - Brute Force,Web Attack - Brute Force,True
+882,SSH-Patator,SSH-Patator,True
+883,BENIGN,BENIGN,True
+884,Web Attack - XSS,Web Attack - XSS,True
+885,DoS GoldenEye,DoS GoldenEye,True
+886,Web Attack - Brute Force,Web Attack - Brute Force,True
+887,DoS Slowhttptest,DoS Slowhttptest,True
+888,DoS Slowhttptest,DoS Slowhttptest,True
+889,Web Attack - Brute Force,Web Attack - Brute Force,True
+890,Bot,Bot,True
+891,DoS slowloris,DoS slowloris,True
+892,BENIGN,BENIGN,True
+893,FTP-Patator,FTP-Patator,True
+894,DDoS,DDoS,True
+895,FTP-Patator,FTP-Patator,True
+896,DoS slowloris,DoS slowloris,True
+897,PortScan,PortScan,True
+898,Web Attack - Brute Force,Web Attack - Brute Force,True
+899,PortScan,PortScan,True
+900,BENIGN,BENIGN,True
+901,DoS Hulk,DoS Hulk,True
+902,Web Attack - XSS,Web Attack - Brute Force,False
+903,BENIGN,BENIGN,True
+904,DoS slowloris,DoS slowloris,True
+905,FTP-Patator,FTP-Patator,True
+906,Bot,Bot,True
+907,DoS Hulk,DoS Hulk,True
+908,DoS slowloris,DoS slowloris,True
+909,BENIGN,BENIGN,True
+910,DoS Hulk,DoS Hulk,True
+911,DDoS,DDoS,True
+912,FTP-Patator,FTP-Patator,True
+913,DDoS,DDoS,True
+914,Bot,Bot,True
+915,Web Attack - Brute Force,Web Attack - Brute Force,True
+916,DoS Slowhttptest,DoS Slowhttptest,True
+917,FTP-Patator,FTP-Patator,True
+918,FTP-Patator,FTP-Patator,True
+919,FTP-Patator,FTP-Patator,True
+920,DoS slowloris,DoS slowloris,True
+921,DoS slowloris,DoS slowloris,True
+922,DoS GoldenEye,DoS GoldenEye,True
+923,FTP-Patator,FTP-Patator,True
+924,PortScan,PortScan,True
+925,Bot,Bot,True
+926,DoS Hulk,DoS Hulk,True
+927,PortScan,PortScan,True
+928,DoS GoldenEye,DoS GoldenEye,True
+929,SSH-Patator,SSH-Patator,True
+930,DoS Slowhttptest,DoS Slowhttptest,True
+931,SSH-Patator,SSH-Patator,True
+932,DoS GoldenEye,DoS GoldenEye,True
+933,Web Attack - Brute Force,Web Attack - Brute Force,True
+934,FTP-Patator,FTP-Patator,True
+935,SSH-Patator,SSH-Patator,True
+936,DoS Hulk,DoS Hulk,True
+937,DoS slowloris,DoS slowloris,True
+938,DoS slowloris,DoS slowloris,True
+939,Web Attack - Brute Force,Web Attack - Brute Force,True
+940,DoS Hulk,DoS Hulk,True
+941,Bot,Bot,True
+942,PortScan,PortScan,True
+943,Web Attack - Brute Force,Web Attack - Brute Force,True
+944,SSH-Patator,SSH-Patator,True
+945,DoS Slowhttptest,DoS Slowhttptest,True
+946,DoS Slowhttptest,DoS Slowhttptest,True
+947,Web Attack - XSS,Web Attack - Brute Force,False
+948,DoS GoldenEye,DoS GoldenEye,True
+949,DoS GoldenEye,DoS GoldenEye,True
+950,Web Attack - Brute Force,Web Attack - Brute Force,True
+951,BENIGN,BENIGN,True
+952,PortScan,PortScan,True
+953,DoS GoldenEye,DoS GoldenEye,True
+954,FTP-Patator,FTP-Patator,True
+955,Bot,Bot,True
+956,FTP-Patator,FTP-Patator,True
+957,FTP-Patator,FTP-Patator,True
+958,Bot,Bot,True
+959,Web Attack - Brute Force,Web Attack - Brute Force,True
+960,FTP-Patator,FTP-Patator,True
+961,DDoS,DDoS,True
+962,SSH-Patator,SSH-Patator,True
+963,PortScan,PortScan,True
+964,SSH-Patator,SSH-Patator,True
+965,DoS GoldenEye,DoS GoldenEye,True
+966,PortScan,PortScan,True
+967,DoS Hulk,DoS Hulk,True
+968,BENIGN,BENIGN,True
+969,Bot,Bot,True
+970,DoS Slowhttptest,DoS Slowhttptest,True
+971,DDoS,DDoS,True
+972,DoS Slowhttptest,DoS Slowhttptest,True
+973,BENIGN,BENIGN,True
+974,BENIGN,BENIGN,True
+975,DDoS,DDoS,True
+976,DoS slowloris,DoS slowloris,True
+977,DoS Slowhttptest,DoS Slowhttptest,True
+978,PortScan,PortScan,True
+979,Bot,Bot,True
+980,Web Attack - Brute Force,Web Attack - Brute Force,True
+981,PortScan,PortScan,True
+982,DoS Slowhttptest,DoS Slowhttptest,True
+983,DDoS,DDoS,True
+984,DoS GoldenEye,DoS GoldenEye,True
+985,DoS Hulk,DoS Hulk,True
+986,DoS Hulk,DoS Hulk,True
+987,DoS slowloris,DoS slowloris,True
+988,Web Attack - Brute Force,Web Attack - XSS,False
+989,DoS Slowhttptest,DoS Slowhttptest,True
+990,SSH-Patator,SSH-Patator,True
+991,DoS GoldenEye,DoS GoldenEye,True
+992,DoS Hulk,DoS Hulk,True
+993,Bot,Bot,True
+994,Bot,Bot,True
+995,DoS Hulk,DoS Hulk,True
+996,Bot,Bot,True
+997,Web Attack - Brute Force,Web Attack - Brute Force,True
+998,FTP-Patator,FTP-Patator,True
+999,DoS Hulk,DoS Hulk,True
+1000,BENIGN,BENIGN,True
+1001,DoS Slowhttptest,DoS Slowhttptest,True
+1002,DoS Slowhttptest,DoS Slowhttptest,True
+1003,DoS GoldenEye,DoS GoldenEye,True
+1004,DoS Slowhttptest,DoS Slowhttptest,True
+1005,SSH-Patator,SSH-Patator,True
+1006,DDoS,DDoS,True
+1007,Bot,Bot,True
+1008,Bot,Bot,True
+1009,DoS slowloris,DoS slowloris,True
+1010,PortScan,PortScan,True
+1011,Bot,Bot,True
+1012,BENIGN,BENIGN,True
+1013,PortScan,PortScan,True
+1014,DDoS,DDoS,True
+1015,DDoS,DDoS,True
+1016,Web Attack - Brute Force,Web Attack - Brute Force,True
+1017,SSH-Patator,SSH-Patator,True
+1018,FTP-Patator,FTP-Patator,True
+1019,DoS Hulk,DoS Hulk,True
+1020,DoS Hulk,DoS Hulk,True
+1021,Web Attack - XSS,Web Attack - Brute Force,False
+1022,Bot,Bot,True
+1023,Bot,Bot,True
+1024,DoS GoldenEye,DoS GoldenEye,True
+1025,DDoS,DDoS,True
+1026,BENIGN,BENIGN,True
+1027,Web Attack - Brute Force,Web Attack - Brute Force,True
+1028,DoS Hulk,DoS Hulk,True
+1029,BENIGN,BENIGN,True
+1030,DoS GoldenEye,DoS GoldenEye,True
+1031,DoS slowloris,DoS slowloris,True
+1032,Web Attack - XSS,Web Attack - Brute Force,False
+1033,SSH-Patator,SSH-Patator,True
+1034,DoS GoldenEye,DoS GoldenEye,True
+1035,DoS GoldenEye,DoS GoldenEye,True
+1036,DoS Hulk,DoS Hulk,True
+1037,DoS Slowhttptest,DoS Slowhttptest,True
+1038,BENIGN,BENIGN,True
+1039,DDoS,DDoS,True
+1040,PortScan,PortScan,True
+1041,DoS GoldenEye,DoS GoldenEye,True
+1042,SSH-Patator,SSH-Patator,True
+1043,PortScan,PortScan,True
+1044,DoS GoldenEye,DoS GoldenEye,True
+1045,PortScan,PortScan,True
+1046,FTP-Patator,FTP-Patator,True
+1047,PortScan,PortScan,True
+1048,DoS slowloris,DoS slowloris,True
+1049,BENIGN,BENIGN,True
+1050,FTP-Patator,FTP-Patator,True
+1051,DoS Hulk,DoS Hulk,True
+1052,SSH-Patator,SSH-Patator,True
+1053,Bot,Bot,True
+1054,DDoS,DDoS,True
+1055,DoS Slowhttptest,DoS Slowhttptest,True
+1056,Web Attack - Brute Force,Web Attack - XSS,False
+1057,BENIGN,BENIGN,True
+1058,DoS Hulk,DoS Hulk,True
+1059,DDoS,DDoS,True
+1060,DDoS,DDoS,True
+1061,FTP-Patator,FTP-Patator,True
+1062,PortScan,PortScan,True
+1063,DoS slowloris,DoS slowloris,True
+1064,PortScan,PortScan,True
+1065,FTP-Patator,FTP-Patator,True
+1066,FTP-Patator,FTP-Patator,True
+1067,DoS Hulk,DoS Hulk,True
+1068,SSH-Patator,SSH-Patator,True
+1069,DDoS,DDoS,True
+1070,Bot,Bot,True
+1071,DoS Slowhttptest,DoS Slowhttptest,True
+1072,DoS Hulk,DoS Hulk,True
+1073,DoS GoldenEye,DoS GoldenEye,True
+1074,BENIGN,BENIGN,True
+1075,FTP-Patator,FTP-Patator,True
+1076,DoS GoldenEye,DoS GoldenEye,True
+1077,DDoS,DDoS,True
+1078,DoS Hulk,DoS Hulk,True
+1079,DoS Slowhttptest,DoS Slowhttptest,True
+1080,FTP-Patator,FTP-Patator,True
+1081,DDoS,DDoS,True
+1082,DoS Hulk,DoS Hulk,True
+1083,BENIGN,BENIGN,True
+1084,SSH-Patator,SSH-Patator,True
+1085,DoS slowloris,DoS slowloris,True
+1086,FTP-Patator,FTP-Patator,True
+1087,DDoS,DDoS,True
+1088,Bot,Bot,True
+1089,DoS Slowhttptest,DoS Slowhttptest,True
+1090,DoS slowloris,DoS slowloris,True
+1091,DDoS,DDoS,True
+1092,DoS Hulk,DoS Hulk,True
+1093,PortScan,PortScan,True
+1094,DoS GoldenEye,DoS GoldenEye,True
+1095,DoS Hulk,DoS Hulk,True
+1096,PortScan,PortScan,True
+1097,Bot,Bot,True
+1098,Bot,Bot,True
+1099,DoS GoldenEye,DoS GoldenEye,True
+1100,DoS Slowhttptest,DoS Slowhttptest,True
+1101,PortScan,PortScan,True
+1102,DoS Hulk,DoS Hulk,True
+1103,FTP-Patator,FTP-Patator,True
+1104,Web Attack - Brute Force,Web Attack - Brute Force,True
+1105,DoS Slowhttptest,DoS Slowhttptest,True
+1106,Bot,Bot,True
+1107,Bot,Bot,True
+1108,DoS GoldenEye,DoS GoldenEye,True
+1109,DDoS,DDoS,True
+1110,BENIGN,BENIGN,True
+1111,BENIGN,BENIGN,True
+1112,DoS slowloris,DoS slowloris,True
+1113,PortScan,PortScan,True
+1114,Web Attack - Brute Force,Web Attack - Brute Force,True
+1115,DoS Slowhttptest,DoS Slowhttptest,True
+1116,DoS GoldenEye,DoS GoldenEye,True
+1117,FTP-Patator,FTP-Patator,True
+1118,DoS Hulk,DoS Hulk,True
+1119,FTP-Patator,FTP-Patator,True
+1120,Bot,Bot,True
+1121,Bot,Bot,True
+1122,DoS Hulk,DoS Hulk,True
+1123,Web Attack - Brute Force,Web Attack - Brute Force,True
+1124,DDoS,DDoS,True
+1125,PortScan,PortScan,True
+1126,SSH-Patator,SSH-Patator,True
+1127,Bot,Bot,True
+1128,DoS slowloris,DoS slowloris,True
+1129,Bot,Bot,True
+1130,Web Attack - Brute Force,Web Attack - Brute Force,True
+1131,DoS Slowhttptest,DoS Slowhttptest,True
+1132,FTP-Patator,FTP-Patator,True
+1133,DDoS,DDoS,True
+1134,Web Attack - Brute Force,Web Attack - Brute Force,True
+1135,Bot,Bot,True
+1136,SSH-Patator,SSH-Patator,True
+1137,SSH-Patator,SSH-Patator,True
+1138,FTP-Patator,FTP-Patator,True
+1139,DoS GoldenEye,DoS GoldenEye,True
+1140,DoS Hulk,DoS Hulk,True
+1141,Bot,Bot,True
+1142,DoS Hulk,DoS Hulk,True
+1143,DDoS,DDoS,True
+1144,Web Attack - Brute Force,Web Attack - Brute Force,True
+1145,Web Attack - XSS,Web Attack - XSS,True
+1146,BENIGN,BENIGN,True
+1147,DoS Slowhttptest,DoS Slowhttptest,True
+1148,Web Attack - Brute Force,Web Attack - Brute Force,True
+1149,BENIGN,BENIGN,True
+1150,DoS slowloris,DoS slowloris,True
+1151,DoS GoldenEye,DoS GoldenEye,True
+1152,FTP-Patator,FTP-Patator,True
+1153,Web Attack - XSS,Web Attack - XSS,True
+1154,FTP-Patator,FTP-Patator,True
+1155,SSH-Patator,SSH-Patator,True
+1156,DDoS,DDoS,True
+1157,FTP-Patator,FTP-Patator,True
+1158,DoS slowloris,DoS slowloris,True
+1159,DoS Hulk,DoS Hulk,True
+1160,PortScan,PortScan,True
+1161,DDoS,DDoS,True
+1162,DoS Slowhttptest,DoS Slowhttptest,True
+1163,DDoS,DDoS,True
+1164,FTP-Patator,FTP-Patator,True
+1165,FTP-Patator,FTP-Patator,True
+1166,BENIGN,BENIGN,True
+1167,BENIGN,BENIGN,True
+1168,BENIGN,BENIGN,True
+1169,SSH-Patator,SSH-Patator,True
+1170,PortScan,PortScan,True
+1171,DoS GoldenEye,DoS GoldenEye,True
+1172,FTP-Patator,FTP-Patator,True
+1173,SSH-Patator,SSH-Patator,True
+1174,DoS Hulk,DoS Hulk,True
+1175,Bot,Bot,True
+1176,Web Attack - Brute Force,Web Attack - Brute Force,True
+1177,FTP-Patator,FTP-Patator,True
+1178,Web Attack - XSS,Web Attack - Brute Force,False
+1179,DoS GoldenEye,DoS GoldenEye,True
+1180,SSH-Patator,SSH-Patator,True
+1181,FTP-Patator,FTP-Patator,True
+1182,PortScan,PortScan,True
+1183,DoS slowloris,DoS slowloris,True
+1184,Bot,Bot,True
+1185,FTP-Patator,FTP-Patator,True
+1186,SSH-Patator,SSH-Patator,True
+1187,PortScan,PortScan,True
+1188,BENIGN,BENIGN,True
+1189,DoS slowloris,DoS slowloris,True
+1190,DoS Hulk,DoS Hulk,True
+1191,DDoS,DDoS,True
+1192,BENIGN,BENIGN,True
+1193,PortScan,PortScan,True
+1194,DoS Slowhttptest,DoS Slowhttptest,True
+1195,DDoS,DDoS,True
+1196,BENIGN,BENIGN,True
+1197,DDoS,DDoS,True
+1198,Web Attack - Brute Force,Web Attack - Brute Force,True
+1199,Bot,Bot,True
+1200,SSH-Patator,SSH-Patator,True
+1201,Web Attack - XSS,Web Attack - Brute Force,False
+1202,Web Attack - Brute Force,Web Attack - XSS,False
+1203,Bot,Bot,True
+1204,DDoS,DDoS,True
+1205,DoS slowloris,DoS slowloris,True
+1206,PortScan,PortScan,True
+1207,FTP-Patator,FTP-Patator,True
+1208,BENIGN,BENIGN,True
+1209,FTP-Patator,FTP-Patator,True
+1210,DoS GoldenEye,DoS GoldenEye,True
+1211,DDoS,DDoS,True
+1212,Web Attack - Brute Force,Web Attack - Brute Force,True
+1213,BENIGN,BENIGN,True
+1214,DoS Slowhttptest,DoS Slowhttptest,True
+1215,PortScan,PortScan,True
+1216,DDoS,DDoS,True
+1217,DoS slowloris,DoS slowloris,True
+1218,DoS Slowhttptest,DoS Slowhttptest,True
+1219,DoS Hulk,DoS Hulk,True
+1220,Bot,Bot,True
+1221,DoS GoldenEye,DoS GoldenEye,True
+1222,PortScan,PortScan,True
+1223,BENIGN,BENIGN,True
+1224,BENIGN,BENIGN,True
+1225,SSH-Patator,SSH-Patator,True
+1226,Bot,Bot,True
+1227,DoS slowloris,DoS slowloris,True
+1228,DoS GoldenEye,DoS GoldenEye,True
+1229,SSH-Patator,SSH-Patator,True
+1230,DDoS,DDoS,True
+1231,DDoS,DDoS,True
+1232,Web Attack - XSS,Web Attack - Brute Force,False
+1233,SSH-Patator,SSH-Patator,True
+1234,SSH-Patator,SSH-Patator,True
+1235,Web Attack - XSS,Web Attack - Brute Force,False
+1236,DoS slowloris,DoS slowloris,True
+1237,Bot,Bot,True
+1238,Bot,Bot,True
+1239,BENIGN,BENIGN,True
+1240,SSH-Patator,SSH-Patator,True
+1241,SSH-Patator,SSH-Patator,True
+1242,PortScan,PortScan,True
+1243,DoS Slowhttptest,DoS Slowhttptest,True
+1244,DoS Slowhttptest,DoS Slowhttptest,True
+1245,DoS GoldenEye,DoS GoldenEye,True
+1246,DDoS,DDoS,True
+1247,PortScan,PortScan,True
+1248,Web Attack - Brute Force,Web Attack - Brute Force,True
+1249,BENIGN,BENIGN,True
+1250,DoS GoldenEye,DoS GoldenEye,True
+1251,PortScan,PortScan,True
+1252,Web Attack - Brute Force,Web Attack - Brute Force,True
+1253,DoS Slowhttptest,DoS Slowhttptest,True
+1254,PortScan,PortScan,True
+1255,Web Attack - XSS,Web Attack - Brute Force,False
+1256,DoS slowloris,DoS slowloris,True
+1257,FTP-Patator,FTP-Patator,True
+1258,Web Attack - Brute Force,Web Attack - Brute Force,True
+1259,BENIGN,BENIGN,True
+1260,DoS Slowhttptest,DoS Slowhttptest,True
+1261,DoS slowloris,DoS slowloris,True
+1262,DoS Hulk,DoS Hulk,True
+1263,BENIGN,BENIGN,True
+1264,SSH-Patator,SSH-Patator,True
+1265,DDoS,DDoS,True
+1266,FTP-Patator,FTP-Patator,True
+1267,Web Attack - Brute Force,Web Attack - Brute Force,True
+1268,DoS slowloris,DoS slowloris,True
+1269,Web Attack - Brute Force,Web Attack - XSS,False
+1270,DoS Slowhttptest,DoS Slowhttptest,True
+1271,DoS GoldenEye,DoS GoldenEye,True
+1272,PortScan,PortScan,True
+1273,DoS Slowhttptest,DoS Slowhttptest,True
+1274,PortScan,PortScan,True
+1275,Bot,Bot,True
+1276,PortScan,PortScan,True
+1277,Bot,Bot,True
+1278,Bot,Bot,True
+1279,DoS slowloris,DoS slowloris,True
+1280,DoS GoldenEye,DoS GoldenEye,True
+1281,DoS GoldenEye,DoS GoldenEye,True
+1282,DoS slowloris,DoS slowloris,True
+1283,PortScan,PortScan,True
+1284,DDoS,DDoS,True
+1285,DoS slowloris,DoS slowloris,True
+1286,FTP-Patator,FTP-Patator,True
+1287,DoS slowloris,DoS slowloris,True
+1288,FTP-Patator,FTP-Patator,True
+1289,Web Attack - Brute Force,Web Attack - Brute Force,True
+1290,BENIGN,BENIGN,True
+1291,Web Attack - Brute Force,Web Attack - Brute Force,True
+1292,DoS GoldenEye,DoS GoldenEye,True
+1293,FTP-Patator,FTP-Patator,True
+1294,DoS GoldenEye,DoS GoldenEye,True
+1295,DoS Slowhttptest,DoS Slowhttptest,True
+1296,DoS GoldenEye,DoS GoldenEye,True
+1297,DoS Hulk,DoS Hulk,True
+1298,DoS slowloris,DoS slowloris,True
+1299,DoS Hulk,DoS Hulk,True
+1300,Bot,Bot,True
+1301,DoS Slowhttptest,DoS Slowhttptest,True
+1302,DoS Slowhttptest,DoS Slowhttptest,True
+1303,DoS Hulk,DoS Hulk,True
+1304,DDoS,DDoS,True
+1305,FTP-Patator,FTP-Patator,True
+1306,DoS Slowhttptest,DoS Slowhttptest,True
+1307,PortScan,PortScan,True
+1308,BENIGN,BENIGN,True
+1309,Web Attack - Brute Force,Web Attack - Brute Force,True
+1310,DoS slowloris,DoS slowloris,True
+1311,BENIGN,BENIGN,True
+1312,DoS Hulk,DoS Hulk,True
+1313,Web Attack - XSS,Web Attack - XSS,True
+1314,FTP-Patator,FTP-Patator,True
+1315,Web Attack - Brute Force,Web Attack - Brute Force,True
+1316,PortScan,PortScan,True
+1317,Bot,Bot,True
+1318,DDoS,DDoS,True
+1319,DoS Slowhttptest,DoS Slowhttptest,True
+1320,FTP-Patator,FTP-Patator,True
+1321,BENIGN,BENIGN,True
+1322,FTP-Patator,FTP-Patator,True
+1323,DoS slowloris,DoS slowloris,True
+1324,DoS Slowhttptest,DoS Slowhttptest,True
+1325,DoS GoldenEye,DoS GoldenEye,True
+1326,BENIGN,BENIGN,True
+1327,PortScan,PortScan,True
+1328,DoS slowloris,DoS slowloris,True
+1329,DDoS,DDoS,True
+1330,PortScan,PortScan,True
+1331,DoS GoldenEye,DoS GoldenEye,True
+1332,DoS Slowhttptest,DoS Slowhttptest,True
+1333,DDoS,DDoS,True
+1334,SSH-Patator,SSH-Patator,True
+1335,DoS Hulk,DoS Hulk,True
+1336,Web Attack - Brute Force,Web Attack - Brute Force,True
+1337,DoS slowloris,DoS slowloris,True
+1338,PortScan,PortScan,True
+1339,PortScan,PortScan,True
+1340,DoS Hulk,DoS Hulk,True
+1341,Web Attack - XSS,Web Attack - XSS,True
+1342,BENIGN,BENIGN,True
+1343,DDoS,DDoS,True
+1344,DoS Hulk,DoS Hulk,True
+1345,DoS slowloris,DoS slowloris,True
+1346,DoS Slowhttptest,DoS Slowhttptest,True
+1347,BENIGN,BENIGN,True
+1348,DoS slowloris,DoS slowloris,True
+1349,DDoS,DDoS,True
+1350,Bot,Bot,True
+1351,DoS GoldenEye,DoS GoldenEye,True
+1352,DoS Hulk,DoS Hulk,True
+1353,DoS Hulk,DoS Hulk,True
+1354,BENIGN,BENIGN,True
+1355,SSH-Patator,SSH-Patator,True
+1356,FTP-Patator,FTP-Patator,True
+1357,SSH-Patator,SSH-Patator,True
+1358,BENIGN,BENIGN,True
+1359,DoS slowloris,DoS slowloris,True
+1360,SSH-Patator,SSH-Patator,True
+1361,DoS Slowhttptest,DoS Slowhttptest,True
+1362,DDoS,DDoS,True
+1363,SSH-Patator,SSH-Patator,True
+1364,Bot,Bot,True
+1365,DoS Hulk,DoS Hulk,True
+1366,Web Attack - Sql Injection,Web Attack - Sql Injection,True
+1367,BENIGN,BENIGN,True
+1368,DoS Hulk,DoS Hulk,True
+1369,DDoS,DDoS,True
+1370,Bot,Bot,True
+1371,Web Attack - Brute Force,Web Attack - Brute Force,True
+1372,PortScan,PortScan,True
+1373,DoS GoldenEye,DoS GoldenEye,True
+1374,DoS Slowhttptest,DoS Slowhttptest,True
+1375,DoS slowloris,DoS slowloris,True
+1376,DoS Hulk,DoS Hulk,True
+1377,PortScan,PortScan,True
+1378,DDoS,DDoS,True
+1379,Web Attack - XSS,Web Attack - XSS,True
+1380,DoS slowloris,DoS slowloris,True
+1381,DoS Slowhttptest,DoS Slowhttptest,True
+1382,Web Attack - Brute Force,Web Attack - XSS,False
+1383,DoS Slowhttptest,DoS Slowhttptest,True
+1384,DoS slowloris,DoS slowloris,True
+1385,DDoS,DDoS,True
+1386,DoS Hulk,DoS Hulk,True
+1387,DoS Hulk,DoS Hulk,True
+1388,DoS Slowhttptest,DoS Slowhttptest,True
+1389,PortScan,PortScan,True
+1390,FTP-Patator,FTP-Patator,True
+1391,BENIGN,BENIGN,True
+1392,DoS Slowhttptest,DoS Slowhttptest,True
+1393,DoS Hulk,DoS Hulk,True
+1394,FTP-Patator,FTP-Patator,True
+1395,DDoS,DDoS,True
+1396,DoS Slowhttptest,DoS Slowhttptest,True
+1397,SSH-Patator,SSH-Patator,True
+1398,FTP-Patator,FTP-Patator,True
+1399,DDoS,DDoS,True
+1400,SSH-Patator,SSH-Patator,True
+1401,PortScan,PortScan,True
+1402,DoS Hulk,DoS Hulk,True
+1403,DDoS,DDoS,True
+1404,FTP-Patator,FTP-Patator,True
+1405,SSH-Patator,SSH-Patator,True
+1406,DoS slowloris,DoS slowloris,True
+1407,FTP-Patator,FTP-Patator,True
+1408,FTP-Patator,FTP-Patator,True
+1409,Web Attack - Brute Force,Web Attack - Brute Force,True
+1410,SSH-Patator,SSH-Patator,True
+1411,DoS GoldenEye,DoS GoldenEye,True
+1412,BENIGN,BENIGN,True
+1413,FTP-Patator,FTP-Patator,True
+1414,SSH-Patator,SSH-Patator,True
+1415,DoS slowloris,DoS slowloris,True
+1416,FTP-Patator,FTP-Patator,True
+1417,DoS slowloris,DoS slowloris,True
+1418,DoS Hulk,DoS Hulk,True
+1419,DDoS,DDoS,True
+1420,PortScan,PortScan,True
+1421,Bot,Bot,True
+1422,SSH-Patator,SSH-Patator,True
+1423,DoS slowloris,DoS slowloris,True
+1424,FTP-Patator,FTP-Patator,True
+1425,PortScan,PortScan,True
+1426,SSH-Patator,SSH-Patator,True
+1427,FTP-Patator,FTP-Patator,True
+1428,DDoS,DDoS,True
+1429,Bot,Bot,True
+1430,BENIGN,BENIGN,True
+1431,Bot,Bot,True
+1432,SSH-Patator,SSH-Patator,True
+1433,FTP-Patator,FTP-Patator,True
+1434,DoS slowloris,DoS slowloris,True
+1435,DoS Slowhttptest,DoS Slowhttptest,True
+1436,DDoS,DDoS,True
+1437,Web Attack - Brute Force,Web Attack - Brute Force,True
+1438,DoS Slowhttptest,DoS Slowhttptest,True
+1439,DoS GoldenEye,DoS GoldenEye,True
+1440,DoS Hulk,DoS Hulk,True
+1441,DoS slowloris,DoS slowloris,True
+1442,PortScan,PortScan,True
+1443,FTP-Patator,FTP-Patator,True
+1444,SSH-Patator,SSH-Patator,True
+1445,DDoS,DDoS,True
+1446,BENIGN,BENIGN,True
+1447,Web Attack - Brute Force,Web Attack - Brute Force,True
+1448,Bot,Bot,True
+1449,DoS GoldenEye,DoS GoldenEye,True
+1450,DoS Hulk,DoS Hulk,True
+1451,FTP-Patator,FTP-Patator,True
+1452,SSH-Patator,SSH-Patator,True
+1453,BENIGN,BENIGN,True
+1454,PortScan,PortScan,True
+1455,PortScan,PortScan,True
+1456,SSH-Patator,SSH-Patator,True
+1457,Bot,Bot,True
+1458,DoS GoldenEye,DoS GoldenEye,True
+1459,Bot,Bot,True
+1460,BENIGN,BENIGN,True
+1461,DoS GoldenEye,DoS GoldenEye,True
+1462,FTP-Patator,FTP-Patator,True
+1463,DoS Hulk,DoS Hulk,True
+1464,DoS GoldenEye,DoS GoldenEye,True
+1465,DoS Slowhttptest,DoS Slowhttptest,True
+1466,DoS GoldenEye,DoS GoldenEye,True
+1467,Bot,Bot,True
+1468,PortScan,PortScan,True
+1469,BENIGN,BENIGN,True
+1470,SSH-Patator,SSH-Patator,True
+1471,DoS GoldenEye,DoS GoldenEye,True
+1472,DDoS,DDoS,True
+1473,PortScan,PortScan,True
+1474,BENIGN,BENIGN,True
+1475,DoS Hulk,DoS Hulk,True
+1476,DoS Hulk,DoS Hulk,True
+1477,PortScan,PortScan,True
+1478,DoS slowloris,DoS slowloris,True
+1479,Web Attack - XSS,Web Attack - Brute Force,False
+1480,PortScan,PortScan,True
+1481,Web Attack - Brute Force,Web Attack - Brute Force,True
+1482,Bot,Bot,True
+1483,DoS slowloris,DoS slowloris,True
+1484,DDoS,DDoS,True
+1485,BENIGN,BENIGN,True
+1486,DoS GoldenEye,DoS GoldenEye,True
+1487,BENIGN,BENIGN,True
+1488,Bot,Bot,True
+1489,SSH-Patator,SSH-Patator,True
+1490,Web Attack - XSS,Web Attack - Brute Force,False
+1491,DoS slowloris,DoS slowloris,True
+1492,DoS Hulk,DoS Hulk,True
+1493,DoS GoldenEye,DoS GoldenEye,True
+1494,BENIGN,BENIGN,True
+1495,DoS Hulk,DoS Hulk,True
+1496,BENIGN,BENIGN,True
+1497,Bot,Bot,True
+1498,Web Attack - Brute Force,Web Attack - Brute Force,True
+1499,DoS Slowhttptest,DoS Slowhttptest,True
+1500,Web Attack - XSS,Web Attack - XSS,True
+1501,BENIGN,BENIGN,True
+1502,SSH-Patator,SSH-Patator,True
+1503,Web Attack - Brute Force,Web Attack - Brute Force,True
+1504,DoS GoldenEye,DoS GoldenEye,True
+1505,Web Attack - Brute Force,Web Attack - XSS,False
+1506,DoS Hulk,DoS Hulk,True
+1507,DoS GoldenEye,DoS GoldenEye,True
+1508,PortScan,PortScan,True
+1509,Bot,Bot,True
+1510,BENIGN,BENIGN,True
+1511,DoS GoldenEye,DoS GoldenEye,True
+1512,BENIGN,BENIGN,True
+1513,SSH-Patator,SSH-Patator,True
+1514,FTP-Patator,FTP-Patator,True
+1515,FTP-Patator,FTP-Patator,True
+1516,DoS GoldenEye,DoS GoldenEye,True
+1517,Bot,Bot,True
+1518,DoS Hulk,DoS Hulk,True
+1519,PortScan,PortScan,True
+1520,DoS slowloris,DoS slowloris,True
+1521,DoS Slowhttptest,DoS Slowhttptest,True
+1522,FTP-Patator,FTP-Patator,True
+1523,FTP-Patator,FTP-Patator,True
+1524,DDoS,DDoS,True
+1525,FTP-Patator,FTP-Patator,True
+1526,SSH-Patator,SSH-Patator,True
+1527,BENIGN,BENIGN,True
+1528,Web Attack - Brute Force,Web Attack - Brute Force,True
+1529,Bot,Bot,True
+1530,DDoS,DDoS,True
+1531,DoS Slowhttptest,DoS Slowhttptest,True
+1532,FTP-Patator,FTP-Patator,True
+1533,DoS Slowhttptest,DoS Slowhttptest,True
+1534,BENIGN,BENIGN,True
+1535,FTP-Patator,FTP-Patator,True
+1536,BENIGN,BENIGN,True
+1537,Web Attack - Brute Force,Web Attack - Brute Force,True
+1538,DDoS,DDoS,True
+1539,DoS slowloris,DoS slowloris,True
+1540,BENIGN,BENIGN,True
+1541,SSH-Patator,SSH-Patator,True
+1542,SSH-Patator,SSH-Patator,True
+1543,DDoS,DDoS,True
+1544,FTP-Patator,FTP-Patator,True
+1545,Web Attack - Brute Force,Web Attack - Brute Force,True
+1546,DoS Hulk,DoS Hulk,True
+1547,DoS slowloris,DoS slowloris,True
+1548,DoS Slowhttptest,DoS Slowhttptest,True
+1549,DoS Hulk,DoS Hulk,True
+1550,SSH-Patator,SSH-Patator,True
+1551,BENIGN,BENIGN,True
+1552,Web Attack - Brute Force,Web Attack - Brute Force,True
+1553,DoS GoldenEye,DoS GoldenEye,True
+1554,DoS slowloris,DoS slowloris,True
+1555,DoS Slowhttptest,DoS Slowhttptest,True
+1556,FTP-Patator,FTP-Patator,True
+1557,FTP-Patator,FTP-Patator,True
+1558,DoS Slowhttptest,DoS Slowhttptest,True
+1559,Web Attack - Sql Injection,Web Attack - Sql Injection,True
+1560,Web Attack - XSS,Web Attack - Brute Force,False
+1561,FTP-Patator,FTP-Patator,True
+1562,FTP-Patator,FTP-Patator,True
+1563,FTP-Patator,FTP-Patator,True
+1564,DoS slowloris,DoS slowloris,True
+1565,Bot,Bot,True
+1566,FTP-Patator,FTP-Patator,True
+1567,SSH-Patator,SSH-Patator,True
+1568,SSH-Patator,SSH-Patator,True
+1569,PortScan,PortScan,True
+1570,DDoS,DDoS,True
+1571,PortScan,PortScan,True
+1572,DDoS,DDoS,True
+1573,PortScan,PortScan,True
+1574,BENIGN,BENIGN,True
+1575,DDoS,DDoS,True
+1576,DoS Slowhttptest,DoS Slowhttptest,True
+1577,BENIGN,BENIGN,True
+1578,Bot,Bot,True
+1579,PortScan,PortScan,True
+1580,Web Attack - XSS,Web Attack - Brute Force,False
+1581,DoS slowloris,DoS slowloris,True
+1582,DoS GoldenEye,DoS GoldenEye,True
+1583,Web Attack - Brute Force,Web Attack - Brute Force,True
+1584,DoS Hulk,DoS Hulk,True
+1585,PortScan,PortScan,True
+1586,PortScan,PortScan,True
+1587,PortScan,PortScan,True
+1588,FTP-Patator,FTP-Patator,True
+1589,DoS Hulk,DoS Hulk,True
+1590,Web Attack - XSS,Web Attack - Brute Force,False
+1591,Web Attack - Brute Force,Web Attack - XSS,False
+1592,DoS slowloris,DoS slowloris,True
+1593,Web Attack - Brute Force,Web Attack - Brute Force,True
+1594,DoS Hulk,DoS Hulk,True
+1595,BENIGN,BENIGN,True
+1596,DoS GoldenEye,DoS GoldenEye,True
+1597,FTP-Patator,FTP-Patator,True
+1598,FTP-Patator,FTP-Patator,True
+1599,DoS Slowhttptest,DoS Slowhttptest,True
+1600,PortScan,PortScan,True
+1601,DoS Slowhttptest,DoS Slowhttptest,True
+1602,Bot,Bot,True
+1603,SSH-Patator,SSH-Patator,True
+1604,SSH-Patator,SSH-Patator,True
+1605,SSH-Patator,SSH-Patator,True
+1606,Web Attack - Brute Force,Web Attack - Brute Force,True
+1607,PortScan,PortScan,True
+1608,BENIGN,BENIGN,True
+1609,DoS slowloris,DoS slowloris,True
+1610,DoS slowloris,DoS slowloris,True
+1611,PortScan,PortScan,True
+1612,Bot,Bot,True
+1613,DoS Slowhttptest,DoS Slowhttptest,True
+1614,DoS slowloris,DoS slowloris,True
+1615,DoS Hulk,DoS Hulk,True
+1616,Bot,Bot,True
+1617,Bot,Bot,True
+1618,DoS GoldenEye,DoS GoldenEye,True
+1619,DDoS,DDoS,True
+1620,DoS Hulk,DoS Hulk,True
+1621,DoS Slowhttptest,DoS Slowhttptest,True
+1622,BENIGN,BENIGN,True
+1623,DDoS,DDoS,True
+1624,SSH-Patator,SSH-Patator,True
+1625,BENIGN,BENIGN,True
+1626,DoS slowloris,DoS slowloris,True
+1627,DoS slowloris,DoS slowloris,True
+1628,DDoS,DDoS,True
+1629,SSH-Patator,SSH-Patator,True
+1630,DoS slowloris,DoS slowloris,True
+1631,DoS slowloris,DoS slowloris,True
+1632,BENIGN,BENIGN,True
+1633,Bot,Bot,True
+1634,PortScan,PortScan,True
+1635,SSH-Patator,SSH-Patator,True
+1636,BENIGN,BENIGN,True
+1637,DoS GoldenEye,DoS GoldenEye,True
+1638,DoS Slowhttptest,DoS Slowhttptest,True
+1639,BENIGN,BENIGN,True
+1640,Web Attack - XSS,Web Attack - XSS,True
+1641,Bot,Bot,True
+1642,DoS Slowhttptest,DoS Slowhttptest,True
+1643,DoS GoldenEye,DoS GoldenEye,True
+1644,DoS Hulk,DoS Hulk,True
+1645,BENIGN,BENIGN,True
+1646,FTP-Patator,FTP-Patator,True
+1647,DoS Slowhttptest,DoS Slowhttptest,True
+1648,BENIGN,Web Attack - XSS,False
+1649,DoS Slowhttptest,DoS Slowhttptest,True
+1650,DoS GoldenEye,DoS GoldenEye,True
+1651,BENIGN,BENIGN,True
+1652,Web Attack - Brute Force,Web Attack - Brute Force,True
+1653,FTP-Patator,FTP-Patator,True
+1654,BENIGN,BENIGN,True
+1655,DoS Hulk,DoS Hulk,True
+1656,Infiltration,Infiltration,True
+1657,Web Attack - Brute Force,Web Attack - Brute Force,True
+1658,SSH-Patator,SSH-Patator,True
+1659,SSH-Patator,SSH-Patator,True
+1660,BENIGN,BENIGN,True
+1661,DoS GoldenEye,DoS GoldenEye,True
+1662,BENIGN,BENIGN,True
+1663,Bot,Bot,True
+1664,DoS Slowhttptest,DoS Slowhttptest,True
+1665,BENIGN,BENIGN,True
+1666,DoS GoldenEye,DoS GoldenEye,True
+1667,DoS slowloris,DoS slowloris,True
+1668,Bot,Bot,True
+1669,Web Attack - Brute Force,Web Attack - Brute Force,True
+1670,DDoS,DDoS,True
+1671,DoS Slowhttptest,DoS Slowhttptest,True
+1672,DoS GoldenEye,DoS GoldenEye,True
+1673,Bot,Bot,True
+1674,PortScan,PortScan,True
+1675,Bot,Bot,True
+1676,DoS GoldenEye,DoS GoldenEye,True
+1677,DDoS,DDoS,True
+1678,PortScan,PortScan,True
+1679,DoS Slowhttptest,DoS Slowhttptest,True
+1680,SSH-Patator,SSH-Patator,True
+1681,SSH-Patator,SSH-Patator,True
+1682,DoS slowloris,DoS slowloris,True
+1683,DoS Hulk,DoS Hulk,True
+1684,Bot,Bot,True
+1685,PortScan,PortScan,True
+1686,DDoS,DDoS,True
+1687,BENIGN,BENIGN,True
+1688,DoS slowloris,DoS slowloris,True
+1689,Bot,Bot,True
+1690,SSH-Patator,SSH-Patator,True
+1691,DoS GoldenEye,DoS GoldenEye,True
+1692,PortScan,PortScan,True
+1693,DoS Hulk,DoS Hulk,True
+1694,DoS Slowhttptest,DoS Slowhttptest,True
+1695,PortScan,PortScan,True
+1696,SSH-Patator,SSH-Patator,True
+1697,SSH-Patator,SSH-Patator,True
+1698,SSH-Patator,SSH-Patator,True
+1699,DoS slowloris,DoS slowloris,True
+1700,PortScan,PortScan,True
+1701,FTP-Patator,FTP-Patator,True
+1702,Web Attack - XSS,BENIGN,False
+1703,DoS Hulk,DoS Hulk,True
+1704,DDoS,DDoS,True
+1705,DoS GoldenEye,DoS GoldenEye,True
+1706,FTP-Patator,FTP-Patator,True
+1707,BENIGN,BENIGN,True
+1708,FTP-Patator,FTP-Patator,True
+1709,Web Attack - Brute Force,Web Attack - Brute Force,True
+1710,DoS Slowhttptest,DoS Slowhttptest,True
+1711,SSH-Patator,SSH-Patator,True
+1712,SSH-Patator,SSH-Patator,True
+1713,SSH-Patator,SSH-Patator,True
+1714,FTP-Patator,FTP-Patator,True
+1715,Web Attack - Brute Force,Web Attack - Brute Force,True
+1716,DoS Hulk,DoS Hulk,True
+1717,DoS Hulk,DoS Hulk,True
+1718,PortScan,PortScan,True
+1719,DoS slowloris,DoS slowloris,True
+1720,FTP-Patator,FTP-Patator,True
+1721,SSH-Patator,SSH-Patator,True
+1722,Web Attack - Brute Force,Web Attack - Brute Force,True
+1723,DoS GoldenEye,DoS GoldenEye,True
+1724,DoS slowloris,DoS slowloris,True
+1725,SSH-Patator,SSH-Patator,True
+1726,Bot,Bot,True
+1727,FTP-Patator,FTP-Patator,True
+1728,FTP-Patator,FTP-Patator,True
+1729,Bot,Bot,True
+1730,FTP-Patator,FTP-Patator,True
+1731,DoS slowloris,DoS slowloris,True
+1732,DoS GoldenEye,DoS GoldenEye,True
+1733,DDoS,DDoS,True
+1734,DoS slowloris,DoS slowloris,True
+1735,SSH-Patator,SSH-Patator,True
+1736,DoS Hulk,DoS Hulk,True
+1737,FTP-Patator,FTP-Patator,True
+1738,Bot,Bot,True
+1739,DDoS,DDoS,True
+1740,DoS Hulk,DoS Hulk,True
+1741,BENIGN,BENIGN,True
+1742,BENIGN,DoS Hulk,False
+1743,DoS Slowhttptest,DoS Slowhttptest,True
+1744,DoS Slowhttptest,DoS Slowhttptest,True
+1745,DoS GoldenEye,DoS GoldenEye,True
+1746,BENIGN,BENIGN,True
+1747,FTP-Patator,FTP-Patator,True
+1748,DoS GoldenEye,DoS GoldenEye,True
+1749,DoS Slowhttptest,DoS Slowhttptest,True
+1750,Web Attack - Brute Force,Web Attack - Brute Force,True
+1751,Web Attack - Brute Force,Web Attack - Brute Force,True
+1752,DoS GoldenEye,DoS GoldenEye,True
+1753,DoS slowloris,DoS slowloris,True
+1754,DoS slowloris,DoS slowloris,True
+1755,SSH-Patator,SSH-Patator,True
+1756,BENIGN,BENIGN,True
+1757,FTP-Patator,FTP-Patator,True
+1758,PortScan,PortScan,True
+1759,DoS Slowhttptest,DoS Slowhttptest,True
+1760,BENIGN,BENIGN,True
+1761,DoS Slowhttptest,DoS Slowhttptest,True
+1762,DoS Hulk,DoS Hulk,True
+1763,BENIGN,BENIGN,True
+1764,DoS GoldenEye,DoS GoldenEye,True
+1765,Web Attack - Brute Force,Web Attack - Brute Force,True
+1766,DoS Slowhttptest,DoS Slowhttptest,True
+1767,FTP-Patator,FTP-Patator,True
+1768,DoS slowloris,DoS slowloris,True
+1769,FTP-Patator,FTP-Patator,True
+1770,DoS Hulk,DoS Hulk,True
+1771,DoS Slowhttptest,DoS Slowhttptest,True
+1772,Web Attack - Brute Force,Web Attack - Brute Force,True
+1773,Web Attack - Brute Force,Web Attack - Brute Force,True
+1774,DoS Slowhttptest,DoS Slowhttptest,True
+1775,Bot,Bot,True
+1776,DoS Slowhttptest,DoS Slowhttptest,True
+1777,BENIGN,BENIGN,True
+1778,Web Attack - Brute Force,Web Attack - Brute Force,True
+1779,DoS slowloris,DoS slowloris,True
+1780,DoS Hulk,DoS Hulk,True
+1781,FTP-Patator,FTP-Patator,True
+1782,DoS slowloris,DoS slowloris,True
+1783,Bot,Bot,True
+1784,BENIGN,BENIGN,True
+1785,FTP-Patator,FTP-Patator,True
+1786,DoS Slowhttptest,DoS Slowhttptest,True
+1787,Bot,Bot,True
+1788,DoS slowloris,DoS slowloris,True
+1789,DoS Slowhttptest,DoS Slowhttptest,True
+1790,DoS GoldenEye,DoS GoldenEye,True
+1791,PortScan,PortScan,True
+1792,DoS slowloris,DoS slowloris,True
+1793,DDoS,DDoS,True
+1794,DoS slowloris,DoS slowloris,True
+1795,DoS Hulk,DoS Hulk,True
+1796,DoS slowloris,DoS slowloris,True
+1797,DoS Slowhttptest,DoS Slowhttptest,True
+1798,DoS Hulk,DoS Hulk,True
+1799,BENIGN,BENIGN,True
+1800,SSH-Patator,SSH-Patator,True
+1801,DDoS,DDoS,True
+1802,FTP-Patator,FTP-Patator,True
+1803,SSH-Patator,SSH-Patator,True
+1804,FTP-Patator,FTP-Patator,True
+1805,DDoS,DDoS,True
+1806,DoS slowloris,DoS slowloris,True
+1807,Web Attack - Brute Force,Web Attack - Brute Force,True
+1808,FTP-Patator,FTP-Patator,True
+1809,DoS slowloris,DoS slowloris,True
+1810,BENIGN,BENIGN,True
+1811,DoS slowloris,DoS slowloris,True
+1812,Bot,Bot,True
+1813,DoS Slowhttptest,DoS Slowhttptest,True
+1814,DDoS,DDoS,True
+1815,DoS slowloris,DoS slowloris,True
+1816,SSH-Patator,SSH-Patator,True
+1817,DDoS,DDoS,True
+1818,SSH-Patator,SSH-Patator,True
+1819,Bot,Bot,True
+1820,DoS Slowhttptest,DoS Slowhttptest,True
+1821,BENIGN,BENIGN,True
+1822,Bot,Bot,True
+1823,PortScan,PortScan,True
+1824,PortScan,PortScan,True
+1825,DoS Slowhttptest,DoS Slowhttptest,True
+1826,DoS Slowhttptest,DoS Slowhttptest,True
+1827,DoS GoldenEye,DoS GoldenEye,True
+1828,DoS Hulk,DoS Hulk,True
+1829,DDoS,DDoS,True
+1830,DDoS,DDoS,True
+1831,DoS GoldenEye,DoS GoldenEye,True
+1832,PortScan,PortScan,True
+1833,SSH-Patator,SSH-Patator,True
+1834,DoS GoldenEye,DoS GoldenEye,True
+1835,DoS Slowhttptest,DoS Slowhttptest,True
+1836,Bot,Bot,True
+1837,FTP-Patator,FTP-Patator,True
+1838,DoS Hulk,DoS Hulk,True
+1839,FTP-Patator,FTP-Patator,True
+1840,DoS slowloris,DoS slowloris,True
+1841,PortScan,PortScan,True
+1842,DoS slowloris,DoS slowloris,True
+1843,FTP-Patator,FTP-Patator,True
+1844,DoS Slowhttptest,DoS Slowhttptest,True
+1845,Bot,Bot,True
+1846,BENIGN,BENIGN,True
+1847,Web Attack - Brute Force,Web Attack - Brute Force,True
+1848,Web Attack - Brute Force,Web Attack - Brute Force,True
+1849,DDoS,DDoS,True
+1850,Heartbleed,Heartbleed,True
+1851,PortScan,PortScan,True
+1852,DoS GoldenEye,DoS GoldenEye,True
+1853,FTP-Patator,FTP-Patator,True
+1854,DoS slowloris,DoS slowloris,True
+1855,SSH-Patator,SSH-Patator,True
+1856,PortScan,PortScan,True
+1857,DoS Hulk,DoS Hulk,True
+1858,DoS Hulk,DoS Hulk,True
+1859,DoS slowloris,DoS slowloris,True
+1860,DoS GoldenEye,DoS GoldenEye,True
+1861,DoS slowloris,DoS slowloris,True
+1862,Bot,Bot,True
+1863,DoS GoldenEye,DoS GoldenEye,True
+1864,SSH-Patator,SSH-Patator,True
+1865,FTP-Patator,FTP-Patator,True
+1866,Web Attack - XSS,Web Attack - Brute Force,False
+1867,BENIGN,BENIGN,True
+1868,Web Attack - XSS,Web Attack - XSS,True
+1869,Bot,Bot,True
+1870,Bot,Bot,True
+1871,BENIGN,BENIGN,True
+1872,FTP-Patator,FTP-Patator,True
+1873,BENIGN,BENIGN,True
+1874,FTP-Patator,FTP-Patator,True
+1875,DoS GoldenEye,DoS GoldenEye,True
+1876,DDoS,DDoS,True
+1877,DoS Hulk,DoS Hulk,True
+1878,FTP-Patator,FTP-Patator,True
+1879,Bot,Bot,True
+1880,DoS Hulk,DoS Hulk,True
+1881,DoS slowloris,DoS slowloris,True
+1882,Web Attack - XSS,Web Attack - Brute Force,False
+1883,DoS Slowhttptest,DoS Slowhttptest,True
+1884,DoS Slowhttptest,DoS Slowhttptest,True
+1885,DoS GoldenEye,DoS GoldenEye,True
+1886,Bot,Bot,True
+1887,DDoS,DDoS,True
+1888,FTP-Patator,FTP-Patator,True
+1889,DoS slowloris,DoS slowloris,True
+1890,DDoS,DDoS,True
+1891,PortScan,PortScan,True
+1892,FTP-Patator,FTP-Patator,True
+1893,DoS GoldenEye,DoS GoldenEye,True
+1894,FTP-Patator,FTP-Patator,True
+1895,PortScan,PortScan,True
+1896,Bot,Bot,True
+1897,DoS slowloris,DoS slowloris,True
+1898,DoS Slowhttptest,DoS Slowhttptest,True
+1899,FTP-Patator,FTP-Patator,True
+1900,DoS Slowhttptest,DoS Slowhttptest,True
+1901,SSH-Patator,SSH-Patator,True
+1902,DoS Slowhttptest,DoS Slowhttptest,True
+1903,DoS Hulk,DoS Hulk,True
+1904,Bot,Bot,True
+1905,FTP-Patator,FTP-Patator,True
+1906,DDoS,DDoS,True
+1907,DoS Hulk,DoS Hulk,True
+1908,DDoS,DDoS,True
+1909,DoS Hulk,DoS Hulk,True
+1910,SSH-Patator,SSH-Patator,True
+1911,PortScan,PortScan,True
+1912,SSH-Patator,SSH-Patator,True
+1913,Bot,Bot,True
+1914,DoS Slowhttptest,DoS Slowhttptest,True
+1915,DoS Hulk,DoS Hulk,True
+1916,Bot,Bot,True
+1917,Bot,Bot,True
+1918,PortScan,PortScan,True
+1919,DoS slowloris,DoS slowloris,True
+1920,DoS slowloris,DoS slowloris,True
+1921,PortScan,PortScan,True
+1922,DoS GoldenEye,DoS GoldenEye,True
+1923,Bot,Bot,True
+1924,FTP-Patator,FTP-Patator,True
+1925,Web Attack - Brute Force,Web Attack - Brute Force,True
+1926,PortScan,PortScan,True
+1927,DDoS,DDoS,True
+1928,Bot,Bot,True
+1929,BENIGN,BENIGN,True
+1930,SSH-Patator,SSH-Patator,True
+1931,PortScan,PortScan,True
+1932,BENIGN,BENIGN,True
+1933,Bot,Bot,True
+1934,Bot,Bot,True
+1935,DoS Slowhttptest,DoS Slowhttptest,True
+1936,DoS Slowhttptest,DoS Slowhttptest,True
+1937,DoS Hulk,DoS Hulk,True
+1938,DoS slowloris,DoS slowloris,True
+1939,Bot,Bot,True
+1940,BENIGN,BENIGN,True
+1941,Web Attack - XSS,Web Attack - Brute Force,False
+1942,Web Attack - Brute Force,Web Attack - Brute Force,True
+1943,PortScan,PortScan,True
+1944,DoS Hulk,DoS Hulk,True
+1945,SSH-Patator,SSH-Patator,True
+1946,DoS Slowhttptest,DoS Slowhttptest,True
+1947,PortScan,PortScan,True
+1948,DoS Slowhttptest,DoS Slowhttptest,True
+1949,DoS GoldenEye,DoS GoldenEye,True
+1950,DoS Hulk,DoS Hulk,True
+1951,DoS GoldenEye,DoS GoldenEye,True
+1952,DoS Hulk,DoS Hulk,True
+1953,FTP-Patator,FTP-Patator,True
+1954,Bot,Bot,True
+1955,FTP-Patator,FTP-Patator,True
+1956,DoS Slowhttptest,DoS Slowhttptest,True
+1957,Bot,Bot,True
+1958,PortScan,PortScan,True
+1959,PortScan,PortScan,True
+1960,DoS Hulk,DoS Hulk,True
+1961,DoS slowloris,DoS slowloris,True
+1962,FTP-Patator,FTP-Patator,True
+1963,DoS GoldenEye,DoS GoldenEye,True
+1964,SSH-Patator,SSH-Patator,True
+1965,PortScan,PortScan,True
+1966,Bot,Bot,True
+1967,DDoS,DDoS,True
+1968,DoS GoldenEye,DoS GoldenEye,True
+1969,FTP-Patator,FTP-Patator,True
+1970,DoS slowloris,DoS slowloris,True
+1971,Bot,Bot,True
+1972,DoS slowloris,DoS slowloris,True
+1973,DoS GoldenEye,DoS GoldenEye,True
+1974,DoS Hulk,DoS Hulk,True
+1975,DoS GoldenEye,DoS GoldenEye,True
+1976,BENIGN,BENIGN,True
+1977,Bot,Bot,True
+1978,DoS slowloris,DoS slowloris,True
+1979,DoS Hulk,DoS Hulk,True
+1980,FTP-Patator,FTP-Patator,True
+1981,DoS slowloris,DoS slowloris,True
+1982,DoS GoldenEye,DoS GoldenEye,True
+1983,DoS Slowhttptest,DoS Slowhttptest,True
+1984,BENIGN,BENIGN,True
+1985,Web Attack - XSS,Web Attack - Brute Force,False
+1986,DoS slowloris,DoS slowloris,True
+1987,SSH-Patator,SSH-Patator,True
+1988,BENIGN,BENIGN,True
+1989,Web Attack - Brute Force,Web Attack - Brute Force,True
+1990,PortScan,PortScan,True
+1991,DoS Slowhttptest,DoS Slowhttptest,True
+1992,DDoS,DDoS,True
+1993,Web Attack - XSS,Web Attack - XSS,True
+1994,DoS slowloris,DoS slowloris,True
+1995,DoS Slowhttptest,DoS Slowhttptest,True
+1996,Web Attack - XSS,Web Attack - XSS,True
+1997,BENIGN,BENIGN,True
+1998,DoS slowloris,DoS slowloris,True
+1999,FTP-Patator,FTP-Patator,True
+2000,DoS Slowhttptest,DoS Slowhttptest,True
+2001,DoS slowloris,DoS slowloris,True
+2002,DoS slowloris,DoS slowloris,True
+2003,Web Attack - Brute Force,Web Attack - Brute Force,True
+2004,SSH-Patator,SSH-Patator,True
+2005,DoS GoldenEye,DoS GoldenEye,True
+2006,DoS Hulk,DoS Hulk,True
+2007,DoS Slowhttptest,DoS Slowhttptest,True
+2008,BENIGN,BENIGN,True
+2009,DDoS,DDoS,True
+2010,Web Attack - XSS,Web Attack - XSS,True
+2011,DDoS,DDoS,True
+2012,PortScan,PortScan,True
+2013,SSH-Patator,SSH-Patator,True
+2014,DoS slowloris,DoS slowloris,True
+2015,Web Attack - Brute Force,Web Attack - Brute Force,True
+2016,DDoS,DDoS,True
+2017,DoS Hulk,DoS Hulk,True
+2018,DDoS,DDoS,True
+2019,DoS GoldenEye,DoS GoldenEye,True
+2020,DDoS,DDoS,True
+2021,DDoS,DDoS,True
+2022,DoS GoldenEye,DoS GoldenEye,True
+2023,DoS Hulk,DoS Hulk,True
+2024,DoS GoldenEye,DoS GoldenEye,True
+2025,FTP-Patator,FTP-Patator,True
+2026,Web Attack - Brute Force,Web Attack - Brute Force,True
+2027,SSH-Patator,SSH-Patator,True
+2028,DoS GoldenEye,DoS GoldenEye,True
+2029,Web Attack - Brute Force,Web Attack - XSS,False
+2030,Web Attack - XSS,Web Attack - Brute Force,False
+2031,PortScan,PortScan,True
+2032,DoS GoldenEye,DoS GoldenEye,True
+2033,Web Attack - Brute Force,Web Attack - XSS,False
+2034,DoS GoldenEye,DoS GoldenEye,True
+2035,DDoS,DDoS,True
+2036,FTP-Patator,FTP-Patator,True
+2037,Web Attack - Brute Force,Web Attack - Brute Force,True
+2038,DDoS,DDoS,True
+2039,PortScan,PortScan,True
+2040,DoS GoldenEye,DoS GoldenEye,True
+2041,PortScan,PortScan,True
+2042,SSH-Patator,SSH-Patator,True
+2043,BENIGN,BENIGN,True
+2044,SSH-Patator,SSH-Patator,True
+2045,Web Attack - Brute Force,Web Attack - Brute Force,True
+2046,DoS Slowhttptest,DoS Slowhttptest,True
+2047,DoS Slowhttptest,DoS Slowhttptest,True
+2048,DoS Slowhttptest,DoS Slowhttptest,True
+2049,DoS slowloris,DoS slowloris,True
+2050,DoS GoldenEye,DoS GoldenEye,True
+2051,DoS slowloris,DoS slowloris,True
+2052,DoS slowloris,DoS slowloris,True
+2053,DoS GoldenEye,DoS GoldenEye,True
+2054,BENIGN,BENIGN,True
+2055,Web Attack - XSS,Web Attack - XSS,True
+2056,Bot,Bot,True
+2057,DoS Hulk,DoS Hulk,True
+2058,DoS Slowhttptest,DoS Slowhttptest,True
+2059,FTP-Patator,FTP-Patator,True
+2060,BENIGN,BENIGN,True
+2061,DoS slowloris,DoS slowloris,True
+2062,BENIGN,BENIGN,True
+2063,Web Attack - Brute Force,Web Attack - Brute Force,True
+2064,Bot,Bot,True
+2065,DoS Hulk,DoS Hulk,True
+2066,Web Attack - Brute Force,Web Attack - Brute Force,True
+2067,SSH-Patator,SSH-Patator,True
+2068,SSH-Patator,SSH-Patator,True
+2069,DoS slowloris,DoS slowloris,True
+2070,SSH-Patator,SSH-Patator,True
+2071,BENIGN,BENIGN,True
+2072,Web Attack - Brute Force,Web Attack - Brute Force,True
+2073,Bot,Bot,True
+2074,SSH-Patator,SSH-Patator,True
+2075,DoS Slowhttptest,DoS Slowhttptest,True
+2076,DoS Hulk,DoS Hulk,True
+2077,Bot,Bot,True
+2078,DoS slowloris,DoS slowloris,True
+2079,DoS Hulk,DoS Hulk,True
+2080,DoS GoldenEye,DoS GoldenEye,True
+2081,PortScan,PortScan,True
+2082,Bot,Bot,True
+2083,BENIGN,BENIGN,True
+2084,Bot,Bot,True
+2085,Bot,Bot,True
+2086,FTP-Patator,FTP-Patator,True
+2087,DoS GoldenEye,DoS GoldenEye,True
+2088,Web Attack - Brute Force,Web Attack - Brute Force,True
+2089,DoS GoldenEye,DoS GoldenEye,True
+2090,DoS Slowhttptest,DoS Slowhttptest,True
+2091,FTP-Patator,FTP-Patator,True
+2092,BENIGN,BENIGN,True
+2093,DDoS,DDoS,True
+2094,Bot,Bot,True
+2095,SSH-Patator,SSH-Patator,True
+2096,DoS Slowhttptest,DoS Slowhttptest,True
+2097,FTP-Patator,FTP-Patator,True
+2098,Bot,Bot,True
+2099,DDoS,DDoS,True
+2100,BENIGN,BENIGN,True
+2101,DDoS,DDoS,True
+2102,DDoS,DDoS,True
+2103,DoS GoldenEye,DoS GoldenEye,True
+2104,DoS slowloris,DoS slowloris,True
+2105,BENIGN,BENIGN,True
+2106,BENIGN,BENIGN,True
+2107,DoS GoldenEye,DoS GoldenEye,True
+2108,DoS slowloris,DoS slowloris,True
+2109,DoS Slowhttptest,DoS Slowhttptest,True
+2110,Web Attack - XSS,Web Attack - XSS,True
+2111,SSH-Patator,SSH-Patator,True
+2112,DoS slowloris,DoS slowloris,True
+2113,SSH-Patator,SSH-Patator,True
+2114,Bot,Bot,True
+2115,DoS slowloris,DoS slowloris,True
+2116,DoS Hulk,DoS Hulk,True
+2117,DDoS,DDoS,True
+2118,DoS slowloris,DoS slowloris,True
+2119,SSH-Patator,SSH-Patator,True
+2120,PortScan,PortScan,True
+2121,DoS GoldenEye,DoS GoldenEye,True
+2122,DDoS,DDoS,True
+2123,BENIGN,BENIGN,True
+2124,DDoS,DDoS,True
+2125,DoS slowloris,DoS slowloris,True
+2126,PortScan,PortScan,True
+2127,DoS slowloris,DoS slowloris,True
+2128,PortScan,PortScan,True
+2129,SSH-Patator,SSH-Patator,True
+2130,Bot,Bot,True
+2131,BENIGN,BENIGN,True
+2132,DoS Slowhttptest,DoS Slowhttptest,True
+2133,DoS GoldenEye,DoS GoldenEye,True
+2134,DoS Slowhttptest,DoS Slowhttptest,True
+2135,DoS GoldenEye,DoS GoldenEye,True
+2136,DoS Slowhttptest,DoS Slowhttptest,True
+2137,DoS GoldenEye,DoS GoldenEye,True
+2138,Bot,Bot,True
+2139,DoS GoldenEye,DoS GoldenEye,True
+2140,PortScan,PortScan,True
+2141,Bot,Bot,True
+2142,SSH-Patator,SSH-Patator,True
+2143,PortScan,PortScan,True
+2144,DoS Slowhttptest,DoS Slowhttptest,True
+2145,Bot,Bot,True
+2146,DoS Hulk,DoS Hulk,True
+2147,Bot,Bot,True
+2148,DoS slowloris,DoS slowloris,True
+2149,PortScan,PortScan,True
+2150,FTP-Patator,FTP-Patator,True
+2151,DoS GoldenEye,DoS GoldenEye,True
+2152,DoS Slowhttptest,DoS Slowhttptest,True
+2153,DoS Hulk,DoS Hulk,True
+2154,FTP-Patator,FTP-Patator,True
+2155,DDoS,DDoS,True
+2156,DoS slowloris,DoS slowloris,True
+2157,DoS GoldenEye,DoS GoldenEye,True
+2158,DoS GoldenEye,DoS GoldenEye,True
+2159,Bot,Bot,True
+2160,DoS slowloris,DoS slowloris,True
+2161,Bot,Bot,True
+2162,Bot,Bot,True
+2163,DoS Slowhttptest,DoS Slowhttptest,True
+2164,DoS Slowhttptest,DoS Slowhttptest,True
+2165,DoS Slowhttptest,DoS Slowhttptest,True
+2166,PortScan,PortScan,True
+2167,Web Attack - XSS,Web Attack - Brute Force,False
+2168,FTP-Patator,FTP-Patator,True
+2169,DoS slowloris,DoS slowloris,True
+2170,SSH-Patator,SSH-Patator,True
+2171,BENIGN,BENIGN,True
+2172,DoS Hulk,DoS Hulk,True
+2173,Web Attack - Brute Force,Web Attack - Brute Force,True
+2174,DoS Hulk,DoS Hulk,True
+2175,Web Attack - XSS,Web Attack - Brute Force,False
+2176,DoS Slowhttptest,DoS Slowhttptest,True
+2177,DoS slowloris,DoS slowloris,True
+2178,DoS slowloris,DoS slowloris,True
+2179,Bot,Bot,True
+2180,PortScan,PortScan,True
+2181,DoS Slowhttptest,DoS Slowhttptest,True
+2182,Web Attack - Brute Force,Web Attack - Brute Force,True
+2183,BENIGN,BENIGN,True
+2184,DDoS,DDoS,True
+2185,PortScan,PortScan,True
+2186,FTP-Patator,FTP-Patator,True
+2187,Web Attack - Brute Force,Web Attack - Brute Force,True
+2188,FTP-Patator,FTP-Patator,True
+2189,Bot,Bot,True
+2190,SSH-Patator,SSH-Patator,True
+2191,DoS GoldenEye,DoS GoldenEye,True
+2192,Web Attack - Brute Force,Web Attack - Brute Force,True
+2193,DDoS,DDoS,True
+2194,SSH-Patator,SSH-Patator,True
+2195,DDoS,DDoS,True
+2196,PortScan,PortScan,True
+2197,SSH-Patator,SSH-Patator,True
+2198,FTP-Patator,FTP-Patator,True
+2199,DoS Hulk,DoS Hulk,True
+2200,DDoS,DDoS,True
+2201,BENIGN,BENIGN,True
+2202,FTP-Patator,FTP-Patator,True
+2203,DDoS,DDoS,True
+2204,DoS GoldenEye,DoS GoldenEye,True
+2205,DoS Slowhttptest,DoS Slowhttptest,True
+2206,DoS slowloris,DoS slowloris,True
+2207,DoS slowloris,DoS slowloris,True
+2208,DDoS,DDoS,True
+2209,DoS slowloris,DoS slowloris,True
+2210,Web Attack - XSS,Web Attack - XSS,True
+2211,Bot,Bot,True
+2212,PortScan,PortScan,True
+2213,DoS Hulk,DoS Hulk,True
+2214,PortScan,PortScan,True
+2215,SSH-Patator,SSH-Patator,True
+2216,DoS GoldenEye,DoS GoldenEye,True
+2217,BENIGN,BENIGN,True
+2218,DDoS,DDoS,True
+2219,DoS GoldenEye,DoS GoldenEye,True
+2220,DoS Hulk,DoS Hulk,True
+2221,SSH-Patator,SSH-Patator,True
+2222,SSH-Patator,SSH-Patator,True
+2223,FTP-Patator,FTP-Patator,True
+2224,DoS slowloris,DoS slowloris,True
+2225,FTP-Patator,FTP-Patator,True
+2226,Web Attack - Brute Force,Web Attack - Brute Force,True
+2227,BENIGN,BENIGN,True
+2228,PortScan,PortScan,True
+2229,PortScan,PortScan,True
+2230,DoS Hulk,DoS Hulk,True
+2231,BENIGN,BENIGN,True
+2232,DoS GoldenEye,DoS GoldenEye,True
+2233,BENIGN,BENIGN,True
+2234,DDoS,DDoS,True
+2235,DDoS,DDoS,True
+2236,Web Attack - XSS,Web Attack - Brute Force,False
+2237,DoS Slowhttptest,DoS Slowhttptest,True
+2238,DoS slowloris,DoS slowloris,True
+2239,DoS Hulk,DoS Hulk,True
+2240,DoS GoldenEye,DoS GoldenEye,True
+2241,DoS GoldenEye,DoS GoldenEye,True
+2242,SSH-Patator,SSH-Patator,True
+2243,DoS slowloris,DoS slowloris,True
+2244,DoS Hulk,DoS Hulk,True
+2245,DDoS,DDoS,True
+2246,SSH-Patator,SSH-Patator,True
+2247,PortScan,PortScan,True
+2248,Bot,Bot,True
+2249,BENIGN,BENIGN,True
+2250,BENIGN,BENIGN,True
+2251,BENIGN,BENIGN,True
+2252,PortScan,PortScan,True
+2253,Bot,Bot,True
+2254,DoS slowloris,DoS slowloris,True
+2255,Bot,Bot,True
+2256,DoS slowloris,DoS slowloris,True
+2257,BENIGN,BENIGN,True
+2258,DDoS,DDoS,True
+2259,SSH-Patator,SSH-Patator,True
+2260,FTP-Patator,FTP-Patator,True
+2261,Bot,Bot,True
+2262,BENIGN,BENIGN,True
+2263,SSH-Patator,SSH-Patator,True
+2264,Web Attack - XSS,Web Attack - Brute Force,False
+2265,DoS Slowhttptest,DoS Slowhttptest,True
+2266,DoS GoldenEye,DoS GoldenEye,True
+2267,PortScan,PortScan,True
+2268,Web Attack - Brute Force,Web Attack - XSS,False
+2269,PortScan,PortScan,True
+2270,DoS slowloris,DoS slowloris,True
+2271,Web Attack - XSS,Web Attack - Brute Force,False
+2272,DoS Hulk,DoS Hulk,True
+2273,Web Attack - XSS,Web Attack - Brute Force,False
+2274,Bot,Bot,True
+2275,Web Attack - Brute Force,Web Attack - Brute Force,True
+2276,BENIGN,BENIGN,True
+2277,DoS slowloris,DoS slowloris,True
+2278,DoS GoldenEye,DoS GoldenEye,True
+2279,DoS GoldenEye,DoS GoldenEye,True
+2280,DoS Hulk,DoS Hulk,True
+2281,DoS Slowhttptest,DoS Slowhttptest,True
+2282,DDoS,DDoS,True
+2283,BENIGN,BENIGN,True
+2284,DoS Slowhttptest,DoS Slowhttptest,True
+2285,PortScan,PortScan,True
+2286,DDoS,DDoS,True
+2287,DDoS,DDoS,True
+2288,FTP-Patator,FTP-Patator,True
+2289,FTP-Patator,FTP-Patator,True
+2290,DoS Hulk,DoS Hulk,True
+2291,BENIGN,BENIGN,True
+2292,SSH-Patator,SSH-Patator,True
+2293,DDoS,DDoS,True
+2294,DoS GoldenEye,DoS GoldenEye,True
+2295,PortScan,PortScan,True
+2296,DDoS,DDoS,True
+2297,DoS GoldenEye,DoS GoldenEye,True
+2298,FTP-Patator,FTP-Patator,True
+2299,BENIGN,BENIGN,True
+2300,DoS GoldenEye,DoS GoldenEye,True
+2301,DoS slowloris,DoS slowloris,True
+2302,Bot,Bot,True
+2303,DoS GoldenEye,DoS GoldenEye,True
+2304,DoS Slowhttptest,DoS Slowhttptest,True
+2305,DDoS,DDoS,True
+2306,DoS slowloris,DoS slowloris,True
+2307,DoS Slowhttptest,DoS Slowhttptest,True
+2308,Bot,Bot,True
+2309,DoS slowloris,DoS slowloris,True
+2310,DoS Hulk,DoS Hulk,True
+2311,DoS slowloris,DoS slowloris,True
+2312,Web Attack - Brute Force,Web Attack - Brute Force,True
+2313,DoS slowloris,DoS slowloris,True
+2314,DoS Slowhttptest,DoS slowloris,False
+2315,Bot,Bot,True
+2316,DoS GoldenEye,DoS GoldenEye,True
+2317,DDoS,DDoS,True
+2318,SSH-Patator,SSH-Patator,True
+2319,DoS GoldenEye,DoS GoldenEye,True
+2320,Bot,Bot,True
+2321,DoS slowloris,DoS slowloris,True
+2322,DDoS,DDoS,True
+2323,Web Attack - Brute Force,BENIGN,False
+2324,DoS slowloris,DoS slowloris,True
+2325,DoS Slowhttptest,DoS Slowhttptest,True
+2326,PortScan,PortScan,True
+2327,SSH-Patator,SSH-Patator,True
+2328,DDoS,DDoS,True
+2329,Bot,Bot,True
+2330,DoS Hulk,DoS Hulk,True
+2331,Bot,Bot,True
+2332,DoS Slowhttptest,DoS Slowhttptest,True
+2333,DDoS,DDoS,True
+2334,DoS Hulk,DoS Hulk,True
+2335,Bot,Bot,True
+2336,SSH-Patator,SSH-Patator,True
+2337,DDoS,DDoS,True
+2338,SSH-Patator,SSH-Patator,True
+2339,DoS Hulk,DoS Hulk,True
+2340,FTP-Patator,FTP-Patator,True
+2341,SSH-Patator,SSH-Patator,True
+2342,PortScan,PortScan,True
+2343,FTP-Patator,FTP-Patator,True
+2344,DDoS,DDoS,True
+2345,DoS slowloris,DoS slowloris,True
+2346,DoS GoldenEye,DoS GoldenEye,True
+2347,PortScan,PortScan,True
+2348,DoS Hulk,DoS Hulk,True
+2349,PortScan,PortScan,True
+2350,PortScan,PortScan,True
+2351,Web Attack - XSS,Web Attack - XSS,True
+2352,DoS slowloris,DoS slowloris,True
+2353,PortScan,PortScan,True
+2354,DoS Hulk,DoS Hulk,True
+2355,DoS Hulk,DoS Hulk,True
+2356,BENIGN,BENIGN,True
+2357,SSH-Patator,SSH-Patator,True
+2358,DoS GoldenEye,DoS GoldenEye,True
+2359,Web Attack - XSS,BENIGN,False
+2360,FTP-Patator,FTP-Patator,True
+2361,DoS Slowhttptest,DoS Slowhttptest,True
+2362,DoS Slowhttptest,DoS Slowhttptest,True
+2363,FTP-Patator,FTP-Patator,True
+2364,BENIGN,BENIGN,True
+2365,Bot,Bot,True
+2366,DoS slowloris,DoS slowloris,True
+2367,FTP-Patator,FTP-Patator,True
+2368,DoS Slowhttptest,DoS Slowhttptest,True
+2369,FTP-Patator,FTP-Patator,True
+2370,DDoS,DDoS,True
+2371,Bot,Bot,True
+2372,DoS Slowhttptest,DoS Slowhttptest,True
+2373,SSH-Patator,SSH-Patator,True
+2374,Bot,Bot,True
+2375,Web Attack - Brute Force,Web Attack - XSS,False
+2376,BENIGN,BENIGN,True
+2377,DoS slowloris,DoS slowloris,True
+2378,DoS GoldenEye,DoS GoldenEye,True
+2379,DDoS,DDoS,True
+2380,DoS Hulk,DoS Hulk,True
+2381,DoS GoldenEye,DoS GoldenEye,True
+2382,DoS slowloris,DoS slowloris,True
+2383,Web Attack - XSS,Web Attack - Brute Force,False
+2384,DoS slowloris,DoS slowloris,True
+2385,FTP-Patator,FTP-Patator,True
+2386,Web Attack - Brute Force,Web Attack - Brute Force,True
+2387,Bot,Bot,True
+2388,DoS GoldenEye,DoS GoldenEye,True
+2389,FTP-Patator,FTP-Patator,True
+2390,DoS slowloris,DoS slowloris,True
+2391,DoS slowloris,DoS slowloris,True
+2392,PortScan,PortScan,True
+2393,DDoS,DDoS,True
+2394,Web Attack - Brute Force,Web Attack - XSS,False
+2395,DoS Slowhttptest,DoS Slowhttptest,True
+2396,PortScan,PortScan,True
+2397,DoS Slowhttptest,DoS Slowhttptest,True
+2398,Web Attack - Brute Force,Web Attack - Brute Force,True
+2399,Web Attack - Brute Force,Web Attack - Brute Force,True
+2400,PortScan,PortScan,True
+2401,SSH-Patator,SSH-Patator,True
+2402,SSH-Patator,SSH-Patator,True
+2403,DoS slowloris,DoS slowloris,True
+2404,FTP-Patator,FTP-Patator,True
+2405,Web Attack - XSS,Web Attack - Brute Force,False
+2406,DoS Hulk,DoS Hulk,True
+2407,Web Attack - Brute Force,Web Attack - Brute Force,True
+2408,DoS slowloris,DoS slowloris,True
+2409,PortScan,PortScan,True
+2410,DoS GoldenEye,DoS GoldenEye,True
+2411,DoS GoldenEye,DoS GoldenEye,True
+2412,FTP-Patator,FTP-Patator,True
+2413,BENIGN,BENIGN,True
+2414,DDoS,DDoS,True
+2415,DoS Slowhttptest,DoS Slowhttptest,True
+2416,DoS GoldenEye,DoS GoldenEye,True
+2417,DoS slowloris,DoS slowloris,True
+2418,PortScan,PortScan,True
+2419,Bot,Bot,True
+2420,DoS Slowhttptest,DoS Slowhttptest,True
+2421,DoS Slowhttptest,DoS Slowhttptest,True
+2422,FTP-Patator,FTP-Patator,True
+2423,DoS slowloris,DoS slowloris,True
+2424,PortScan,PortScan,True
+2425,FTP-Patator,FTP-Patator,True
+2426,SSH-Patator,SSH-Patator,True
+2427,SSH-Patator,SSH-Patator,True
+2428,FTP-Patator,FTP-Patator,True
+2429,DoS Slowhttptest,DoS Slowhttptest,True
+2430,BENIGN,BENIGN,True
+2431,DoS slowloris,DoS slowloris,True
+2432,FTP-Patator,FTP-Patator,True
+2433,Bot,Bot,True
+2434,DoS slowloris,DoS slowloris,True
+2435,SSH-Patator,SSH-Patator,True
+2436,BENIGN,BENIGN,True
+2437,DoS Hulk,DoS Hulk,True
+2438,Bot,Bot,True
+2439,DoS Hulk,DoS Hulk,True
+2440,Bot,Bot,True
+2441,DoS Hulk,DoS Hulk,True
+2442,PortScan,PortScan,True
+2443,DoS Hulk,DoS Hulk,True
+2444,Bot,Bot,True
+2445,Web Attack - Brute Force,Web Attack - Brute Force,True
+2446,DoS Hulk,DoS Hulk,True
+2447,DDoS,DDoS,True
+2448,Bot,Bot,True
+2449,DDoS,DDoS,True
+2450,DoS GoldenEye,DoS GoldenEye,True
+2451,PortScan,PortScan,True
+2452,SSH-Patator,SSH-Patator,True
+2453,SSH-Patator,SSH-Patator,True
+2454,DoS slowloris,DoS slowloris,True
+2455,DoS Hulk,DoS Hulk,True
+2456,Web Attack - Brute Force,Web Attack - Brute Force,True
+2457,DDoS,DDoS,True
+2458,DDoS,DDoS,True
+2459,Web Attack - Brute Force,Web Attack - Brute Force,True
+2460,Web Attack - Brute Force,Web Attack - XSS,False
+2461,Bot,Bot,True
+2462,Web Attack - Brute Force,Web Attack - Brute Force,True
+2463,FTP-Patator,FTP-Patator,True
+2464,SSH-Patator,SSH-Patator,True
+2465,FTP-Patator,FTP-Patator,True
+2466,DoS GoldenEye,DoS GoldenEye,True
+2467,Web Attack - Brute Force,Web Attack - Brute Force,True
+2468,BENIGN,BENIGN,True
+2469,DoS slowloris,DoS slowloris,True
+2470,PortScan,PortScan,True
+2471,DoS slowloris,DoS slowloris,True
+2472,DoS Hulk,DoS Hulk,True
+2473,DoS GoldenEye,DoS GoldenEye,True
+2474,PortScan,PortScan,True
+2475,DoS GoldenEye,DoS GoldenEye,True
+2476,DoS Hulk,DoS Hulk,True
+2477,BENIGN,BENIGN,True
+2478,DDoS,DDoS,True
+2479,PortScan,PortScan,True
+2480,Bot,Bot,True
+2481,DDoS,DDoS,True
+2482,FTP-Patator,FTP-Patator,True
+2483,SSH-Patator,SSH-Patator,True
+2484,Bot,Bot,True
+2485,FTP-Patator,FTP-Patator,True
+2486,SSH-Patator,SSH-Patator,True
+2487,DoS slowloris,DoS slowloris,True
+2488,DoS GoldenEye,DoS GoldenEye,True
+2489,SSH-Patator,SSH-Patator,True
+2490,DoS Slowhttptest,DoS Slowhttptest,True
+2491,DoS Slowhttptest,DoS Slowhttptest,True
+2492,SSH-Patator,SSH-Patator,True
+2493,SSH-Patator,SSH-Patator,True
+2494,DoS Slowhttptest,DoS Slowhttptest,True
+2495,Bot,Bot,True
+2496,DDoS,DDoS,True
+2497,Bot,Bot,True
+2498,Bot,Bot,True
+2499,DoS Slowhttptest,DoS Slowhttptest,True
+2500,FTP-Patator,FTP-Patator,True
+2501,BENIGN,BENIGN,True
+2502,DoS Slowhttptest,DoS Slowhttptest,True
+2503,DoS slowloris,DoS slowloris,True
+2504,Bot,Bot,True
+2505,Web Attack - Brute Force,Web Attack - Brute Force,True
+2506,BENIGN,BENIGN,True
+2507,DoS Slowhttptest,DoS Slowhttptest,True
+2508,PortScan,PortScan,True
+2509,FTP-Patator,FTP-Patator,True
+2510,BENIGN,BENIGN,True
+2511,Bot,Bot,True
+2512,DDoS,DDoS,True
+2513,DoS GoldenEye,DoS GoldenEye,True
+2514,BENIGN,BENIGN,True
+2515,DoS slowloris,DoS slowloris,True
+2516,SSH-Patator,SSH-Patator,True
+2517,FTP-Patator,FTP-Patator,True
+2518,SSH-Patator,SSH-Patator,True
+2519,Bot,Bot,True
+2520,Bot,Bot,True
+2521,DoS Hulk,DoS Hulk,True
+2522,Web Attack - XSS,Web Attack - Brute Force,False
+2523,Bot,Bot,True
+2524,DoS Hulk,DoS Hulk,True
+2525,FTP-Patator,FTP-Patator,True
+2526,DDoS,DDoS,True
+2527,Web Attack - XSS,Web Attack - XSS,True
+2528,DoS slowloris,DoS slowloris,True
+2529,DoS Hulk,DoS Hulk,True
+2530,FTP-Patator,FTP-Patator,True
+2531,DoS Hulk,DoS Hulk,True
+2532,FTP-Patator,FTP-Patator,True
+2533,Web Attack - Brute Force,Web Attack - XSS,False
+2534,PortScan,PortScan,True
+2535,Bot,Bot,True
+2536,DDoS,DDoS,True
+2537,DoS GoldenEye,DoS GoldenEye,True
+2538,DoS GoldenEye,DoS GoldenEye,True
+2539,PortScan,PortScan,True
+2540,Bot,Bot,True
+2541,Web Attack - XSS,Web Attack - Brute Force,False
+2542,DoS slowloris,DoS slowloris,True
+2543,DoS slowloris,DoS slowloris,True
+2544,Bot,Bot,True
+2545,DoS Hulk,DoS Hulk,True
+2546,DoS Hulk,DoS Hulk,True
+2547,DoS slowloris,DoS slowloris,True
+2548,DoS slowloris,DoS slowloris,True
+2549,FTP-Patator,FTP-Patator,True
+2550,Bot,Bot,True
+2551,Web Attack - Brute Force,Web Attack - Brute Force,True
+2552,FTP-Patator,FTP-Patator,True
+2553,SSH-Patator,SSH-Patator,True
+2554,PortScan,PortScan,True
+2555,BENIGN,BENIGN,True
+2556,BENIGN,BENIGN,True
+2557,Web Attack - Brute Force,Web Attack - Brute Force,True
+2558,DoS Hulk,DoS Hulk,True
+2559,DoS GoldenEye,DoS GoldenEye,True
+2560,BENIGN,BENIGN,True
+2561,FTP-Patator,FTP-Patator,True
+2562,DoS GoldenEye,DoS GoldenEye,True
+2563,DoS Hulk,DoS Hulk,True
+2564,BENIGN,BENIGN,True
+2565,FTP-Patator,FTP-Patator,True
+2566,DoS Slowhttptest,DoS Slowhttptest,True
+2567,DoS Slowhttptest,DoS Slowhttptest,True
+2568,Web Attack - XSS,Web Attack - Brute Force,False
+2569,DoS Slowhttptest,DoS Slowhttptest,True
+2570,FTP-Patator,FTP-Patator,True
+2571,SSH-Patator,SSH-Patator,True
+2572,PortScan,PortScan,True
+2573,FTP-Patator,FTP-Patator,True
+2574,Bot,Bot,True
+2575,Web Attack - Brute Force,Web Attack - Brute Force,True
+2576,PortScan,PortScan,True
+2577,DoS slowloris,DoS slowloris,True
+2578,DDoS,DDoS,True
+2579,DoS Hulk,DoS Hulk,True
+2580,DoS slowloris,DoS slowloris,True
+2581,DoS GoldenEye,DoS GoldenEye,True
+2582,Web Attack - XSS,Web Attack - XSS,True
+2583,DoS GoldenEye,DoS GoldenEye,True
+2584,DDoS,DDoS,True
+2585,Web Attack - XSS,Web Attack - Brute Force,False
+2586,DoS GoldenEye,DoS GoldenEye,True
+2587,DoS slowloris,DoS slowloris,True
+2588,DoS Slowhttptest,DoS Slowhttptest,True
+2589,DoS Hulk,DoS Hulk,True
+2590,DoS GoldenEye,DoS GoldenEye,True
+2591,BENIGN,BENIGN,True
+2592,SSH-Patator,SSH-Patator,True
+2593,DoS slowloris,DoS slowloris,True
+2594,FTP-Patator,FTP-Patator,True
+2595,DoS slowloris,DoS slowloris,True
+2596,DoS GoldenEye,DoS GoldenEye,True
+2597,DoS GoldenEye,DoS GoldenEye,True
+2598,PortScan,PortScan,True
+2599,DoS Slowhttptest,DoS Slowhttptest,True
+2600,DoS slowloris,DoS slowloris,True
+2601,DoS Hulk,DoS Hulk,True
+2602,DoS GoldenEye,DoS GoldenEye,True
+2603,Web Attack - Brute Force,Web Attack - XSS,False
+2604,DoS Hulk,DoS Hulk,True
+2605,DoS GoldenEye,DoS GoldenEye,True
+2606,Bot,Bot,True
+2607,BENIGN,BENIGN,True
+2608,Web Attack - Brute Force,Web Attack - Brute Force,True
+2609,FTP-Patator,FTP-Patator,True
+2610,DoS Slowhttptest,DoS Slowhttptest,True
+2611,PortScan,PortScan,True
+2612,DDoS,DDoS,True
+2613,DoS GoldenEye,DoS GoldenEye,True
+2614,DoS Slowhttptest,DoS Slowhttptest,True
+2615,Web Attack - Brute Force,Web Attack - Brute Force,True
+2616,BENIGN,BENIGN,True
+2617,SSH-Patator,SSH-Patator,True
+2618,SSH-Patator,SSH-Patator,True
+2619,PortScan,PortScan,True
+2620,FTP-Patator,FTP-Patator,True
+2621,SSH-Patator,SSH-Patator,True
+2622,Web Attack - Brute Force,Web Attack - Brute Force,True
+2623,SSH-Patator,SSH-Patator,True
+2624,DDoS,DDoS,True
+2625,DoS GoldenEye,DoS GoldenEye,True
+2626,FTP-Patator,FTP-Patator,True
+2627,DDoS,DDoS,True
+2628,DoS Slowhttptest,DoS Slowhttptest,True
+2629,FTP-Patator,FTP-Patator,True
+2630,Web Attack - XSS,Web Attack - Brute Force,False
+2631,DoS Hulk,DoS Hulk,True
+2632,Bot,Bot,True
+2633,Web Attack - XSS,Web Attack - Brute Force,False
+2634,PortScan,PortScan,True
+2635,DoS Hulk,DoS Hulk,True
+2636,FTP-Patator,FTP-Patator,True
+2637,DoS Hulk,DoS Hulk,True
+2638,DoS Hulk,DoS Hulk,True
+2639,DoS Hulk,DoS Hulk,True
+2640,DoS slowloris,DoS slowloris,True
+2641,PortScan,PortScan,True
+2642,DoS GoldenEye,DoS GoldenEye,True
+2643,DoS Slowhttptest,DoS Slowhttptest,True
+2644,Web Attack - Brute Force,Web Attack - Brute Force,True
+2645,PortScan,PortScan,True
+2646,DDoS,DDoS,True
+2647,DoS Hulk,DoS Hulk,True
+2648,PortScan,PortScan,True
+2649,Bot,Bot,True
+2650,BENIGN,BENIGN,True
+2651,DoS GoldenEye,DoS GoldenEye,True
+2652,Bot,Bot,True
+2653,DoS GoldenEye,DoS GoldenEye,True
+2654,Web Attack - XSS,Web Attack - Brute Force,False
+2655,Bot,Bot,True
+2656,DoS Slowhttptest,DoS Slowhttptest,True
+2657,BENIGN,BENIGN,True
+2658,FTP-Patator,FTP-Patator,True
+2659,DDoS,DDoS,True
+2660,DoS GoldenEye,DoS GoldenEye,True
+2661,Bot,Bot,True
+2662,DDoS,DDoS,True
+2663,DDoS,DDoS,True
+2664,FTP-Patator,FTP-Patator,True
+2665,DoS Slowhttptest,DoS Slowhttptest,True
+2666,DoS Slowhttptest,DoS Slowhttptest,True
+2667,DoS Hulk,DoS Hulk,True
+2668,BENIGN,BENIGN,True
+2669,SSH-Patator,SSH-Patator,True
+2670,DDoS,DDoS,True
+2671,DoS Slowhttptest,DoS Slowhttptest,True
+2672,DoS Hulk,DoS Hulk,True
+2673,DoS slowloris,DoS slowloris,True
+2674,BENIGN,BENIGN,True
+2675,DoS Hulk,DoS Hulk,True
+2676,DoS Slowhttptest,DoS Slowhttptest,True
+2677,DDoS,DDoS,True
+2678,FTP-Patator,FTP-Patator,True
+2679,BENIGN,BENIGN,True
+2680,PortScan,PortScan,True
+2681,SSH-Patator,SSH-Patator,True
+2682,DoS slowloris,DoS slowloris,True
+2683,BENIGN,BENIGN,True
+2684,FTP-Patator,FTP-Patator,True
+2685,PortScan,PortScan,True
+2686,DoS GoldenEye,DoS GoldenEye,True
+2687,Bot,Bot,True
+2688,BENIGN,BENIGN,True
+2689,BENIGN,BENIGN,True
+2690,SSH-Patator,SSH-Patator,True
+2691,FTP-Patator,FTP-Patator,True
+2692,Web Attack - Brute Force,Web Attack - Brute Force,True
+2693,PortScan,PortScan,True
+2694,Web Attack - Brute Force,Web Attack - XSS,False
+2695,FTP-Patator,FTP-Patator,True
+2696,PortScan,PortScan,True
+2697,DoS Slowhttptest,DoS Slowhttptest,True
+2698,DDoS,DDoS,True
+2699,DDoS,DDoS,True
+2700,DoS Hulk,DoS Hulk,True
+2701,DoS Slowhttptest,DoS Slowhttptest,True
+2702,PortScan,PortScan,True
+2703,Web Attack - Brute Force,Web Attack - XSS,False
+2704,PortScan,PortScan,True
+2705,PortScan,PortScan,True
+2706,Bot,Bot,True
+2707,SSH-Patator,SSH-Patator,True
+2708,FTP-Patator,FTP-Patator,True
+2709,DoS slowloris,DoS slowloris,True
+2710,BENIGN,BENIGN,True
+2711,DoS Hulk,DoS Hulk,True
+2712,DDoS,DDoS,True
+2713,BENIGN,BENIGN,True
+2714,BENIGN,BENIGN,True
+2715,DoS Slowhttptest,DoS Slowhttptest,True
+2716,SSH-Patator,SSH-Patator,True
+2717,SSH-Patator,SSH-Patator,True
+2718,SSH-Patator,SSH-Patator,True
+2719,DoS Slowhttptest,DoS Slowhttptest,True
+2720,DDoS,DDoS,True
+2721,SSH-Patator,SSH-Patator,True
+2722,BENIGN,BENIGN,True
+2723,SSH-Patator,SSH-Patator,True
+2724,SSH-Patator,SSH-Patator,True
+2725,DoS Hulk,DoS Hulk,True
+2726,PortScan,PortScan,True
+2727,DoS Slowhttptest,DoS Slowhttptest,True
+2728,DoS Hulk,DoS Hulk,True
+2729,Web Attack - Brute Force,Web Attack - Brute Force,True
+2730,PortScan,PortScan,True
+2731,DDoS,DDoS,True
+2732,DDoS,DDoS,True
+2733,DoS Slowhttptest,BENIGN,False
+2734,SSH-Patator,SSH-Patator,True
+2735,DoS slowloris,DoS slowloris,True
+2736,DoS GoldenEye,DoS GoldenEye,True
+2737,BENIGN,Web Attack - XSS,False
+2738,BENIGN,BENIGN,True
+2739,BENIGN,BENIGN,True
+2740,BENIGN,BENIGN,True
+2741,DoS GoldenEye,DoS GoldenEye,True
+2742,Web Attack - XSS,Web Attack - XSS,True
+2743,Web Attack - Brute Force,Web Attack - Brute Force,True
+2744,DDoS,DDoS,True
+2745,BENIGN,BENIGN,True
+2746,PortScan,PortScan,True
+2747,Web Attack - Brute Force,Web Attack - Brute Force,True
+2748,Web Attack - XSS,Web Attack - Brute Force,False
+2749,BENIGN,BENIGN,True
+2750,DoS Slowhttptest,DoS Slowhttptest,True
+2751,SSH-Patator,SSH-Patator,True
+2752,PortScan,PortScan,True
+2753,BENIGN,BENIGN,True
+2754,FTP-Patator,FTP-Patator,True
+2755,DoS Hulk,DoS Hulk,True
+2756,BENIGN,BENIGN,True
+2757,PortScan,PortScan,True
+2758,PortScan,PortScan,True
+2759,DoS Slowhttptest,DoS Slowhttptest,True
+2760,DoS slowloris,DoS slowloris,True
+2761,SSH-Patator,SSH-Patator,True
+2762,DoS Hulk,DoS Hulk,True
+2763,SSH-Patator,SSH-Patator,True
+2764,Web Attack - Brute Force,Web Attack - Brute Force,True
+2765,PortScan,PortScan,True
+2766,DDoS,DDoS,True
+2767,Bot,Bot,True
+2768,DoS slowloris,DoS slowloris,True
+2769,BENIGN,BENIGN,True
+2770,Web Attack - XSS,Web Attack - Brute Force,False
+2771,SSH-Patator,SSH-Patator,True
+2772,DDoS,DDoS,True
+2773,DoS GoldenEye,DoS GoldenEye,True
+2774,Web Attack - Brute Force,Web Attack - Brute Force,True
+2775,Bot,Bot,True
+2776,SSH-Patator,SSH-Patator,True
+2777,Bot,Bot,True
+2778,BENIGN,BENIGN,True
+2779,DoS GoldenEye,DoS GoldenEye,True
+2780,SSH-Patator,SSH-Patator,True
+2781,BENIGN,BENIGN,True
+2782,FTP-Patator,FTP-Patator,True
+2783,Bot,Bot,True
+2784,Web Attack - Brute Force,Web Attack - Brute Force,True
+2785,Web Attack - XSS,Web Attack - Brute Force,False
+2786,Bot,Bot,True
+2787,SSH-Patator,SSH-Patator,True
+2788,DoS Hulk,DoS Hulk,True
+2789,SSH-Patator,SSH-Patator,True
+2790,DoS GoldenEye,DoS GoldenEye,True
+2791,DoS slowloris,DoS slowloris,True
+2792,DoS slowloris,DoS slowloris,True
+2793,Web Attack - Brute Force,Web Attack - Brute Force,True
+2794,DoS slowloris,DoS slowloris,True
+2795,PortScan,PortScan,True
+2796,DoS Hulk,DoS Hulk,True
+2797,Bot,Bot,True
+2798,BENIGN,BENIGN,True
+2799,Bot,Bot,True
+2800,SSH-Patator,SSH-Patator,True
+2801,DoS GoldenEye,DoS GoldenEye,True
+2802,DoS Slowhttptest,DoS Slowhttptest,True
+2803,DoS GoldenEye,DoS GoldenEye,True
+2804,DoS Hulk,DoS Hulk,True
+2805,Web Attack - XSS,Web Attack - Brute Force,False
+2806,DoS Hulk,DoS Hulk,True
+2807,FTP-Patator,FTP-Patator,True
+2808,DoS slowloris,DoS slowloris,True
+2809,DoS Hulk,DoS Hulk,True
+2810,PortScan,PortScan,True
+2811,DoS GoldenEye,DoS GoldenEye,True
+2812,DDoS,DDoS,True
+2813,PortScan,PortScan,True
+2814,DoS GoldenEye,DoS GoldenEye,True
+2815,DoS GoldenEye,DoS GoldenEye,True
+2816,PortScan,PortScan,True
+2817,Bot,Bot,True
+2818,FTP-Patator,FTP-Patator,True
+2819,PortScan,PortScan,True
+2820,DoS Slowhttptest,DoS Slowhttptest,True
+2821,PortScan,PortScan,True
+2822,DoS Hulk,DoS Hulk,True
+2823,DoS Hulk,DoS Hulk,True
+2824,DoS Slowhttptest,DoS Slowhttptest,True
+2825,DDoS,DDoS,True
+2826,FTP-Patator,FTP-Patator,True
+2827,Bot,Bot,True
+2828,DDoS,DDoS,True
+2829,DoS GoldenEye,DoS GoldenEye,True
+2830,Web Attack - Brute Force,Web Attack - Brute Force,True
+2831,SSH-Patator,SSH-Patator,True
+2832,DoS Slowhttptest,DoS Slowhttptest,True
+2833,BENIGN,BENIGN,True
+2834,DoS GoldenEye,DoS GoldenEye,True
+2835,BENIGN,BENIGN,True
+2836,DDoS,DDoS,True
+2837,Web Attack - Brute Force,Web Attack - XSS,False
+2838,DoS Hulk,DoS Hulk,True
+2839,Web Attack - Brute Force,Web Attack - Brute Force,True
+2840,DoS Hulk,DoS Hulk,True
+2841,FTP-Patator,FTP-Patator,True
+2842,Bot,Bot,True
+2843,DoS Hulk,DoS Hulk,True
+2844,SSH-Patator,SSH-Patator,True
+2845,PortScan,PortScan,True
+2846,DDoS,DDoS,True
+2847,DoS Slowhttptest,DoS Slowhttptest,True
+2848,Bot,Bot,True
+2849,BENIGN,BENIGN,True
+2850,FTP-Patator,FTP-Patator,True
+2851,BENIGN,BENIGN,True
+2852,PortScan,PortScan,True
+2853,SSH-Patator,SSH-Patator,True
+2854,DDoS,DDoS,True
+2855,DoS Slowhttptest,DoS Slowhttptest,True
+2856,DoS slowloris,DoS slowloris,True
+2857,Web Attack - XSS,Web Attack - Brute Force,False
+2858,DoS Slowhttptest,DoS Slowhttptest,True
+2859,DoS GoldenEye,DoS GoldenEye,True
+2860,Bot,Bot,True
+2861,DoS GoldenEye,DoS GoldenEye,True
+2862,FTP-Patator,FTP-Patator,True
+2863,DoS GoldenEye,DoS GoldenEye,True
+2864,DoS Hulk,DoS Hulk,True
+2865,BENIGN,BENIGN,True
+2866,DDoS,DDoS,True
+2867,DoS Hulk,DoS Hulk,True
+2868,DoS Hulk,DoS Hulk,True
+2869,DoS Hulk,DoS Hulk,True
+2870,DDoS,DDoS,True
+2871,SSH-Patator,SSH-Patator,True
+2872,DoS Slowhttptest,DoS Slowhttptest,True
+2873,Web Attack - XSS,Web Attack - Brute Force,False
+2874,DDoS,DDoS,True
+2875,DoS GoldenEye,DoS GoldenEye,True
+2876,DDoS,DDoS,True
+2877,DoS GoldenEye,DoS GoldenEye,True
+2878,DDoS,DDoS,True
+2879,SSH-Patator,SSH-Patator,True
+2880,BENIGN,BENIGN,True
+2881,DoS Hulk,DoS Hulk,True
+2882,DoS Slowhttptest,DoS Slowhttptest,True
+2883,Bot,Bot,True
+2884,DoS GoldenEye,DoS GoldenEye,True
+2885,DoS slowloris,DoS slowloris,True
+2886,FTP-Patator,FTP-Patator,True
+2887,FTP-Patator,FTP-Patator,True
+2888,FTP-Patator,FTP-Patator,True
+2889,FTP-Patator,FTP-Patator,True
+2890,SSH-Patator,SSH-Patator,True
+2891,FTP-Patator,FTP-Patator,True
+2892,SSH-Patator,SSH-Patator,True
+2893,DoS Hulk,DoS Hulk,True
+2894,Bot,Bot,True
+2895,SSH-Patator,SSH-Patator,True
+2896,BENIGN,BENIGN,True
+2897,BENIGN,BENIGN,True
+2898,DDoS,DDoS,True
+2899,DoS GoldenEye,DoS GoldenEye,True
+2900,BENIGN,BENIGN,True
+2901,DoS Hulk,DoS Hulk,True
+2902,BENIGN,BENIGN,True
+2903,BENIGN,BENIGN,True
+2904,DoS Hulk,DoS Hulk,True
+2905,PortScan,PortScan,True
+2906,DoS GoldenEye,DoS GoldenEye,True
+2907,DoS slowloris,DoS slowloris,True
+2908,DDoS,DDoS,True
+2909,FTP-Patator,FTP-Patator,True
+2910,DoS GoldenEye,DoS GoldenEye,True
+2911,DoS Slowhttptest,DoS Slowhttptest,True
+2912,PortScan,PortScan,True
+2913,BENIGN,BENIGN,True
+2914,BENIGN,BENIGN,True
+2915,DDoS,DDoS,True
+2916,DoS Hulk,DoS Hulk,True
+2917,DoS GoldenEye,DoS GoldenEye,True
+2918,DoS Hulk,DoS Hulk,True
+2919,PortScan,PortScan,True
+2920,DoS Hulk,DoS Hulk,True
+2921,DoS Slowhttptest,DoS Slowhttptest,True
+2922,DDoS,DDoS,True
+2923,Web Attack - Brute Force,Web Attack - Brute Force,True
+2924,Web Attack - XSS,Web Attack - Brute Force,False
+2925,DoS Hulk,DoS Hulk,True
+2926,DDoS,DDoS,True
+2927,DoS Hulk,DoS Hulk,True
+2928,DoS GoldenEye,DoS GoldenEye,True
+2929,DoS GoldenEye,DoS GoldenEye,True
+2930,PortScan,PortScan,True
+2931,DoS Slowhttptest,DoS Slowhttptest,True
+2932,Web Attack - XSS,Web Attack - Brute Force,False
+2933,Web Attack - XSS,Web Attack - XSS,True
+2934,DoS Slowhttptest,DoS Slowhttptest,True
+2935,BENIGN,BENIGN,True
+2936,Bot,Bot,True
+2937,FTP-Patator,FTP-Patator,True
+2938,DoS slowloris,DoS slowloris,True
+2939,PortScan,PortScan,True
+2940,DoS slowloris,DoS slowloris,True
+2941,Web Attack - Brute Force,Web Attack - XSS,False
+2942,FTP-Patator,FTP-Patator,True
+2943,DoS slowloris,DoS slowloris,True
+2944,DoS GoldenEye,DoS GoldenEye,True
+2945,DoS Hulk,DoS Hulk,True
+2946,DoS Slowhttptest,DoS Slowhttptest,True
+2947,DoS slowloris,DoS slowloris,True
+2948,PortScan,PortScan,True
+2949,Web Attack - Brute Force,Web Attack - Brute Force,True
+2950,SSH-Patator,SSH-Patator,True
+2951,DoS Slowhttptest,DoS Slowhttptest,True
+2952,DoS Slowhttptest,DoS Slowhttptest,True
+2953,DoS Hulk,DoS Hulk,True
+2954,FTP-Patator,FTP-Patator,True
+2955,DDoS,DDoS,True
+2956,DoS Hulk,DoS Hulk,True
+2957,DoS GoldenEye,DoS GoldenEye,True
+2958,DDoS,DDoS,True
+2959,DoS Hulk,DoS Hulk,True
+2960,DoS Slowhttptest,DoS Slowhttptest,True
+2961,DoS Hulk,DoS Hulk,True
+2962,DoS Slowhttptest,DoS Slowhttptest,True
+2963,DDoS,DDoS,True
+2964,FTP-Patator,FTP-Patator,True
+2965,FTP-Patator,FTP-Patator,True
+2966,Bot,Bot,True
+2967,DoS GoldenEye,DoS GoldenEye,True
+2968,Bot,Bot,True
+2969,DoS slowloris,DoS slowloris,True
+2970,Bot,Bot,True
+2971,DoS GoldenEye,DoS GoldenEye,True
+2972,FTP-Patator,FTP-Patator,True
+2973,SSH-Patator,SSH-Patator,True
+2974,BENIGN,BENIGN,True
+2975,PortScan,PortScan,True
+2976,DoS Hulk,DoS Hulk,True
+2977,Bot,Bot,True
+2978,DoS GoldenEye,DoS GoldenEye,True
+2979,Web Attack - Brute Force,Web Attack - Brute Force,True
+2980,DoS Hulk,DoS Hulk,True
+2981,Bot,Bot,True
+2982,DoS Slowhttptest,DoS Slowhttptest,True
+2983,Bot,Bot,True
+2984,DoS Slowhttptest,DoS Slowhttptest,True
+2985,FTP-Patator,FTP-Patator,True
+2986,FTP-Patator,FTP-Patator,True
+2987,DDoS,DDoS,True
+2988,Web Attack - XSS,Web Attack - Brute Force,False
+2989,PortScan,PortScan,True
+2990,BENIGN,BENIGN,True
+2991,SSH-Patator,SSH-Patator,True
+2992,DoS GoldenEye,DoS GoldenEye,True
+2993,BENIGN,BENIGN,True
+2994,FTP-Patator,FTP-Patator,True
+2995,DoS GoldenEye,DoS GoldenEye,True
+2996,Web Attack - Brute Force,Web Attack - XSS,False
+2997,DoS Hulk,DoS Hulk,True
+2998,PortScan,PortScan,True
+2999,DoS Hulk,DoS Hulk,True
+3000,Bot,Bot,True
+3001,PortScan,PortScan,True
+3002,Web Attack - Brute Force,Web Attack - Brute Force,True
+3003,BENIGN,BENIGN,True
+3004,DoS slowloris,DoS slowloris,True
+3005,PortScan,PortScan,True
+3006,DDoS,DDoS,True
+3007,Web Attack - Brute Force,Web Attack - XSS,False
+3008,PortScan,PortScan,True
+3009,DDoS,DDoS,True
+3010,Web Attack - Brute Force,Web Attack - Brute Force,True
+3011,DoS Slowhttptest,DoS Slowhttptest,True
+3012,DDoS,DDoS,True
+3013,PortScan,PortScan,True
+3014,DoS Hulk,DoS Hulk,True
+3015,FTP-Patator,FTP-Patator,True
+3016,Web Attack - XSS,Web Attack - XSS,True
+3017,DoS GoldenEye,DoS GoldenEye,True
+3018,FTP-Patator,FTP-Patator,True
+3019,DoS Slowhttptest,DoS Slowhttptest,True
+3020,DoS slowloris,DoS slowloris,True
+3021,PortScan,PortScan,True
+3022,Web Attack - Brute Force,Web Attack - Brute Force,True
+3023,Bot,Bot,True
+3024,DoS GoldenEye,DoS GoldenEye,True
+3025,Web Attack - Brute Force,Web Attack - Brute Force,True
+3026,DoS Hulk,DoS Hulk,True
+3027,DoS GoldenEye,DoS GoldenEye,True
+3028,Web Attack - Brute Force,Web Attack - XSS,False
+3029,Web Attack - Brute Force,Web Attack - Brute Force,True
+3030,BENIGN,BENIGN,True
+3031,DoS GoldenEye,DoS GoldenEye,True
+3032,DoS slowloris,DoS slowloris,True
+3033,Web Attack - Brute Force,Web Attack - Brute Force,True
+3034,DoS GoldenEye,DoS GoldenEye,True
+3035,DoS Hulk,DoS Hulk,True
+3036,SSH-Patator,SSH-Patator,True
+3037,SSH-Patator,SSH-Patator,True
+3038,DoS Slowhttptest,DoS Slowhttptest,True
+3039,BENIGN,BENIGN,True
+3040,FTP-Patator,FTP-Patator,True
+3041,Web Attack - XSS,Web Attack - XSS,True
+3042,BENIGN,BENIGN,True
+3043,DoS slowloris,DoS slowloris,True
+3044,FTP-Patator,FTP-Patator,True
+3045,DDoS,DDoS,True
+3046,Bot,Bot,True
+3047,Web Attack - Brute Force,Web Attack - Brute Force,True
+3048,DoS Slowhttptest,DoS Slowhttptest,True
+3049,DoS slowloris,DoS slowloris,True
+3050,DoS GoldenEye,DoS GoldenEye,True
+3051,SSH-Patator,SSH-Patator,True
+3052,DDoS,DDoS,True
+3053,Web Attack - Brute Force,Web Attack - Brute Force,True
+3054,Bot,Bot,True
+3055,PortScan,PortScan,True
+3056,FTP-Patator,FTP-Patator,True
+3057,PortScan,PortScan,True
+3058,DoS slowloris,DoS slowloris,True
+3059,Bot,Bot,True
+3060,DoS Slowhttptest,DoS Slowhttptest,True
+3061,PortScan,PortScan,True
+3062,DoS GoldenEye,DoS GoldenEye,True
+3063,Web Attack - XSS,Web Attack - Brute Force,False
+3064,DDoS,DDoS,True
+3065,Bot,Bot,True
+3066,DDoS,DDoS,True
+3067,SSH-Patator,SSH-Patator,True
+3068,BENIGN,BENIGN,True
+3069,Web Attack - Brute Force,Web Attack - Brute Force,True
+3070,Bot,Bot,True
+3071,DoS GoldenEye,DoS GoldenEye,True
+3072,DoS Hulk,DoS Hulk,True
+3073,SSH-Patator,SSH-Patator,True
+3074,BENIGN,BENIGN,True
+3075,DoS GoldenEye,DoS GoldenEye,True
+3076,BENIGN,BENIGN,True
+3077,DoS slowloris,DoS slowloris,True
+3078,DoS slowloris,DoS slowloris,True
+3079,PortScan,PortScan,True
+3080,DoS slowloris,DoS slowloris,True
+3081,Bot,Bot,True
+3082,DoS GoldenEye,DoS GoldenEye,True
+3083,DoS Hulk,DoS Hulk,True
+3084,DoS GoldenEye,DoS GoldenEye,True
+3085,Bot,Bot,True
+3086,DoS GoldenEye,DoS GoldenEye,True
+3087,SSH-Patator,SSH-Patator,True
+3088,DDoS,DDoS,True
+3089,DoS GoldenEye,DoS GoldenEye,True
+3090,BENIGN,BENIGN,True
+3091,Web Attack - Brute Force,Web Attack - Brute Force,True
+3092,DDoS,DDoS,True
+3093,DoS slowloris,DoS slowloris,True
+3094,DDoS,DDoS,True
+3095,DoS slowloris,DoS slowloris,True
+3096,SSH-Patator,SSH-Patator,True
+3097,DDoS,DDoS,True
+3098,DoS slowloris,DoS slowloris,True
+3099,Bot,Bot,True
+3100,FTP-Patator,FTP-Patator,True
+3101,Web Attack - Brute Force,Web Attack - Brute Force,True
+3102,Web Attack - Brute Force,Web Attack - Brute Force,True
+3103,Bot,Bot,True
+3104,PortScan,PortScan,True
+3105,SSH-Patator,SSH-Patator,True
+3106,SSH-Patator,SSH-Patator,True
+3107,BENIGN,BENIGN,True
+3108,DoS GoldenEye,DoS GoldenEye,True
+3109,BENIGN,BENIGN,True
+3110,DoS slowloris,DoS slowloris,True
+3111,Bot,Bot,True
+3112,PortScan,PortScan,True
+3113,PortScan,PortScan,True
+3114,Bot,Bot,True
+3115,DDoS,DDoS,True
+3116,DoS slowloris,DoS slowloris,True
+3117,SSH-Patator,SSH-Patator,True
+3118,Bot,Bot,True
+3119,DoS Hulk,DoS Hulk,True
+3120,DDoS,DDoS,True
+3121,DoS Slowhttptest,DoS Slowhttptest,True
+3122,DoS slowloris,DoS slowloris,True
+3123,PortScan,PortScan,True
+3124,DDoS,DDoS,True
+3125,DDoS,DDoS,True
+3126,DoS GoldenEye,DoS GoldenEye,True
+3127,DoS Hulk,DoS Hulk,True
+3128,DDoS,DDoS,True
+3129,DoS GoldenEye,DoS GoldenEye,True
+3130,SSH-Patator,SSH-Patator,True
+3131,PortScan,PortScan,True
+3132,FTP-Patator,FTP-Patator,True
+3133,SSH-Patator,SSH-Patator,True
+3134,PortScan,PortScan,True
+3135,PortScan,PortScan,True
+3136,SSH-Patator,SSH-Patator,True
+3137,DoS Slowhttptest,DoS Slowhttptest,True
+3138,FTP-Patator,FTP-Patator,True
+3139,PortScan,PortScan,True
+3140,PortScan,PortScan,True
+3141,DoS GoldenEye,DoS GoldenEye,True
+3142,DDoS,DDoS,True
+3143,DoS GoldenEye,DoS GoldenEye,True
+3144,PortScan,PortScan,True
+3145,DoS Slowhttptest,DoS Slowhttptest,True
+3146,DoS Hulk,DoS Hulk,True
+3147,BENIGN,BENIGN,True
+3148,DoS Hulk,DoS Hulk,True
+3149,DoS Slowhttptest,DoS Slowhttptest,True
+3150,DoS Slowhttptest,DoS Slowhttptest,True
+3151,SSH-Patator,SSH-Patator,True
+3152,SSH-Patator,SSH-Patator,True
+3153,DoS Hulk,DoS Hulk,True
+3154,FTP-Patator,FTP-Patator,True
+3155,DoS Slowhttptest,DoS Slowhttptest,True
+3156,BENIGN,BENIGN,True
+3157,FTP-Patator,FTP-Patator,True
+3158,DoS Hulk,DoS Hulk,True
+3159,DoS Slowhttptest,DoS Slowhttptest,True
+3160,Bot,Bot,True
+3161,PortScan,PortScan,True
+3162,BENIGN,BENIGN,True
+3163,DoS slowloris,DoS slowloris,True
+3164,DoS GoldenEye,DoS GoldenEye,True
+3165,FTP-Patator,FTP-Patator,True
+3166,Bot,Bot,True
+3167,FTP-Patator,FTP-Patator,True
+3168,DoS GoldenEye,DoS GoldenEye,True
+3169,SSH-Patator,SSH-Patator,True
+3170,DoS Slowhttptest,DoS Slowhttptest,True
+3171,DoS slowloris,DoS slowloris,True
+3172,DoS GoldenEye,DoS GoldenEye,True
+3173,FTP-Patator,FTP-Patator,True
+3174,DDoS,DDoS,True
+3175,BENIGN,BENIGN,True
+3176,DoS Slowhttptest,DoS Slowhttptest,True
+3177,SSH-Patator,SSH-Patator,True
+3178,Web Attack - Brute Force,Web Attack - Brute Force,True
+3179,DoS Slowhttptest,DoS Slowhttptest,True
+3180,DDoS,DDoS,True
+3181,PortScan,PortScan,True
+3182,SSH-Patator,SSH-Patator,True
+3183,PortScan,PortScan,True
+3184,BENIGN,BENIGN,True
+3185,DDoS,DDoS,True
+3186,PortScan,PortScan,True
+3187,BENIGN,BENIGN,True
+3188,PortScan,PortScan,True
+3189,BENIGN,BENIGN,True
+3190,SSH-Patator,SSH-Patator,True
+3191,DDoS,DDoS,True
+3192,DoS GoldenEye,DoS GoldenEye,True
+3193,BENIGN,DoS GoldenEye,False
+3194,BENIGN,BENIGN,True
+3195,DDoS,DDoS,True
+3196,PortScan,PortScan,True
+3197,BENIGN,BENIGN,True
+3198,Web Attack - XSS,Web Attack - XSS,True
+3199,BENIGN,BENIGN,True
+3200,Web Attack - Brute Force,Web Attack - Brute Force,True
+3201,PortScan,PortScan,True
+3202,DoS slowloris,DoS slowloris,True
+3203,DoS Hulk,DoS Hulk,True
+3204,DDoS,DDoS,True
+3205,DDoS,DDoS,True
+3206,DoS slowloris,DoS slowloris,True
+3207,PortScan,PortScan,True
+3208,DoS Hulk,DoS Hulk,True
+3209,Web Attack - Brute Force,Web Attack - Brute Force,True
+3210,DDoS,DDoS,True
+3211,DDoS,DDoS,True
+3212,SSH-Patator,SSH-Patator,True
+3213,FTP-Patator,FTP-Patator,True
+3214,DoS Slowhttptest,DoS Slowhttptest,True
+3215,Web Attack - Brute Force,Web Attack - Brute Force,True
+3216,DoS Hulk,DoS Hulk,True
+3217,Bot,Bot,True
+3218,FTP-Patator,FTP-Patator,True
+3219,DoS GoldenEye,DoS GoldenEye,True
+3220,DoS Hulk,DoS Hulk,True
+3221,Web Attack - Brute Force,Web Attack - Brute Force,True
+3222,SSH-Patator,SSH-Patator,True
+3223,DoS GoldenEye,DoS GoldenEye,True
+3224,DoS Slowhttptest,DoS Slowhttptest,True
+3225,Web Attack - Brute Force,Web Attack - Brute Force,True
+3226,SSH-Patator,SSH-Patator,True
+3227,DDoS,DDoS,True
+3228,FTP-Patator,FTP-Patator,True
+3229,FTP-Patator,FTP-Patator,True
+3230,Web Attack - Brute Force,Web Attack - Brute Force,True
+3231,FTP-Patator,FTP-Patator,True
+3232,FTP-Patator,FTP-Patator,True
+3233,Bot,Bot,True
+3234,Web Attack - Brute Force,Web Attack - Brute Force,True
+3235,DoS Hulk,DoS Hulk,True
+3236,Bot,Bot,True
+3237,BENIGN,BENIGN,True
+3238,Bot,Bot,True
+3239,BENIGN,BENIGN,True
+3240,BENIGN,BENIGN,True
+3241,BENIGN,BENIGN,True
+3242,DoS Hulk,DoS Hulk,True
+3243,Web Attack - XSS,Web Attack - Brute Force,False
+3244,Web Attack - XSS,Web Attack - Brute Force,False
+3245,DDoS,DDoS,True
+3246,Bot,Bot,True
+3247,SSH-Patator,SSH-Patator,True
+3248,DDoS,DDoS,True
+3249,FTP-Patator,FTP-Patator,True
+3250,DoS GoldenEye,DoS GoldenEye,True
+3251,DoS slowloris,DoS slowloris,True
+3252,Web Attack - Brute Force,Web Attack - Brute Force,True
+3253,DoS slowloris,DoS slowloris,True
+3254,DoS slowloris,DoS slowloris,True
+3255,Bot,Bot,True
+3256,DoS GoldenEye,DoS GoldenEye,True
+3257,DoS slowloris,DoS slowloris,True
+3258,DoS Slowhttptest,DoS Slowhttptest,True
+3259,FTP-Patator,FTP-Patator,True
+3260,PortScan,PortScan,True
+3261,DoS GoldenEye,DoS GoldenEye,True
+3262,DoS Hulk,DoS Hulk,True
+3263,BENIGN,BENIGN,True
+3264,SSH-Patator,SSH-Patator,True
+3265,BENIGN,BENIGN,True
+3266,DoS Slowhttptest,DoS Slowhttptest,True
+3267,DoS Hulk,DoS Hulk,True
+3268,BENIGN,BENIGN,True
+3269,DoS Slowhttptest,DoS Slowhttptest,True
+3270,PortScan,PortScan,True
+3271,DoS GoldenEye,DoS GoldenEye,True
+3272,DoS Slowhttptest,DoS Slowhttptest,True
+3273,DoS Hulk,DoS Hulk,True
+3274,PortScan,PortScan,True
+3275,DoS slowloris,DoS slowloris,True
+3276,BENIGN,BENIGN,True
+3277,PortScan,PortScan,True
+3278,DoS GoldenEye,DoS GoldenEye,True
+3279,BENIGN,BENIGN,True
+3280,Web Attack - Brute Force,Web Attack - XSS,False
+3281,Bot,Bot,True
+3282,SSH-Patator,SSH-Patator,True
+3283,DoS slowloris,DoS slowloris,True
+3284,PortScan,PortScan,True
+3285,DDoS,DDoS,True
+3286,DDoS,DDoS,True
+3287,FTP-Patator,FTP-Patator,True
+3288,SSH-Patator,SSH-Patator,True
+3289,PortScan,PortScan,True
+3290,Bot,Bot,True
+3291,BENIGN,BENIGN,True
+3292,SSH-Patator,SSH-Patator,True
+3293,DoS Hulk,DoS Hulk,True
+3294,FTP-Patator,FTP-Patator,True
+3295,Bot,Bot,True
+3296,PortScan,PortScan,True
+3297,SSH-Patator,SSH-Patator,True
+3298,DoS slowloris,DoS slowloris,True
+3299,Web Attack - Brute Force,Web Attack - XSS,False
+3300,DoS slowloris,DoS slowloris,True
+3301,Web Attack - Brute Force,Web Attack - Brute Force,True
+3302,Bot,Bot,True
+3303,DoS GoldenEye,DoS GoldenEye,True
+3304,Bot,Bot,True
+3305,BENIGN,BENIGN,True
+3306,Bot,Bot,True
+3307,DoS Slowhttptest,DoS Slowhttptest,True
+3308,FTP-Patator,FTP-Patator,True
+3309,Web Attack - Brute Force,Web Attack - Brute Force,True
+3310,DDoS,DDoS,True
+3311,DoS GoldenEye,DoS GoldenEye,True
+3312,Web Attack - XSS,Web Attack - Brute Force,False
+3313,DoS slowloris,DoS slowloris,True
+3314,DoS Slowhttptest,DoS Slowhttptest,True
+3315,DoS Slowhttptest,DoS Slowhttptest,True
+3316,DoS Slowhttptest,DoS Slowhttptest,True
+3317,DDoS,DDoS,True
+3318,SSH-Patator,SSH-Patator,True
+3319,Infiltration,Infiltration,True
+3320,PortScan,PortScan,True
+3321,Web Attack - Brute Force,Web Attack - Brute Force,True
+3322,DoS Slowhttptest,DoS Slowhttptest,True
+3323,Web Attack - XSS,Web Attack - Brute Force,False
+3324,DoS slowloris,DoS slowloris,True
+3325,DDoS,DDoS,True
+3326,BENIGN,BENIGN,True
+3327,DoS Slowhttptest,DoS Slowhttptest,True
+3328,PortScan,PortScan,True
+3329,DoS slowloris,DoS slowloris,True
+3330,DDoS,DDoS,True
+3331,SSH-Patator,SSH-Patator,True
+3332,BENIGN,BENIGN,True
+3333,DoS Slowhttptest,DoS Slowhttptest,True
+3334,BENIGN,BENIGN,True
+3335,SSH-Patator,SSH-Patator,True
+3336,FTP-Patator,FTP-Patator,True
+3337,DoS GoldenEye,DoS GoldenEye,True
+3338,BENIGN,BENIGN,True
+3339,BENIGN,BENIGN,True
+3340,DDoS,DDoS,True
+3341,DoS GoldenEye,DoS GoldenEye,True
+3342,Web Attack - Brute Force,Web Attack - Brute Force,True
+3343,DoS Hulk,DoS Hulk,True
+3344,DDoS,DDoS,True
+3345,DoS Slowhttptest,DoS Slowhttptest,True
+3346,DoS slowloris,DoS slowloris,True
+3347,PortScan,PortScan,True
+3348,DoS GoldenEye,DoS GoldenEye,True
+3349,BENIGN,BENIGN,True
+3350,DoS Hulk,DoS Hulk,True
+3351,DDoS,DDoS,True
+3352,PortScan,PortScan,True
+3353,DoS Slowhttptest,DoS Slowhttptest,True
+3354,DoS Slowhttptest,DoS Slowhttptest,True
+3355,DoS slowloris,DoS slowloris,True
+3356,BENIGN,BENIGN,True
+3357,PortScan,PortScan,True
+3358,BENIGN,BENIGN,True
+3359,Bot,Bot,True
+3360,DDoS,DDoS,True
+3361,DoS slowloris,DoS slowloris,True
+3362,Bot,Bot,True
+3363,SSH-Patator,SSH-Patator,True
+3364,DDoS,DDoS,True
+3365,DDoS,DDoS,True
+3366,BENIGN,BENIGN,True
+3367,DDoS,DDoS,True
+3368,Web Attack - Brute Force,Web Attack - XSS,False
+3369,DDoS,DDoS,True
+3370,PortScan,PortScan,True
+3371,FTP-Patator,FTP-Patator,True
+3372,PortScan,PortScan,True
+3373,Bot,Bot,True
+3374,DoS Hulk,DoS Hulk,True
+3375,FTP-Patator,FTP-Patator,True
+3376,DoS slowloris,DoS slowloris,True
+3377,Bot,Bot,True
+3378,BENIGN,BENIGN,True
+3379,DoS Hulk,DoS Hulk,True
+3380,DoS slowloris,DoS slowloris,True
+3381,DoS Slowhttptest,DoS Slowhttptest,True
+3382,DoS slowloris,DoS slowloris,True
+3383,DDoS,DDoS,True
+3384,Web Attack - Brute Force,Web Attack - Brute Force,True
+3385,DDoS,DDoS,True
+3386,DDoS,DDoS,True
+3387,SSH-Patator,SSH-Patator,True
+3388,SSH-Patator,SSH-Patator,True
+3389,SSH-Patator,SSH-Patator,True
+3390,Bot,Bot,True
+3391,SSH-Patator,SSH-Patator,True
+3392,DoS Slowhttptest,DoS Slowhttptest,True
+3393,FTP-Patator,FTP-Patator,True
+3394,PortScan,PortScan,True
+3395,DoS GoldenEye,DoS GoldenEye,True
+3396,SSH-Patator,SSH-Patator,True
+3397,Web Attack - Brute Force,Web Attack - Brute Force,True
+3398,Bot,Bot,True
+3399,FTP-Patator,FTP-Patator,True
+3400,DDoS,DDoS,True
+3401,SSH-Patator,SSH-Patator,True
+3402,DoS GoldenEye,DoS GoldenEye,True
+3403,DoS Slowhttptest,DoS Slowhttptest,True
+3404,DoS Slowhttptest,DoS Slowhttptest,True
+3405,DDoS,DDoS,True
+3406,PortScan,PortScan,True
+3407,FTP-Patator,FTP-Patator,True
+3408,Bot,Bot,True
+3409,DoS slowloris,DoS slowloris,True
+3410,SSH-Patator,SSH-Patator,True
+3411,DoS Slowhttptest,DoS Slowhttptest,True
+3412,DoS GoldenEye,DoS GoldenEye,True
+3413,FTP-Patator,FTP-Patator,True
+3414,DoS Slowhttptest,DoS Slowhttptest,True
+3415,DDoS,DDoS,True
+3416,DoS Hulk,DoS Hulk,True
+3417,Bot,Bot,True
+3418,BENIGN,BENIGN,True
+3419,DoS Hulk,DoS Hulk,True
+3420,DoS slowloris,DoS slowloris,True
+3421,DoS Slowhttptest,DoS Slowhttptest,True
+3422,DoS slowloris,DoS slowloris,True
+3423,DoS GoldenEye,DoS GoldenEye,True
+3424,Web Attack - XSS,Web Attack - Brute Force,False
+3425,SSH-Patator,SSH-Patator,True
+3426,SSH-Patator,SSH-Patator,True
+3427,Bot,Bot,True
+3428,Web Attack - XSS,Web Attack - Brute Force,False
+3429,Web Attack - Brute Force,Web Attack - Brute Force,True
+3430,FTP-Patator,FTP-Patator,True
+3431,SSH-Patator,SSH-Patator,True
+3432,Bot,Bot,True
+3433,BENIGN,BENIGN,True
+3434,DoS Slowhttptest,DoS Slowhttptest,True
+3435,DoS slowloris,DoS slowloris,True
+3436,FTP-Patator,FTP-Patator,True
+3437,DoS Hulk,DoS Hulk,True
+3438,Web Attack - XSS,Web Attack - Brute Force,False
+3439,PortScan,PortScan,True
+3440,SSH-Patator,SSH-Patator,True
+3441,BENIGN,BENIGN,True
+3442,DoS Hulk,DoS Hulk,True
+3443,Bot,Bot,True
+3444,Bot,Bot,True
+3445,DDoS,DDoS,True
+3446,DoS slowloris,DoS slowloris,True
+3447,DoS GoldenEye,DoS GoldenEye,True
+3448,FTP-Patator,FTP-Patator,True
+3449,Web Attack - Brute Force,Web Attack - Brute Force,True
+3450,Web Attack - Brute Force,Web Attack - XSS,False
+3451,DoS GoldenEye,DoS GoldenEye,True
+3452,SSH-Patator,SSH-Patator,True
+3453,DoS slowloris,DoS slowloris,True
+3454,SSH-Patator,SSH-Patator,True
+3455,DoS slowloris,DoS slowloris,True
+3456,FTP-Patator,FTP-Patator,True
+3457,DoS slowloris,DoS slowloris,True
+3458,SSH-Patator,SSH-Patator,True
+3459,BENIGN,BENIGN,True
+3460,SSH-Patator,SSH-Patator,True
+3461,DoS slowloris,DoS slowloris,True
+3462,Web Attack - Brute Force,Web Attack - Brute Force,True
+3463,SSH-Patator,SSH-Patator,True
+3464,SSH-Patator,SSH-Patator,True
+3465,Web Attack - Brute Force,Web Attack - Brute Force,True
+3466,PortScan,PortScan,True
+3467,Web Attack - Brute Force,Web Attack - Brute Force,True
+3468,DoS Hulk,DoS Hulk,True
+3469,PortScan,PortScan,True
+3470,PortScan,PortScan,True
+3471,DoS Slowhttptest,DoS Slowhttptest,True
+3472,SSH-Patator,SSH-Patator,True
+3473,Bot,Bot,True
+3474,DDoS,DDoS,True
+3475,DoS GoldenEye,DoS GoldenEye,True
+3476,Bot,Bot,True
+3477,BENIGN,BENIGN,True
+3478,DoS Hulk,DoS Hulk,True
+3479,FTP-Patator,FTP-Patator,True
+3480,DoS GoldenEye,DoS GoldenEye,True
+3481,Infiltration,Infiltration,True
+3482,PortScan,PortScan,True
+3483,SSH-Patator,SSH-Patator,True
+3484,FTP-Patator,FTP-Patator,True
+3485,Web Attack - Brute Force,Web Attack - XSS,False
+3486,SSH-Patator,SSH-Patator,True
+3487,DoS GoldenEye,DoS GoldenEye,True
+3488,BENIGN,BENIGN,True
+3489,PortScan,PortScan,True
+3490,DoS slowloris,DoS slowloris,True
+3491,FTP-Patator,FTP-Patator,True
+3492,DoS GoldenEye,DoS GoldenEye,True
+3493,BENIGN,BENIGN,True
+3494,Bot,Bot,True
+3495,DoS Hulk,DoS Hulk,True
+3496,DoS Slowhttptest,DoS Slowhttptest,True
+3497,PortScan,PortScan,True
+3498,FTP-Patator,FTP-Patator,True
+3499,DoS slowloris,DoS slowloris,True
+3500,SSH-Patator,SSH-Patator,True
+3501,SSH-Patator,SSH-Patator,True
+3502,FTP-Patator,FTP-Patator,True
+3503,SSH-Patator,SSH-Patator,True
+3504,DoS Hulk,DoS Hulk,True
+3505,BENIGN,BENIGN,True
+3506,BENIGN,BENIGN,True
+3507,PortScan,PortScan,True
+3508,DoS slowloris,DoS slowloris,True
+3509,DoS Hulk,DoS Hulk,True
+3510,DoS Hulk,DoS Hulk,True
+3511,FTP-Patator,FTP-Patator,True
+3512,DDoS,DDoS,True
+3513,DoS GoldenEye,DoS GoldenEye,True
+3514,Bot,Bot,True
+3515,FTP-Patator,FTP-Patator,True
+3516,SSH-Patator,SSH-Patator,True
+3517,Bot,Bot,True
+3518,DoS Slowhttptest,DoS Slowhttptest,True
+3519,PortScan,PortScan,True
+3520,FTP-Patator,FTP-Patator,True
+3521,DoS GoldenEye,DoS GoldenEye,True
+3522,DoS GoldenEye,DoS GoldenEye,True
+3523,PortScan,PortScan,True
+3524,DoS GoldenEye,DoS GoldenEye,True
+3525,Bot,Bot,True
+3526,Web Attack - Brute Force,Web Attack - Brute Force,True
+3527,Bot,Bot,True
+3528,DoS Hulk,DoS Hulk,True
+3529,DoS slowloris,DoS slowloris,True
+3530,FTP-Patator,FTP-Patator,True
+3531,BENIGN,BENIGN,True
+3532,DoS slowloris,DoS slowloris,True
+3533,BENIGN,BENIGN,True
+3534,PortScan,PortScan,True
+3535,PortScan,PortScan,True
+3536,Bot,Bot,True
+3537,FTP-Patator,FTP-Patator,True
+3538,Web Attack - XSS,Web Attack - Brute Force,False
+3539,DoS Hulk,DoS Hulk,True
+3540,Web Attack - Brute Force,Web Attack - Brute Force,True
+3541,FTP-Patator,FTP-Patator,True
+3542,DoS Slowhttptest,DoS Slowhttptest,True
+3543,DoS slowloris,DoS slowloris,True
+3544,DoS GoldenEye,DoS GoldenEye,True
+3545,DoS Slowhttptest,DoS Slowhttptest,True
+3546,PortScan,PortScan,True
+3547,SSH-Patator,SSH-Patator,True
+3548,BENIGN,BENIGN,True
+3549,Web Attack - XSS,Web Attack - Brute Force,False
+3550,DoS Hulk,DoS Hulk,True
+3551,Web Attack - Brute Force,Web Attack - Brute Force,True
+3552,DDoS,DDoS,True
+3553,DDoS,DDoS,True
+3554,DoS slowloris,DoS slowloris,True
+3555,Web Attack - Brute Force,Web Attack - Brute Force,True
+3556,FTP-Patator,FTP-Patator,True
+3557,DoS GoldenEye,DoS GoldenEye,True
+3558,DoS Slowhttptest,DoS Slowhttptest,True
+3559,FTP-Patator,FTP-Patator,True
+3560,FTP-Patator,FTP-Patator,True
+3561,DoS Slowhttptest,DoS Slowhttptest,True
+3562,DDoS,DDoS,True
+3563,SSH-Patator,SSH-Patator,True
+3564,Bot,Bot,True
+3565,DDoS,DDoS,True
+3566,SSH-Patator,SSH-Patator,True
+3567,Bot,Bot,True
+3568,DoS slowloris,DoS slowloris,True
+3569,DDoS,DDoS,True
+3570,DoS Slowhttptest,DoS Slowhttptest,True
+3571,DoS Hulk,DoS Hulk,True
+3572,FTP-Patator,FTP-Patator,True
+3573,SSH-Patator,SSH-Patator,True
+3574,DoS Slowhttptest,DoS Slowhttptest,True
+3575,Bot,Bot,True
+3576,DoS GoldenEye,DoS GoldenEye,True
+3577,PortScan,PortScan,True
+3578,DoS GoldenEye,DoS GoldenEye,True
+3579,DoS GoldenEye,DoS GoldenEye,True
+3580,Bot,Bot,True
+3581,SSH-Patator,SSH-Patator,True
+3582,Bot,Bot,True
+3583,BENIGN,BENIGN,True
+3584,SSH-Patator,SSH-Patator,True
+3585,Web Attack - XSS,Web Attack - Brute Force,False
+3586,DDoS,DDoS,True
+3587,PortScan,PortScan,True
+3588,FTP-Patator,FTP-Patator,True
+3589,DoS Hulk,DoS Hulk,True
+3590,FTP-Patator,FTP-Patator,True
+3591,Bot,Bot,True
+3592,FTP-Patator,FTP-Patator,True
+3593,DoS GoldenEye,DoS GoldenEye,True
+3594,DoS slowloris,DoS slowloris,True
+3595,Bot,Bot,True
+3596,BENIGN,BENIGN,True
+3597,DDoS,DDoS,True
+3598,DoS GoldenEye,DoS GoldenEye,True
+3599,DoS Hulk,DoS Hulk,True
+3600,BENIGN,BENIGN,True
+3601,Web Attack - Brute Force,Web Attack - XSS,False
+3602,BENIGN,BENIGN,True
+3603,Bot,Bot,True
+3604,DoS slowloris,DoS slowloris,True
+3605,SSH-Patator,SSH-Patator,True
+3606,DoS GoldenEye,DoS GoldenEye,True
+3607,DoS slowloris,DoS slowloris,True
+3608,FTP-Patator,FTP-Patator,True
+3609,PortScan,PortScan,True
+3610,Bot,Bot,True
+3611,DoS slowloris,DoS slowloris,True
+3612,DoS Slowhttptest,DoS Slowhttptest,True
+3613,PortScan,PortScan,True
+3614,SSH-Patator,SSH-Patator,True
+3615,Web Attack - Brute Force,Web Attack - XSS,False
+3616,DoS Slowhttptest,DoS Slowhttptest,True
+3617,Web Attack - Brute Force,Web Attack - Brute Force,True
+3618,SSH-Patator,SSH-Patator,True
+3619,SSH-Patator,SSH-Patator,True
+3620,SSH-Patator,SSH-Patator,True
+3621,DoS slowloris,DoS slowloris,True
+3622,DoS Slowhttptest,DoS Slowhttptest,True
+3623,FTP-Patator,FTP-Patator,True
+3624,PortScan,PortScan,True
+3625,DDoS,DDoS,True
+3626,BENIGN,BENIGN,True
+3627,Web Attack - Brute Force,Web Attack - Brute Force,True
+3628,Web Attack - Brute Force,Web Attack - Brute Force,True
+3629,BENIGN,BENIGN,True
+3630,DoS GoldenEye,DoS GoldenEye,True
+3631,DDoS,DDoS,True
+3632,BENIGN,BENIGN,True
+3633,Web Attack - XSS,Web Attack - Brute Force,False
+3634,BENIGN,BENIGN,True
+3635,DDoS,DDoS,True
+3636,DoS GoldenEye,DoS GoldenEye,True
+3637,PortScan,PortScan,True
+3638,DoS Hulk,DoS Hulk,True
+3639,Web Attack - XSS,Web Attack - Brute Force,False
+3640,SSH-Patator,SSH-Patator,True
+3641,DDoS,DDoS,True
+3642,DDoS,DDoS,True
+3643,FTP-Patator,FTP-Patator,True
+3644,FTP-Patator,FTP-Patator,True
+3645,DDoS,DDoS,True
+3646,Bot,Bot,True
+3647,FTP-Patator,FTP-Patator,True
+3648,DoS Hulk,DoS Hulk,True
+3649,PortScan,PortScan,True
+3650,DDoS,DDoS,True
+3651,DoS GoldenEye,DoS GoldenEye,True
+3652,DoS Slowhttptest,DoS Slowhttptest,True
+3653,BENIGN,BENIGN,True
+3654,DoS slowloris,DoS slowloris,True
+3655,PortScan,PortScan,True
+3656,SSH-Patator,SSH-Patator,True
+3657,DDoS,DDoS,True
+3658,DoS slowloris,DoS slowloris,True
+3659,DoS Hulk,DoS Hulk,True
+3660,SSH-Patator,SSH-Patator,True
+3661,Web Attack - Brute Force,Web Attack - Brute Force,True
+3662,FTP-Patator,FTP-Patator,True
+3663,Web Attack - Brute Force,Web Attack - Brute Force,True
+3664,DoS Hulk,DoS Hulk,True
+3665,SSH-Patator,SSH-Patator,True
+3666,BENIGN,BENIGN,True
+3667,DoS slowloris,DoS slowloris,True
+3668,PortScan,PortScan,True
+3669,DoS Slowhttptest,DoS Slowhttptest,True
+3670,DDoS,DDoS,True
+3671,DoS Hulk,DoS Hulk,True
+3672,Bot,Bot,True
+3673,DoS Hulk,DoS Hulk,True
+3674,DoS Hulk,DoS Hulk,True
+3675,DoS GoldenEye,DoS GoldenEye,True
+3676,DoS Hulk,DoS Hulk,True
+3677,BENIGN,BENIGN,True
+3678,DoS slowloris,DoS slowloris,True
+3679,DDoS,DDoS,True
+3680,Bot,Bot,True
+3681,SSH-Patator,SSH-Patator,True
+3682,DDoS,DDoS,True
+3683,BENIGN,BENIGN,True
+3684,DDoS,DDoS,True
+3685,Bot,Bot,True
+3686,PortScan,PortScan,True
+3687,FTP-Patator,FTP-Patator,True
+3688,FTP-Patator,FTP-Patator,True
+3689,DoS Hulk,DoS Hulk,True
+3690,DDoS,DDoS,True
+3691,DoS GoldenEye,DoS GoldenEye,True
+3692,Web Attack - Brute Force,Web Attack - Brute Force,True
+3693,DoS GoldenEye,DoS GoldenEye,True
+3694,Web Attack - Brute Force,Web Attack - Brute Force,True
+3695,PortScan,PortScan,True
+3696,DoS Slowhttptest,DoS Slowhttptest,True
+3697,BENIGN,BENIGN,True
+3698,SSH-Patator,SSH-Patator,True
+3699,DDoS,DDoS,True
+3700,PortScan,PortScan,True
+3701,FTP-Patator,FTP-Patator,True
+3702,FTP-Patator,FTP-Patator,True
+3703,FTP-Patator,FTP-Patator,True
+3704,Web Attack - XSS,Web Attack - Brute Force,False
+3705,DoS GoldenEye,DoS GoldenEye,True
+3706,BENIGN,BENIGN,True
+3707,Web Attack - Brute Force,Web Attack - Brute Force,True
+3708,DoS Hulk,DoS Hulk,True
+3709,BENIGN,BENIGN,True
+3710,DoS Slowhttptest,DoS Slowhttptest,True
+3711,FTP-Patator,FTP-Patator,True
+3712,DDoS,DDoS,True
+3713,FTP-Patator,FTP-Patator,True
+3714,SSH-Patator,SSH-Patator,True
+3715,FTP-Patator,FTP-Patator,True
+3716,DoS Slowhttptest,DoS Slowhttptest,True
+3717,PortScan,PortScan,True
+3718,BENIGN,BENIGN,True
+3719,PortScan,PortScan,True
+3720,Web Attack - XSS,Web Attack - Brute Force,False
+3721,DoS GoldenEye,DoS GoldenEye,True
+3722,SSH-Patator,SSH-Patator,True
+3723,DoS Hulk,DoS Hulk,True
+3724,DoS Hulk,DoS Hulk,True
+3725,DoS GoldenEye,DoS GoldenEye,True
+3726,SSH-Patator,SSH-Patator,True
+3727,SSH-Patator,SSH-Patator,True
+3728,PortScan,PortScan,True
+3729,Web Attack - Brute Force,Web Attack - Brute Force,True
+3730,SSH-Patator,SSH-Patator,True
+3731,DoS Hulk,DoS Hulk,True
+3732,DDoS,DDoS,True
+3733,Bot,Bot,True
+3734,DoS GoldenEye,DoS GoldenEye,True
+3735,SSH-Patator,SSH-Patator,True
+3736,SSH-Patator,SSH-Patator,True
+3737,SSH-Patator,SSH-Patator,True
+3738,DoS GoldenEye,DoS GoldenEye,True
+3739,DoS Slowhttptest,DoS Slowhttptest,True
+3740,DoS GoldenEye,DoS GoldenEye,True
+3741,DDoS,DDoS,True
+3742,Bot,Bot,True
+3743,BENIGN,BENIGN,True
+3744,DoS Slowhttptest,DoS Slowhttptest,True
+3745,DoS Slowhttptest,DoS Slowhttptest,True
+3746,DoS Hulk,DoS Hulk,True
+3747,Web Attack - Brute Force,Web Attack - Brute Force,True
+3748,Web Attack - XSS,Web Attack - Brute Force,False
+3749,DoS slowloris,DoS slowloris,True
+3750,BENIGN,BENIGN,True
+3751,DDoS,DDoS,True
+3752,FTP-Patator,FTP-Patator,True
+3753,DoS Slowhttptest,DoS Slowhttptest,True
+3754,DoS GoldenEye,DoS GoldenEye,True
+3755,DoS GoldenEye,DoS GoldenEye,True
+3756,DoS slowloris,DoS slowloris,True
+3757,DDoS,DDoS,True
+3758,Bot,Bot,True
+3759,DoS Hulk,DoS Hulk,True
+3760,DoS Slowhttptest,DoS Slowhttptest,True
+3761,PortScan,PortScan,True
+3762,PortScan,PortScan,True
+3763,DoS slowloris,DoS slowloris,True
+3764,DDoS,DDoS,True
+3765,DDoS,DDoS,True
+3766,DoS Hulk,DoS Hulk,True
+3767,DoS Slowhttptest,DoS Slowhttptest,True
+3768,DDoS,DDoS,True
+3769,DoS slowloris,DoS slowloris,True
+3770,PortScan,PortScan,True
+3771,Web Attack - Brute Force,Web Attack - Brute Force,True
+3772,DoS Slowhttptest,DoS Slowhttptest,True
+3773,BENIGN,BENIGN,True
+3774,Bot,Bot,True
+3775,FTP-Patator,FTP-Patator,True
+3776,BENIGN,Bot,False
+3777,Web Attack - XSS,Web Attack - XSS,True
+3778,SSH-Patator,SSH-Patator,True
+3779,Bot,Bot,True
+3780,BENIGN,BENIGN,True
+3781,DoS GoldenEye,DoS GoldenEye,True
+3782,Bot,Bot,True
+3783,DoS slowloris,DoS slowloris,True
+3784,SSH-Patator,SSH-Patator,True
+3785,SSH-Patator,SSH-Patator,True
+3786,Web Attack - Brute Force,Web Attack - Brute Force,True
+3787,PortScan,PortScan,True
+3788,DoS Slowhttptest,DoS Slowhttptest,True
+3789,SSH-Patator,SSH-Patator,True
+3790,DoS slowloris,DoS slowloris,True
+3791,Bot,Bot,True
+3792,Bot,Bot,True
+3793,DoS GoldenEye,DoS GoldenEye,True
+3794,DoS GoldenEye,DoS GoldenEye,True
+3795,DoS slowloris,DoS slowloris,True
+3796,DoS slowloris,DoS slowloris,True
+3797,SSH-Patator,SSH-Patator,True
+3798,DoS GoldenEye,DoS GoldenEye,True
+3799,DoS slowloris,DoS slowloris,True
+3800,FTP-Patator,FTP-Patator,True
+3801,Bot,Bot,True
+3802,DoS slowloris,DoS slowloris,True
+3803,DoS slowloris,DoS slowloris,True
+3804,SSH-Patator,SSH-Patator,True
+3805,DoS Slowhttptest,DoS Slowhttptest,True
+3806,Web Attack - XSS,Web Attack - XSS,True
+3807,DoS Hulk,DoS Hulk,True
+3808,DoS Hulk,DoS Hulk,True
+3809,Bot,Bot,True
+3810,BENIGN,BENIGN,True
+3811,DDoS,DDoS,True
+3812,DDoS,DDoS,True
+3813,DoS GoldenEye,DoS GoldenEye,True
+3814,DoS Slowhttptest,DoS Slowhttptest,True
+3815,Web Attack - XSS,Web Attack - Brute Force,False
+3816,PortScan,PortScan,True
+3817,DoS GoldenEye,DoS GoldenEye,True
+3818,Bot,Bot,True
+3819,DoS Hulk,DoS Hulk,True
+3820,SSH-Patator,SSH-Patator,True
+3821,FTP-Patator,FTP-Patator,True
+3822,DoS slowloris,DoS slowloris,True
+3823,BENIGN,BENIGN,True
+3824,FTP-Patator,FTP-Patator,True
+3825,FTP-Patator,FTP-Patator,True
+3826,FTP-Patator,FTP-Patator,True
+3827,Web Attack - Brute Force,Web Attack - Brute Force,True
+3828,FTP-Patator,FTP-Patator,True
+3829,FTP-Patator,FTP-Patator,True
+3830,BENIGN,BENIGN,True
+3831,DoS GoldenEye,DoS GoldenEye,True
+3832,DDoS,DDoS,True
+3833,DoS Slowhttptest,DoS Slowhttptest,True
+3834,PortScan,PortScan,True
+3835,DDoS,DDoS,True
+3836,SSH-Patator,SSH-Patator,True
+3837,DoS Slowhttptest,DoS Slowhttptest,True
+3838,DoS slowloris,DoS slowloris,True
+3839,PortScan,PortScan,True
+3840,DoS GoldenEye,DoS GoldenEye,True
+3841,Bot,Bot,True
+3842,FTP-Patator,FTP-Patator,True
+3843,DoS GoldenEye,DoS GoldenEye,True
+3844,FTP-Patator,FTP-Patator,True
+3845,DoS slowloris,DoS slowloris,True
+3846,DoS GoldenEye,DoS GoldenEye,True
+3847,DDoS,DDoS,True
+3848,FTP-Patator,FTP-Patator,True
+3849,Bot,Bot,True
+3850,FTP-Patator,FTP-Patator,True
+3851,Web Attack - Brute Force,BENIGN,False
+3852,Web Attack - XSS,Web Attack - Brute Force,False
+3853,DoS Slowhttptest,DoS Slowhttptest,True
+3854,Web Attack - Brute Force,Web Attack - Brute Force,True
+3855,DoS Slowhttptest,DoS Slowhttptest,True
+3856,PortScan,PortScan,True
+3857,FTP-Patator,FTP-Patator,True
+3858,DDoS,DDoS,True
+3859,DoS Slowhttptest,DoS Slowhttptest,True
+3860,DoS Hulk,DoS Hulk,True
+3861,BENIGN,BENIGN,True
+3862,SSH-Patator,SSH-Patator,True
+3863,FTP-Patator,FTP-Patator,True
+3864,Bot,Bot,True
+3865,Bot,Bot,True
+3866,DDoS,DDoS,True
+3867,PortScan,PortScan,True
+3868,DoS slowloris,DoS slowloris,True
+3869,DoS slowloris,DoS slowloris,True
+3870,DoS Slowhttptest,DoS Slowhttptest,True
+3871,DoS Hulk,DoS Hulk,True
+3872,DoS Hulk,DoS Hulk,True
+3873,DDoS,DDoS,True
+3874,PortScan,PortScan,True
+3875,DoS GoldenEye,DoS GoldenEye,True
+3876,BENIGN,BENIGN,True
+3877,BENIGN,BENIGN,True
+3878,DoS GoldenEye,DoS GoldenEye,True
+3879,DoS GoldenEye,DoS GoldenEye,True
+3880,Web Attack - Brute Force,Web Attack - XSS,False
+3881,BENIGN,BENIGN,True
+3882,Bot,Bot,True
+3883,DDoS,DDoS,True
+3884,DoS Slowhttptest,DoS Slowhttptest,True
+3885,FTP-Patator,FTP-Patator,True
+3886,PortScan,PortScan,True
+3887,FTP-Patator,FTP-Patator,True
+3888,DoS slowloris,DoS slowloris,True
+3889,BENIGN,BENIGN,True
+3890,DoS Slowhttptest,DoS Slowhttptest,True
+3891,BENIGN,BENIGN,True
+3892,DoS slowloris,DoS slowloris,True
+3893,DoS Hulk,DoS Hulk,True
+3894,Bot,Bot,True
+3895,Web Attack - Brute Force,Web Attack - XSS,False
+3896,BENIGN,BENIGN,True
+3897,Bot,Bot,True
+3898,BENIGN,BENIGN,True
+3899,DoS GoldenEye,DoS GoldenEye,True
+3900,DDoS,DDoS,True
+3901,Web Attack - Brute Force,Web Attack - Brute Force,True
+3902,DoS slowloris,DoS slowloris,True
+3903,DoS Hulk,DoS Hulk,True
+3904,DDoS,DDoS,True
+3905,DoS Hulk,DoS Hulk,True
+3906,DDoS,DDoS,True
+3907,PortScan,PortScan,True
+3908,DoS GoldenEye,DoS GoldenEye,True
+3909,FTP-Patator,FTP-Patator,True
+3910,Bot,Bot,True
+3911,SSH-Patator,SSH-Patator,True
+3912,PortScan,PortScan,True
+3913,DoS GoldenEye,DoS GoldenEye,True
+3914,DoS Hulk,DoS Hulk,True
+3915,DoS GoldenEye,DoS GoldenEye,True
+3916,DoS Hulk,DoS Hulk,True
+3917,DoS Slowhttptest,DoS Slowhttptest,True
+3918,DDoS,DDoS,True
+3919,Web Attack - Brute Force,Web Attack - Brute Force,True
+3920,DoS Slowhttptest,DoS Slowhttptest,True
+3921,FTP-Patator,FTP-Patator,True
+3922,DoS GoldenEye,DoS GoldenEye,True
+3923,DoS slowloris,DoS slowloris,True
+3924,PortScan,PortScan,True
+3925,FTP-Patator,FTP-Patator,True
+3926,DoS Hulk,DoS Hulk,True
+3927,Bot,Bot,True
+3928,Web Attack - XSS,Web Attack - Brute Force,False
+3929,DoS Slowhttptest,DoS Slowhttptest,True
+3930,PortScan,PortScan,True
+3931,BENIGN,BENIGN,True
+3932,DoS slowloris,DoS slowloris,True
+3933,PortScan,PortScan,True
+3934,Web Attack - Brute Force,Web Attack - XSS,False
+3935,Web Attack - Brute Force,Web Attack - Brute Force,True
+3936,DoS Slowhttptest,DoS Slowhttptest,True
+3937,DDoS,DDoS,True
+3938,DoS Hulk,DoS Hulk,True
+3939,DDoS,DDoS,True
+3940,BENIGN,BENIGN,True
+3941,Web Attack - Brute Force,Web Attack - Brute Force,True
+3942,Bot,Bot,True
+3943,FTP-Patator,FTP-Patator,True
+3944,SSH-Patator,SSH-Patator,True
+3945,DoS Slowhttptest,DoS Slowhttptest,True
+3946,DoS slowloris,DoS slowloris,True
+3947,Web Attack - Brute Force,Web Attack - XSS,False
+3948,SSH-Patator,SSH-Patator,True
+3949,DDoS,DDoS,True
+3950,BENIGN,BENIGN,True
+3951,Web Attack - Brute Force,Web Attack - Brute Force,True
+3952,PortScan,PortScan,True
+3953,DDoS,DDoS,True
+3954,FTP-Patator,FTP-Patator,True
+3955,Web Attack - Brute Force,Web Attack - Brute Force,True
+3956,FTP-Patator,FTP-Patator,True
+3957,Web Attack - Brute Force,Web Attack - Brute Force,True
+3958,BENIGN,BENIGN,True
+3959,FTP-Patator,FTP-Patator,True
+3960,BENIGN,BENIGN,True
+3961,DoS Slowhttptest,DoS Slowhttptest,True
+3962,BENIGN,BENIGN,True
+3963,Infiltration,Infiltration,True
+3964,DoS Slowhttptest,DoS Slowhttptest,True
+3965,DoS Hulk,DoS Hulk,True
+3966,DoS GoldenEye,DoS GoldenEye,True
+3967,DoS Slowhttptest,DoS Slowhttptest,True
+3968,FTP-Patator,FTP-Patator,True
+3969,Web Attack - Brute Force,Web Attack - Brute Force,True
+3970,DoS Slowhttptest,DoS Slowhttptest,True
+3971,DoS GoldenEye,DoS GoldenEye,True
+3972,SSH-Patator,SSH-Patator,True
+3973,PortScan,PortScan,True
+3974,Bot,Bot,True
+3975,Web Attack - Brute Force,Web Attack - Brute Force,True
+3976,Bot,Bot,True
+3977,DoS Hulk,DoS Hulk,True
+3978,PortScan,PortScan,True
+3979,BENIGN,BENIGN,True
+3980,Bot,Bot,True
+3981,DDoS,DDoS,True
+3982,DDoS,DDoS,True
+3983,DoS GoldenEye,DoS GoldenEye,True
+3984,DoS Hulk,DoS Hulk,True
+3985,BENIGN,BENIGN,True
+3986,DoS Slowhttptest,DoS Slowhttptest,True
+3987,DoS slowloris,DoS slowloris,True
+3988,DoS GoldenEye,DoS GoldenEye,True
+3989,SSH-Patator,SSH-Patator,True
+3990,DDoS,DDoS,True
+3991,DoS GoldenEye,DoS GoldenEye,True
+3992,Web Attack - Brute Force,Web Attack - Brute Force,True
+3993,DoS Hulk,DoS Hulk,True
+3994,DoS Slowhttptest,DoS Slowhttptest,True
+3995,SSH-Patator,SSH-Patator,True
+3996,PortScan,PortScan,True
+3997,Bot,Bot,True
+3998,DoS GoldenEye,DoS GoldenEye,True
+3999,DoS slowloris,DoS slowloris,True
+4000,SSH-Patator,SSH-Patator,True
+4001,Web Attack - Brute Force,Web Attack - Brute Force,True
+4002,BENIGN,BENIGN,True
+4003,DoS GoldenEye,DoS GoldenEye,True
+4004,FTP-Patator,FTP-Patator,True
+4005,DoS Hulk,DoS Hulk,True
+4006,BENIGN,BENIGN,True
+4007,DoS Hulk,DoS Hulk,True
+4008,Bot,Bot,True
+4009,Web Attack - Brute Force,Web Attack - XSS,False
+4010,FTP-Patator,FTP-Patator,True
+4011,FTP-Patator,FTP-Patator,True
+4012,BENIGN,BENIGN,True
+4013,Web Attack - Brute Force,Web Attack - Brute Force,True
+4014,DoS slowloris,DoS slowloris,True
+4015,DoS Hulk,DoS Hulk,True
+4016,SSH-Patator,SSH-Patator,True
+4017,DDoS,DDoS,True
+4018,Web Attack - Brute Force,Web Attack - Brute Force,True
+4019,FTP-Patator,FTP-Patator,True
+4020,PortScan,PortScan,True
+4021,DoS slowloris,DoS slowloris,True
+4022,PortScan,PortScan,True
+4023,DoS Hulk,DoS Hulk,True
+4024,DoS GoldenEye,DoS GoldenEye,True
+4025,DoS slowloris,DoS slowloris,True
+4026,BENIGN,BENIGN,True
+4027,DoS slowloris,DoS slowloris,True
+4028,BENIGN,BENIGN,True
+4029,Web Attack - Brute Force,Web Attack - Brute Force,True
+4030,DoS slowloris,DoS slowloris,True
+4031,DDoS,DDoS,True
+4032,DDoS,DDoS,True
+4033,Web Attack - Brute Force,Web Attack - Brute Force,True
+4034,SSH-Patator,SSH-Patator,True
+4035,Web Attack - Brute Force,Web Attack - Brute Force,True
+4036,DDoS,DDoS,True
+4037,FTP-Patator,FTP-Patator,True
+4038,Web Attack - Brute Force,Web Attack - Brute Force,True
+4039,SSH-Patator,SSH-Patator,True
+4040,FTP-Patator,FTP-Patator,True
+4041,DoS Slowhttptest,DoS Slowhttptest,True
+4042,DDoS,DDoS,True
+4043,DDoS,DDoS,True
+4044,Web Attack - XSS,Web Attack - Brute Force,False
+4045,DoS slowloris,DoS slowloris,True
+4046,Web Attack - XSS,Web Attack - XSS,True
+4047,Bot,Bot,True
+4048,FTP-Patator,FTP-Patator,True
+4049,BENIGN,BENIGN,True
+4050,DDoS,DDoS,True
+4051,PortScan,PortScan,True
+4052,Bot,Bot,True
+4053,FTP-Patator,FTP-Patator,True
+4054,FTP-Patator,FTP-Patator,True
+4055,SSH-Patator,SSH-Patator,True
+4056,DoS Hulk,DoS Hulk,True
+4057,Web Attack - Brute Force,Web Attack - Brute Force,True
+4058,Bot,Bot,True
+4059,SSH-Patator,SSH-Patator,True
+4060,Bot,Bot,True
+4061,DoS GoldenEye,DoS GoldenEye,True
+4062,FTP-Patator,FTP-Patator,True
+4063,DoS slowloris,DoS slowloris,True
+4064,DoS Slowhttptest,DoS Slowhttptest,True
+4065,Web Attack - Brute Force,Web Attack - Brute Force,True
+4066,DoS GoldenEye,DoS GoldenEye,True
+4067,DoS Slowhttptest,DoS Slowhttptest,True
+4068,DDoS,DDoS,True
+4069,BENIGN,BENIGN,True
+4070,PortScan,PortScan,True
+4071,DoS slowloris,DoS slowloris,True
+4072,PortScan,PortScan,True
+4073,DoS Hulk,DoS Hulk,True
+4074,DoS Hulk,DoS Hulk,True
+4075,DoS GoldenEye,DoS GoldenEye,True
+4076,DoS Hulk,DoS Hulk,True
+4077,FTP-Patator,FTP-Patator,True
+4078,BENIGN,BENIGN,True
+4079,Web Attack - Brute Force,Web Attack - Brute Force,True
+4080,SSH-Patator,SSH-Patator,True
+4081,DoS GoldenEye,DoS GoldenEye,True
+4082,DoS Slowhttptest,DoS Slowhttptest,True
+4083,DoS Slowhttptest,DoS Slowhttptest,True
+4084,BENIGN,BENIGN,True
+4085,DDoS,DDoS,True
+4086,Web Attack - XSS,Web Attack - Brute Force,False
+4087,Web Attack - Brute Force,Web Attack - Brute Force,True
+4088,SSH-Patator,SSH-Patator,True
+4089,Web Attack - Brute Force,Web Attack - Brute Force,True
+4090,DoS Slowhttptest,DoS Slowhttptest,True
+4091,DoS Hulk,DoS Hulk,True
+4092,Web Attack - Brute Force,Web Attack - Brute Force,True
+4093,BENIGN,BENIGN,True
+4094,DDoS,DDoS,True
+4095,DoS slowloris,DoS slowloris,True
+4096,FTP-Patator,FTP-Patator,True
+4097,DoS Slowhttptest,DoS Slowhttptest,True
+4098,BENIGN,BENIGN,True
+4099,FTP-Patator,FTP-Patator,True
+4100,SSH-Patator,SSH-Patator,True
+4101,Bot,Bot,True
+4102,DoS GoldenEye,DoS GoldenEye,True
+4103,SSH-Patator,SSH-Patator,True
+4104,DoS slowloris,DoS slowloris,True
+4105,Web Attack - Brute Force,Web Attack - Brute Force,True
+4106,DoS Hulk,DoS Hulk,True
+4107,Web Attack - XSS,Web Attack - XSS,True
+4108,BENIGN,BENIGN,True
+4109,PortScan,PortScan,True
+4110,DoS Slowhttptest,DoS Slowhttptest,True
+4111,SSH-Patator,SSH-Patator,True
+4112,Bot,Bot,True
+4113,DoS GoldenEye,DoS GoldenEye,True
+4114,PortScan,PortScan,True
+4115,DoS GoldenEye,DoS GoldenEye,True
+4116,DoS Slowhttptest,DoS Slowhttptest,True
+4117,Bot,Bot,True
+4118,PortScan,PortScan,True
+4119,DoS GoldenEye,DoS GoldenEye,True
+4120,DoS Hulk,DoS Hulk,True
+4121,DoS Slowhttptest,DoS Slowhttptest,True
+4122,DoS Hulk,DoS Hulk,True
+4123,BENIGN,BENIGN,True
+4124,DoS GoldenEye,DoS GoldenEye,True
+4125,DoS Hulk,DoS Hulk,True
+4126,PortScan,PortScan,True
+4127,DoS GoldenEye,DoS GoldenEye,True
+4128,SSH-Patator,SSH-Patator,True
+4129,SSH-Patator,SSH-Patator,True
+4130,DoS Hulk,DoS Hulk,True
+4131,Web Attack - Brute Force,Web Attack - Brute Force,True
+4132,DoS slowloris,DoS slowloris,True
+4133,BENIGN,BENIGN,True
+4134,DoS slowloris,DoS slowloris,True
+4135,PortScan,PortScan,True
+4136,PortScan,PortScan,True
+4137,DoS Slowhttptest,DoS Slowhttptest,True
+4138,BENIGN,BENIGN,True
+4139,Bot,Bot,True
+4140,DoS Hulk,DoS Hulk,True
+4141,FTP-Patator,FTP-Patator,True
+4142,DDoS,DDoS,True
+4143,Web Attack - XSS,Web Attack - Brute Force,False
+4144,Web Attack - Brute Force,Web Attack - Brute Force,True
+4145,Web Attack - Brute Force,Web Attack - Brute Force,True
+4146,FTP-Patator,FTP-Patator,True
+4147,FTP-Patator,FTP-Patator,True
+4148,DoS Hulk,DoS Hulk,True
+4149,FTP-Patator,FTP-Patator,True
+4150,SSH-Patator,SSH-Patator,True
+4151,DoS slowloris,DoS slowloris,True
+4152,DoS Slowhttptest,DoS Slowhttptest,True
+4153,Bot,Bot,True
+4154,DoS Slowhttptest,DoS Slowhttptest,True
+4155,SSH-Patator,SSH-Patator,True
+4156,FTP-Patator,FTP-Patator,True
+4157,DDoS,DDoS,True
+4158,SSH-Patator,SSH-Patator,True
+4159,PortScan,PortScan,True
+4160,DoS Hulk,DoS Hulk,True
+4161,DoS Hulk,DoS Hulk,True
+4162,DoS Slowhttptest,DoS Slowhttptest,True
+4163,DDoS,DDoS,True
+4164,DoS GoldenEye,DoS GoldenEye,True
+4165,BENIGN,BENIGN,True
+4166,Web Attack - XSS,Web Attack - XSS,True
+4167,Web Attack - XSS,Web Attack - XSS,True
+4168,DoS Hulk,DoS Hulk,True
+4169,Bot,Bot,True
+4170,DoS Slowhttptest,DoS Slowhttptest,True
+4171,FTP-Patator,FTP-Patator,True
+4172,DoS Slowhttptest,DoS Slowhttptest,True
+4173,Web Attack - Brute Force,Web Attack - Brute Force,True
+4174,DoS Hulk,DoS Hulk,True
+4175,BENIGN,BENIGN,True
+4176,SSH-Patator,SSH-Patator,True
+4177,FTP-Patator,FTP-Patator,True
+4178,PortScan,PortScan,True
+4179,DoS Hulk,DoS Hulk,True
+4180,DDoS,DDoS,True
+4181,SSH-Patator,SSH-Patator,True
+4182,PortScan,PortScan,True
+4183,DoS slowloris,DoS slowloris,True
+4184,DoS Hulk,DoS Hulk,True
+4185,DoS slowloris,Web Attack - Brute Force,False
+4186,Bot,Bot,True
+4187,FTP-Patator,FTP-Patator,True
+4188,SSH-Patator,SSH-Patator,True
+4189,SSH-Patator,SSH-Patator,True
+4190,DoS GoldenEye,DoS GoldenEye,True
+4191,DoS slowloris,DoS slowloris,True
+4192,Bot,Bot,True
+4193,Bot,Bot,True
+4194,SSH-Patator,SSH-Patator,True
+4195,DoS Slowhttptest,DoS Slowhttptest,True
+4196,PortScan,PortScan,True
+4197,DDoS,DDoS,True
+4198,BENIGN,BENIGN,True
+4199,DoS GoldenEye,DoS GoldenEye,True
+4200,PortScan,PortScan,True
+4201,Web Attack - Brute Force,Web Attack - Brute Force,True
+4202,DDoS,DDoS,True
+4203,BENIGN,BENIGN,True
+4204,Bot,Bot,True
+4205,BENIGN,BENIGN,True
+4206,DoS Hulk,DoS Hulk,True
+4207,Bot,Bot,True
+4208,DoS Hulk,DoS Hulk,True
+4209,DoS slowloris,DoS slowloris,True
+4210,BENIGN,BENIGN,True
+4211,PortScan,PortScan,True
+4212,FTP-Patator,FTP-Patator,True
+4213,PortScan,PortScan,True
+4214,BENIGN,BENIGN,True
+4215,DoS Hulk,DoS Hulk,True
+4216,DDoS,DDoS,True
+4217,PortScan,PortScan,True
+4218,FTP-Patator,FTP-Patator,True
+4219,SSH-Patator,SSH-Patator,True
+4220,PortScan,PortScan,True
+4221,SSH-Patator,SSH-Patator,True
+4222,DoS Slowhttptest,DoS Slowhttptest,True
+4223,PortScan,PortScan,True
+4224,FTP-Patator,FTP-Patator,True
+4225,DoS GoldenEye,DoS GoldenEye,True
+4226,SSH-Patator,SSH-Patator,True
+4227,DoS Hulk,DoS Hulk,True
+4228,Web Attack - Brute Force,Web Attack - Brute Force,True
+4229,DoS Hulk,DoS Hulk,True
+4230,DoS GoldenEye,DoS GoldenEye,True
+4231,BENIGN,BENIGN,True
+4232,DoS Hulk,DoS Hulk,True
+4233,DoS slowloris,DoS slowloris,True
+4234,Bot,Bot,True
+4235,BENIGN,BENIGN,True
+4236,DoS Slowhttptest,DoS Slowhttptest,True
+4237,BENIGN,BENIGN,True
+4238,PortScan,PortScan,True
+4239,DoS GoldenEye,DoS GoldenEye,True
+4240,SSH-Patator,SSH-Patator,True
+4241,Web Attack - Brute Force,Web Attack - Brute Force,True
+4242,Web Attack - Brute Force,Web Attack - Brute Force,True
+4243,DoS slowloris,DoS slowloris,True
+4244,DDoS,DDoS,True
+4245,PortScan,PortScan,True
+4246,PortScan,PortScan,True
+4247,BENIGN,BENIGN,True
+4248,Bot,Bot,True
+4249,DoS Slowhttptest,DoS Slowhttptest,True
+4250,DoS GoldenEye,DoS GoldenEye,True
+4251,SSH-Patator,SSH-Patator,True
+4252,PortScan,PortScan,True
+4253,DDoS,DDoS,True
+4254,FTP-Patator,FTP-Patator,True
+4255,DoS Hulk,DoS Hulk,True
+4256,DoS GoldenEye,DoS GoldenEye,True
+4257,DDoS,DDoS,True
+4258,Web Attack - Brute Force,Web Attack - Brute Force,True
+4259,DDoS,DDoS,True
+4260,PortScan,PortScan,True
+4261,Web Attack - Brute Force,Web Attack - Brute Force,True
+4262,PortScan,PortScan,True
+4263,FTP-Patator,FTP-Patator,True
+4264,Web Attack - Brute Force,Web Attack - Brute Force,True
+4265,DoS GoldenEye,DoS GoldenEye,True
+4266,DoS slowloris,DoS slowloris,True
+4267,DoS Slowhttptest,DoS Slowhttptest,True
+4268,FTP-Patator,FTP-Patator,True
+4269,Bot,Bot,True
+4270,DoS GoldenEye,DoS GoldenEye,True
+4271,PortScan,PortScan,True
+4272,DoS slowloris,DoS slowloris,True
+4273,PortScan,PortScan,True
+4274,PortScan,PortScan,True
+4275,Web Attack - Brute Force,Web Attack - Brute Force,True
+4276,DoS slowloris,DoS slowloris,True
+4277,DoS Hulk,DoS Hulk,True
+4278,DDoS,DDoS,True
+4279,BENIGN,BENIGN,True
+4280,DoS Hulk,DoS Hulk,True
+4281,DoS slowloris,DoS slowloris,True
+4282,Bot,Bot,True
+4283,DoS Hulk,DoS Hulk,True
+4284,DoS Slowhttptest,DoS Slowhttptest,True
+4285,Web Attack - XSS,Web Attack - XSS,True
+4286,DoS slowloris,DoS slowloris,True
+4287,Web Attack - Brute Force,Web Attack - Brute Force,True
+4288,DoS Slowhttptest,DoS Slowhttptest,True
+4289,SSH-Patator,SSH-Patator,True
+4290,DoS Slowhttptest,DoS Slowhttptest,True
+4291,SSH-Patator,SSH-Patator,True
+4292,DoS GoldenEye,DoS GoldenEye,True
+4293,DDoS,DDoS,True
+4294,DoS slowloris,DoS slowloris,True
+4295,DoS slowloris,DoS slowloris,True
+4296,DoS slowloris,DoS slowloris,True
+4297,DDoS,DDoS,True
+4298,DoS GoldenEye,DoS GoldenEye,True
+4299,Bot,Bot,True
+4300,DoS Hulk,DoS Hulk,True
+4301,DoS Hulk,DoS Hulk,True
+4302,DoS GoldenEye,DoS GoldenEye,True
+4303,DoS Hulk,DoS Hulk,True
+4304,BENIGN,BENIGN,True
+4305,DoS Slowhttptest,DoS Slowhttptest,True
+4306,FTP-Patator,FTP-Patator,True
+4307,Web Attack - XSS,Web Attack - Brute Force,False
+4308,FTP-Patator,FTP-Patator,True
+4309,BENIGN,BENIGN,True
+4310,DoS Slowhttptest,DoS Slowhttptest,True
+4311,DoS slowloris,DoS slowloris,True
+4312,DoS Slowhttptest,DoS Slowhttptest,True
+4313,DDoS,DDoS,True
+4314,Bot,Bot,True
+4315,DoS slowloris,DoS slowloris,True
+4316,FTP-Patator,FTP-Patator,True
+4317,Bot,Bot,True
+4318,BENIGN,BENIGN,True
+4319,FTP-Patator,FTP-Patator,True
+4320,DoS slowloris,DoS slowloris,True
+4321,DoS Slowhttptest,DoS Slowhttptest,True
+4322,DoS slowloris,DoS slowloris,True
+4323,PortScan,PortScan,True
+4324,FTP-Patator,FTP-Patator,True
+4325,FTP-Patator,FTP-Patator,True
+4326,DoS Slowhttptest,DoS Slowhttptest,True
+4327,PortScan,PortScan,True
+4328,FTP-Patator,FTP-Patator,True
+4329,Bot,Bot,True
+4330,DoS slowloris,DoS slowloris,True
+4331,DoS GoldenEye,DoS GoldenEye,True
+4332,BENIGN,BENIGN,True
+4333,PortScan,PortScan,True
+4334,Bot,Bot,True
+4335,DoS Slowhttptest,DoS Slowhttptest,True
+4336,DoS GoldenEye,DoS GoldenEye,True
+4337,Web Attack - XSS,Web Attack - Brute Force,False
+4338,PortScan,PortScan,True
+4339,PortScan,PortScan,True
+4340,DoS GoldenEye,DoS GoldenEye,True
+4341,SSH-Patator,SSH-Patator,True
+4342,BENIGN,BENIGN,True
+4343,BENIGN,BENIGN,True
+4344,DoS slowloris,DoS slowloris,True
+4345,SSH-Patator,SSH-Patator,True
+4346,SSH-Patator,SSH-Patator,True
+4347,DoS Hulk,DoS Hulk,True
+4348,DoS Slowhttptest,DoS Slowhttptest,True
+4349,PortScan,PortScan,True
+4350,DoS Slowhttptest,DoS Slowhttptest,True
+4351,DoS GoldenEye,DoS GoldenEye,True
+4352,PortScan,PortScan,True
+4353,DDoS,DDoS,True
+4354,FTP-Patator,FTP-Patator,True
+4355,BENIGN,BENIGN,True
+4356,SSH-Patator,SSH-Patator,True
+4357,Web Attack - Brute Force,Web Attack - Brute Force,True
+4358,Web Attack - Brute Force,Web Attack - Brute Force,True
+4359,BENIGN,BENIGN,True
+4360,SSH-Patator,SSH-Patator,True
+4361,Bot,Bot,True
+4362,DoS Hulk,DoS Hulk,True
+4363,PortScan,PortScan,True
+4364,DoS slowloris,DoS slowloris,True
+4365,BENIGN,BENIGN,True
+4366,DoS slowloris,DoS slowloris,True
+4367,SSH-Patator,SSH-Patator,True
+4368,Web Attack - XSS,Web Attack - Brute Force,False
+4369,BENIGN,BENIGN,True
+4370,BENIGN,BENIGN,True
+4371,PortScan,PortScan,True
+4372,DoS Hulk,DoS Hulk,True
+4373,BENIGN,BENIGN,True
+4374,DoS Hulk,DoS Hulk,True
+4375,SSH-Patator,SSH-Patator,True
+4376,DoS GoldenEye,DoS GoldenEye,True
+4377,FTP-Patator,FTP-Patator,True
+4378,SSH-Patator,SSH-Patator,True
+4379,DoS GoldenEye,DoS GoldenEye,True
+4380,DoS Slowhttptest,DoS Slowhttptest,True
+4381,SSH-Patator,SSH-Patator,True
+4382,BENIGN,BENIGN,True
+4383,SSH-Patator,SSH-Patator,True
+4384,DoS Slowhttptest,DoS Slowhttptest,True
+4385,DoS GoldenEye,DoS GoldenEye,True
+4386,DoS Slowhttptest,DoS Slowhttptest,True
+4387,FTP-Patator,FTP-Patator,True
+4388,BENIGN,BENIGN,True
+4389,SSH-Patator,SSH-Patator,True
+4390,DDoS,DDoS,True
+4391,DoS Slowhttptest,DoS Slowhttptest,True
+4392,DoS Hulk,DoS Hulk,True
+4393,DDoS,DDoS,True
+4394,Bot,Bot,True
+4395,Web Attack - XSS,Web Attack - Brute Force,False
+4396,DoS GoldenEye,DoS GoldenEye,True
+4397,DoS Hulk,DoS Hulk,True
+4398,SSH-Patator,SSH-Patator,True
+4399,Bot,Bot,True
+4400,Web Attack - Brute Force,Web Attack - Brute Force,True
+4401,Web Attack - Brute Force,Web Attack - Brute Force,True
+4402,DDoS,DDoS,True
+4403,FTP-Patator,FTP-Patator,True
+4404,DoS Slowhttptest,DoS Slowhttptest,True
+4405,BENIGN,BENIGN,True
+4406,DoS GoldenEye,DoS GoldenEye,True
+4407,FTP-Patator,FTP-Patator,True
+4408,DoS Hulk,DoS Hulk,True
+4409,PortScan,PortScan,True
+4410,Bot,Bot,True
+4411,DoS Slowhttptest,DoS Slowhttptest,True
+4412,SSH-Patator,SSH-Patator,True
+4413,DoS slowloris,DoS slowloris,True
+4414,DoS slowloris,DoS slowloris,True
+4415,PortScan,PortScan,True
+4416,FTP-Patator,FTP-Patator,True
+4417,SSH-Patator,SSH-Patator,True
+4418,FTP-Patator,FTP-Patator,True
+4419,Bot,Bot,True
+4420,Bot,Bot,True
+4421,DoS GoldenEye,DoS GoldenEye,True
+4422,PortScan,PortScan,True
+4423,DoS slowloris,DoS slowloris,True
+4424,SSH-Patator,SSH-Patator,True
+4425,DoS slowloris,DoS slowloris,True
+4426,DoS Hulk,DoS Hulk,True
+4427,DoS Hulk,DoS Hulk,True
+4428,BENIGN,BENIGN,True
+4429,Web Attack - Brute Force,Web Attack - Brute Force,True

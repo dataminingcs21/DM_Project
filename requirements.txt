@@ -1,6 +1,8 @@
 # DM_Project - Network Attack Detection (CIC-IDS2017)
-# Target: Python 3.13 (tested resolution), Windows 11 / Linux
+# Tested on Python 3.11, 3.12 and 3.13 (Windows 11 / Linux).
 # Install: pip install -r requirements.txt
+# Only the SHAP pin is Python-version dependent (see below); every other pin
+# resolves on 3.11-3.13.
 
 # --- Data handling ---
 numpy==2.3.5
@@ -17,7 +19,8 @@ joblib==1.5.3          # model persistence
 # --- Data mining extensions (scripts 09-17) ---
 mlxtend==0.25.0        # FP-Growth and association rules
 imbalanced-learn==0.14.2  # SMOTE / resampling inside imblearn Pipelines
-shap==0.54.1           # SHAP explanations (TreeExplainer) of the final model
+shap==0.54.1; python_version >= "3.12"   # SHAP (TreeExplainer) of the final model; 0.54 requires >=3.12
+shap==0.51.0; python_version < "3.12"    # SHAP on Python 3.11 (0.54 dropped 3.11 support)
 lime==0.2.0.1          # LIME explanations (model-agnostic, alongside SHAP) of the final model
 dpkt==1.9.8            # reading .pcap / .pcapng captures in the app
 reportlab==4.5.1       # the PDF report (scripts/18); 5.x needs Pillow 13, which Streamlit 1.52 refuses

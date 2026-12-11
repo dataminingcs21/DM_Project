@@ -7,7 +7,7 @@
   "features": 40,
   "trained_on": "full training split (stratified 80/20, seed 42), same features as the committed pipeline",
   "params": {"n_estimators": 70, "max_depth": 6, "learning_rate": 0.3, "objective": "multi:softprob"},
-  "note": "This is NOT the evaluated system. The reported scores (reports/evaluation/, reports/v2/) describe the full 11-model vote and the v2 leak-free pipeline, distributed via the GitHub Release on tag v2.0.0.",
+  "note": "Legacy v1 demo (WITH Destination Port) for the 'Héritage v1' page. NOT the evaluated system and NOT the v2 pipeline. The evaluated scores are in reports/evaluation/ (v1) and reports/v2/ (the leak-free, port-free v2). To rebuild the evaluated v2 model run scripts/24_final_test.py; the app's own compact v2 stand-in is demo/demo_model_v2.* (scripts/30_build_demo_v2.py).",
   "sklearn": "1.8.0",
   "xgboost": "3.1.3"
 }
