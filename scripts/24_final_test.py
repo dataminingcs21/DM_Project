@@ -43,6 +43,15 @@ from nids.utils.io_utils import dump_joblib, read_parquet, write_json  # noqa: E
 
 TINY_TEST_SUPPORT = 30  # protocol section 3
 FULL_SMOTE_TARGET = 20_000
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def rel_to_repo(path: Path) -> str:
+    """Repo-relative, forward-slashed display path (never an absolute C:\\Users\\... path)."""
+    try:
+        return path.resolve().relative_to(REPO_ROOT).as_posix()
+    except ValueError:  # pragma: no cover - path outside the repo
+        return path.as_posix()
 
 
 def pick_model(confirmatory_json: Path, override_model: str | None, override_strategy: str | None, log):
@@ -101,6 +110,45 @@ def md_table(frame: pd.DataFrame, digits: int = 4) -> str:
     return "\n".join(out)
 
 
+def render_markdown(report: dict, per_class: pd.DataFrame, out: Path) -> str:
+    """Build final_test.md from the report dict (no data access), with a repo-relative path."""
+    fm, rm = report["final_metrics"], report["reference_metrics"]
+    cmp = pd.DataFrame([
+        {"metric": "macro F1 (all 15 classes)", "final": fm["macro_f1"], "decision_tree": rm["macro_f1"]},
+        {"metric": "reliable macro F1 (12 classes >= 30 test rows)", "final": fm["reliable_macro_f1"], "decision_tree": rm["reliable_macro_f1"]},
+        {"metric": "weighted F1", "final": fm["weighted_f1"], "decision_tree": rm["weighted_f1"]},
+        {"metric": "balanced accuracy", "final": fm["balanced_accuracy"], "decision_tree": rm["balanced_accuracy"]},
+        {"metric": "MCC", "final": fm["mcc"], "decision_tree": rm["mcc"]},
+        {"metric": "accuracy", "final": fm["accuracy"], "decision_tree": rm["accuracy"]},
+        {"metric": "attack detection rate", "final": fm["detection_rate"], "decision_tree": rm["detection_rate"]},
+        {"metric": "false-alarm rate", "final": fm["false_alarm_rate"], "decision_tree": rm["false_alarm_rate"]},
+    ])
+    md = ["# Final test-set evaluation (v2, task A6)", "",
+          f"Protocol: `docs/protocol.md`, sections 7 and 11. The test split (**{report['n_test']:,}** rows) is read "
+          "**once**, by the final pipeline refitted on the whole training split and by the Decision-Tree reference. "
+          f"Final model: **{report['final_model']}** with strategy `{report['strategy']}` ({report['selection_reason']}). "
+          f"{len(report['features'])} features (`Destination Port` excluded). Numbers are reported as measured.", "",
+          "## Headline", "", md_table(cmp), "",
+          "`reliable macro F1` leaves out Heartbleed, Sql Injection and Infiltration (fewer than 30 test rows), "
+          "whose single-digit supports make their per-class F1 unstable.", "",
+          "## Per-class (final model)", "", md_table(per_class[["class", "precision", "recall", "f1", "test_support", "reliable"]], 4), "",
+          f"The fitted final pipeline is saved to `artifacts/models/v2_final/` and the test predictions to "
+          f"`{rel_to_repo(out)}` (so every figure and table can be regenerated without reading the test set again). "
+          "Pre-registered statistics (bootstrap CIs, McNemar, Clopper-Pearson) are in `statistics.md` "
+          "(`scripts/29_test_statistics.py`, same predictions).", "",
+          f"Final-model fit {report['fit_seconds']} s; total run {report['minutes']} min."]
+    return "\n".join(md) + "\n"
+
+
+def rewrite_md(out: Path, log) -> int:
+    """Regenerate final_test.md from the saved final_test.json only (no refit, no test-set read)."""
+    report = json.loads((out / "final_test.json").read_text(encoding="utf-8"))
+    per_class = pd.DataFrame(report["per_class"])
+    (out / "final_test.md").write_text(render_markdown(report, per_class, out), encoding="utf-8")
+    log(f"rewrote {rel_to_repo(out / 'final_test.md')} from final_test.json (no data read)")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--model", choices=FINALISTS, default=None)
@@ -108,6 +156,8 @@ def main() -> int:
     parser.add_argument("--out", type=Path, default=settings.REPORTS_DIR / "v2" / "final_test")
     parser.add_argument("--confirmatory-json", type=Path,
                         default=settings.REPORTS_DIR / "v2" / "confirmatory" / "confirmatory_cv.json")
+    parser.add_argument("--rewrite-md", action="store_true",
+                        help="rebuild final_test.md from the saved final_test.json; no refit, no test-set read")
     args = parser.parse_args()
     out: Path = args.out
     out.mkdir(parents=True, exist_ok=True)
@@ -115,6 +165,9 @@ def main() -> int:
 
     def log(msg: str) -> None:
         print(f"[{datetime.now():%H:%M:%S}] {msg}", flush=True)
+
+    if args.rewrite_md:
+        return rewrite_md(out, log)
 
     model_key, strategy, selection_reason = pick_model(args.confirmatory_json, args.model, args.strategy, log)
     X_train, y_train, X_test, y_test, classes, code, features = load_split()
@@ -187,30 +240,8 @@ def main() -> int:
     }
     (out / "final_test.json").write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
 
-    cmp = pd.DataFrame([
-        {"metric": "macro F1 (all 15 classes)", "final": final_metrics["macro_f1"], "decision_tree": ref_metrics["macro_f1"]},
-        {"metric": "reliable macro F1 (12 classes >= 30 test rows)", "final": final_metrics["reliable_macro_f1"], "decision_tree": ref_metrics["reliable_macro_f1"]},
-        {"metric": "weighted F1", "final": final_metrics["weighted_f1"], "decision_tree": ref_metrics["weighted_f1"]},
-        {"metric": "balanced accuracy", "final": final_metrics["balanced_accuracy"], "decision_tree": ref_metrics["balanced_accuracy"]},
-        {"metric": "MCC", "final": final_metrics["mcc"], "decision_tree": ref_metrics["mcc"]},
-        {"metric": "accuracy", "final": final_metrics["accuracy"], "decision_tree": ref_metrics["accuracy"]},
-        {"metric": "attack detection rate", "final": final_metrics["detection_rate"], "decision_tree": ref_metrics["detection_rate"]},
-        {"metric": "false-alarm rate", "final": final_metrics["false_alarm_rate"], "decision_tree": ref_metrics["false_alarm_rate"]},
-    ])
-    md = ["# Final test-set evaluation (v2, task A6)", "",
-          f"Protocol: `docs/protocol.md`, sections 7 and 11. The test split (**{len(y_test):,}** rows) is read "
-          "**once**, by the final pipeline refitted on the whole training split and by the Decision-Tree reference. "
-          f"Final model: **{model_key}** with strategy `{strategy}` ({selection_reason}). "
-          f"{len(features)} features (`Destination Port` excluded). Numbers are reported as measured.", "",
-          "## Headline", "", md_table(cmp), "",
-          "`reliable macro F1` leaves out Heartbleed, Sql Injection and Infiltration (fewer than 30 test rows), "
-          "whose single-digit supports make their per-class F1 unstable.", "",
-          "## Per-class (final model)", "", md_table(per_class[["class", "precision", "recall", "f1", "test_support", "reliable"]], 4), "",
-          f"The fitted final pipeline is saved to `artifacts/models/v2_final/` and the test predictions to `{out}` "
-          "(so every figure and table can be regenerated without reading the test set again).", "",
-          f"Final-model fit {report['fit_seconds']} s; total run {report['minutes']} min."]
-    (out / "final_test.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    log(f"Done in {report['minutes']} min -> {out}")
+    (out / "final_test.md").write_text(render_markdown(report, per_class, out), encoding="utf-8")
+    log(f"Done in {report['minutes']} min -> {rel_to_repo(out)}")
     return 0
 
 

@@ -152,8 +152,14 @@ def raw_of(samples: pd.DataFrame, names: list[str]) -> pd.DataFrame:
 # ---------------------------------------------------------------------------
 # helpers for the page tests
 # ---------------------------------------------------------------------------
+LEGACY_FILE = APP_DIR / "page_legacy_v1.py"
+
+
 def start(env) -> AppTest:
-    app = AppTest.from_file(str(APP_FILE), default_timeout=TIMEOUT)
+    # The legacy v1 detection page is a function-based st.navigation page; it runs itself under
+    # ``if __name__ == "__main__"`` so AppTest can drive it in isolation via from_file. The full
+    # multi-page app is covered by tests/test_app_v2.py.
+    app = AppTest.from_file(str(LEGACY_FILE), default_timeout=TIMEOUT)
     app.run()
     return app
 
@@ -876,7 +882,7 @@ def upload_page():
 
 def run_upload_tab(env, csv_bytes: bytes | None) -> AppTest:
     app = AppTest.from_function(upload_page, default_timeout=TIMEOUT)
-    app.session_state["app_file"] = str(APP_FILE)
+    app.session_state["app_file"] = str(LEGACY_FILE)  # the legacy page carries the CSV upload tab
     if csv_bytes is not None:
         app.session_state["csv_bytes"] = csv_bytes
     app.run()
