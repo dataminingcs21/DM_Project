@@ -30,7 +30,8 @@ from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
-from reportlab.platypus import (Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle)
+from reportlab.platypus import (Image, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer,
+                                 Table, TableStyle)
 
 ROOT = Path(__file__).resolve().parents[1]
 V2 = ROOT / "reports" / "v2"
@@ -55,8 +56,10 @@ def read_csv(p: Path):
 def styles():
     s = getSampleStyleSheet()
     s.add(ParagraphStyle("Body", parent=s["BodyText"], alignment=TA_JUSTIFY, fontSize=10, leading=14, spaceAfter=7))
-    s.add(ParagraphStyle("H1x", parent=s["Heading1"], textColor=ACCENT, fontSize=15, spaceBefore=14, spaceAfter=6))
-    s.add(ParagraphStyle("H2x", parent=s["Heading2"], fontSize=12, spaceBefore=8, spaceAfter=4))
+    # keepWithNext: a heading never stays alone at the bottom of a page — it stays with the content below.
+    s.add(ParagraphStyle("H1x", parent=s["Heading1"], textColor=ACCENT, fontSize=15, spaceBefore=14, spaceAfter=6, keepWithNext=1))
+    s.add(ParagraphStyle("H2x", parent=s["Heading2"], fontSize=12, spaceBefore=8, spaceAfter=4, keepWithNext=1))
+    s.add(ParagraphStyle("H3x", parent=s["Heading3"], fontSize=11, spaceBefore=6, spaceAfter=3, keepWithNext=1))
     s.add(ParagraphStyle("Cap", parent=s["BodyText"], fontSize=8.5, textColor=MUTED, alignment=TA_CENTER, spaceAfter=12))
     s.add(ParagraphStyle("TitleBig", parent=s["Title"], fontSize=24, leading=28))
     s.add(ParagraphStyle("Sub", parent=s["BodyText"], alignment=TA_CENTER, fontSize=12, textColor=MUTED))
@@ -71,18 +74,19 @@ class Figures:
         self.n = 0
 
     def __call__(self, path: Path, caption: str, S, width=14 * cm):
-        out = []
-        if path.is_file():
-            from PIL import Image as PILImage
-            w, h = PILImage.open(path).size
-            self.n += 1
-            img = Image(str(path), width=width, height=width * h / w)
-            out += [img, Paragraph(f"Figure {self.n} — {caption}", S["Cap"])]
-        return out
+        if not path.is_file():
+            return []
+        from PIL import Image as PILImage
+        w, h = PILImage.open(path).size
+        self.n += 1
+        img = Image(str(path), width=width, height=width * h / w)
+        # A figure stays with its caption on the same page.
+        return [KeepTogether([img, Paragraph(f"Figure {self.n} — {caption}", S["Cap"])])]
 
 
 def table(data, S, col_widths=None, header=True):
-    t = Table(data, colWidths=col_widths, hAlign="LEFT")
+    # repeatRows=1: if a table ever has to break across pages, its header row repeats on the next page.
+    t = Table(data, colWidths=col_widths, hAlign="LEFT", repeatRows=1 if header else 0)
     style = [("FONTSIZE", (0, 0), (-1, -1), 8.5), ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#cccccc")),
              ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("TOPPADDING", (0, 0), (-1, -1), 3),
              ("BOTTOMPADDING", (0, 0), (-1, -1), 3)]
@@ -90,7 +94,8 @@ def table(data, S, col_widths=None, header=True):
         style += [("BACKGROUND", (0, 0), (-1, 0), ACCENT), ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
                   ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold")]
     t.setStyle(TableStyle(style))
-    return t
+    # A table stays on one page (best-effort); if it genuinely exceeds a page, repeatRows keeps a header.
+    return KeepTogether([t])
 
 
 def pct(x):
@@ -105,6 +110,7 @@ def build():
     conf = load_json(V2 / "confirmatory" / "confirmatory_cv.json")
     ds = load_json(V2 / "day_split" / "day_split_report.json")
     sj = load_json(STATS / "stat_tests_report.json")
+    demo = load_json(ROOT / "demo" / "demo_model_v2.json")
     fm, rm = ft["final_metrics"], ft["reference_metrics"]
     h = stt["bootstrap"]["headline"]
     mc = stt["mcnemar_final_vs_reference"]
@@ -150,6 +156,8 @@ def build():
       "fixe vers un port de service fixe, si bien que le port de destination identifie presque à lui seul "
       "la classe. Le modèle n'apprenait pas la <i>nature</i> des attaques mais le <i>plan d'adressage</i> de "
       "l'expérience ; transposé à un autre réseau, où ce plan n'existe pas, un tel modèle s'effondrerait. "
+      "La §4 le confirme statistiquement : testée parmi les variables brutes, <i>Destination Port</i> domine "
+      "les tests de dépendance, justement parce qu'elle encode le scénario du banc d'essai. "
       "Des scores élevés obtenus ainsi donnent une fausse impression de maîtrise et constituent, du point de "
       "vue scientifique, un artefact plutôt qu'un résultat.")
     P(f"La v2 est une reconstruction qui place l'<b>honnêteté méthodologique</b> au même rang que la "
@@ -339,9 +347,16 @@ def build():
             rows.append([str(r["feature"])[:30], f"{r['statistic']:.0f}", f"{r['effect_size']:.3f}", str(r["effect"])])
         story.append(table(rows, S, [6.5 * cm, 3 * cm, 2.6 * cm, 2.5 * cm]))
         SP()
-    P("<i>Destination Port</i> arrive en tête (epsilon² ≈ 0,84), devant des variables de comportement réel "
-      "(longueur des paquets en retour, temps inter-arrivées, débits). C'est le signal d'alarme attendu : "
-      "la variable fuitée domine le classement, ce qui motive directement son exclusion du modèle v2.")
+    P(f"<i>Destination Port</i> arrive en tête (epsilon² ≈ 0,84), devant des variables de comportement réel "
+      f"(longueur des paquets en retour, temps inter-arrivées, débits). Un point de méthode est ici "
+      f"essentiel : ces cinq tests portent sur les <b>{sj.get('n_features', 66)} variables nettoyées, avant "
+      f"toute sélection</b> — <i>Destination Port</i> y est donc présente. Si elle ressort aussi fortement "
+      f"discriminante au chi-deux comme à Kruskal-Wallis, ce n'est pas parce qu'elle décrit un comportement "
+      f"d'attaque, mais parce qu'elle <b>encode le scénario du banc d'essai</b> : chaque type d'attaque y est "
+      f"lancé vers un port de service fixe, si bien que le port identifie presque la classe. C'est "
+      f"exactement la fuite diagnostiquée en §1, et c'est la raison pour laquelle <i>Destination Port</i> est "
+      f"<b>exclue du modèle</b> v2 (protocole §5) : une variable statistiquement forte mais sans valeur de "
+      f"généralisation. Les variables de comportement qui la suivent, elles, sont conservées.")
 
     ch, mw = summ.get("chi2", {}), summ.get("mannwhitney", {})
     H2("4.3 Indépendance variable-classe (chi-deux)")
@@ -710,6 +725,15 @@ def build():
       "(centaines de Mo) ni le modèle évalué (~266 Mo). Les pages d'analyse lisent les petits fichiers "
       "committés dans <tt>reports/</tt>, et la détection utilise un <b>modèle démo compact sans port</b> "
       "(~4 Mo) : la démonstration est reproductible sans téléchargement lourd.")
+    if isinstance(demo.get("agreement_with_v2_final_on_train_sample"), (int, float)):
+        ag = demo["agreement_with_v2_final_on_train_sample"]
+        asmp = demo.get("agreement_sample", {})
+        P(f"Ce modèle démo n'est <b>pas</b> le modèle évalué, mais il lui reste fidèle : sur un échantillon "
+          f"stratifié de {asmp.get('rows', 20000):,} flux du <b>split d'entraînement</b> (le test n'est "
+          f"jamais lu), ses prédictions coïncident avec celles de la forêt aléatoire évaluée "
+          f"(<tt>artifacts/models/v2_final</tt>) dans <b>{ag * 100:.1f} %</b> des cas. La démonstration "
+          f"reflète donc fidèlement le comportement du système évalué, tout en restant assez petite pour "
+          f"être committée.")
     P("La fiabilité de l'application est elle-même testée. Chaque page est exécutée sans navigateur à l'aide "
       "de l'outil <tt>AppTest</tt> de Streamlit — un test par page vérifie qu'elle se charge, lit ses "
       "fichiers et produit ses éléments sans erreur — et les fonctions statistiques ont leurs cas de "
@@ -800,13 +824,40 @@ def build():
     ]:
         story.append(Paragraph(r, S["Ref"]))
 
-    return story
+    return glue_headings_to_blocks(story, S)
+
+
+def glue_headings_to_blocks(flowables, S):
+    """Keep a heading on the same page as the table/figure that immediately follows it.
+
+    ReportLab's ``keepWithNext`` (set on the heading styles) handles a heading followed by text, but it
+    does not compose with a following ``KeepTogether`` (our tables and figures). So when a heading is
+    immediately followed by such a block, we merge the two into one ``KeepTogether`` — no title can then
+    be left orphaned at the bottom of a page above its table.
+    """
+    heads = {"H1x", "H2x", "H3x"}
+    out, i, n = [], 0, len(flowables)
+    while i < n:
+        fl = flowables[i]
+        if isinstance(fl, Paragraph) and getattr(fl.style, "name", "") in heads:
+            j = i + 1
+            while j < n and isinstance(flowables[j], Spacer):
+                j += 1
+            if j < n and isinstance(flowables[j], KeepTogether):
+                out.append(KeepTogether(flowables[i:j + 1]))
+                i = j + 1
+                continue
+        out.append(fl)
+        i += 1
+    return out
 
 
 def count_words(story) -> int:
     total = 0
     for fl in story:
-        if isinstance(fl, Paragraph):
+        if isinstance(fl, KeepTogether):
+            total += count_words(fl._content)
+        elif isinstance(fl, Paragraph) and fl.style.name != "Cap":
             try:
                 total += len(fl.getPlainText().split())
             except Exception:

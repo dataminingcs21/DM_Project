@@ -81,6 +81,18 @@ def render() -> None:
         ("7", "Explicabilité : SHAP (et LIME, présenté comme une limite)."),
         ("v2", "Reconstruction sans fuite : pipeline, sélection, évaluation test, généralisation par jour."),
     ])
+    dm = V.demo_meta()
+    if dm is not None and isinstance(dm.get("agreement_with_v2_final_on_train_sample"), (int, float)):
+        ag = dm["agreement_with_v2_final_on_train_sample"]
+        rows = dm.get("agreement_sample", {}).get("rows", 20000)
+        st.info(
+            f"**Modèle démo compact** (servi depuis un clone neuf, ~4 Mo) : ce n'est **pas** le modèle "
+            f"évalué, mais sur un échantillon stratifié de {rows:,} flux du split d'entraînement (le test "
+            f"n'est jamais lu), ses prédictions coïncident avec celles de la forêt évaluée dans "
+            f"**{ag:.1%}** des cas.",
+            icon="🔁",
+        )
+
     st.caption(
         "Les chiffres de cette page proviennent de `reports/v2/final_test/` et `reports/v2/day_split/`. "
         "La page *Héritage v1 (avec port)* conserve l'ancien vote à 11 modèles, clairement étiqueté."

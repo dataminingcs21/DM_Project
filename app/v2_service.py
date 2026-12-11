@@ -64,6 +64,11 @@ def day_split() -> dict | None:
     return D.read_json(str(DAYSPLIT_DIR / "day_split_report.json"))
 
 
+def demo_meta() -> dict | None:
+    """Metadata of the committed compact demo model (demo/demo_model_v2.json)."""
+    return D.read_json(str(settings.DEMO_DIR / "demo_model_v2.json"))
+
+
 def s1_summary() -> pd.DataFrame | None:
     return D.read_csv(str(SCREEN_DIR / "s1_summary.csv"))
 
