@@ -36,7 +36,7 @@ un **modèle démo compact sans port** (`demo/demo_model_v2.joblib`, ~4 Mo). Les
 
 ## Données
 
-7 fichiers CSV de CIC-IDS2017 (une semaine de capture), nettoyés et fusionnés en 2 522 362 flux.
+8 fichiers CSV de CIC-IDS2017 (une semaine de capture), nettoyés et fusionnés en 2 522 362 flux.
 Découpage **stratifié 80/20** (graine 42) : **2 017 889** lignes d'entraînement, **504 473** de test.
 Le jeu de test n'est lu **qu'une fois**, à la toute fin.
 
@@ -103,7 +103,7 @@ groupe `Héritage v1 (avec port)` (l'ancien vote à 11 modèles, étiqueté, **n
 | Pipeline hermétique (sans fuite) | `src/nids/modeling/candidates.py`, `src/nids/preprocessing/pipeline_builder.py` ; protocole §4 |
 | Application multi-volets | `app/` — pages Accueil, Analyse 1–7, Reconstruction v2, Héritage v1 |
 | ≥ 10 figures EDA | `reports/eda/`, `scripts/02_run_eda.py`, notebook `03_rebuild_eda_v2.ipynb` |
-| ≥ 4 tests statistiques | `reports/v2/final_test/statistics.json` (bootstrap, McNemar, Clopper–Pearson, diff appariée) ; `scripts/29_test_statistics.py` |
+| ≥ 4 tests statistiques | **Validation des variables** : `reports/stats/` (chi-deux, ANOVA, Kruskal–Wallis, Shapiro–Wilk, Mann–Whitney U, correction de Holm, tailles d'effet), `scripts/19_stat_tests.py`, page *3. Validation statistique*. **Évaluation** : `reports/v2/final_test/statistics.json` (bootstrap, McNemar, Clopper–Pearson, diff appariée), `scripts/29_test_statistics.py` |
 | CV stratifiée ≥ 4 modèles | `reports/v2/screening/s1_summary.csv` (7 candidats), `reports/v2/confirmatory/` (3 finalistes) |
 | Inférence CSV | Page *5. Inférence par lot (CSV)* ; `src/nids/prediction/v2_predictor.py` |
 | Notebooks exécutés | `notebooks/` (voir `notebooks/README.md`) |
