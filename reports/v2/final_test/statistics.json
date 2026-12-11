@@ -1,0 +1,219 @@
+{
+  "generated_at": "2026-12-11T14:55:11",
+  "protocol": "docs/protocol.md, section 10",
+  "source": {
+    "dir": "reports/v2/final_test",
+    "arrays": [
+      "y_test.npy",
+      "pred_final.npy",
+      "pred_reference.npy"
+    ],
+    "note": "no dataset read, no model refit; derived from stored predictions only"
+  },
+  "final_model": "random_forest",
+  "reference_model": "decision_tree",
+  "n_test": 504473,
+  "bootstrap": {
+    "confidence": 0.95,
+    "replicates": 1000,
+    "seed": 42,
+    "resampling": "stratified (within each true class; class supports preserved)",
+    "headline": {
+      "macro_f1": {
+        "estimate": 0.903325927965513,
+        "ci_low": 0.8658084226921826,
+        "ci_high": 0.9270329245331107,
+        "boot_mean": 0.900783792027422,
+        "boot_std": 0.015597102802974987
+      },
+      "reliable_macro_f1": {
+        "estimate": 0.913789444588926,
+        "ci_low": 0.905590820336047,
+        "ci_high": 0.922449305579953,
+        "boot_mean": 0.9138136538056912,
+        "boot_std": 0.004353755828016442
+      },
+      "balanced_accuracy": {
+        "estimate": 0.883780772108716,
+        "ci_low": 0.8450173808306322,
+        "ci_high": 0.9204908661581555,
+        "boot_mean": 0.8839039564975567,
+        "boot_std": 0.01924413498999097
+      },
+      "mcc": {
+        "estimate": 0.9951898818126999,
+        "ci_low": 0.99487336133769,
+        "ci_high": 0.9955268883978813,
+        "boot_mean": 0.9951873430916448,
+        "boot_std": 0.00016676435975508864
+      }
+    },
+    "per_class_f1": {
+      "BENIGN": {
+        "estimate": 0.9993189822661074,
+        "ci_low": 0.9992664283756753,
+        "ci_high": 0.99937504807895,
+        "boot_mean": 0.9993187672897064,
+        "boot_std": 2.7577683632070492e-05,
+        "reliable": true
+      },
+      "Bot": {
+        "estimate": 0.8235294117647058,
+        "ci_low": 0.7940379403794038,
+        "ci_high": 0.8507335561603999,
+        "boot_mean": 0.8235180943113686,
+        "boot_std": 0.014732504884987533,
+        "reliable": true
+      },
+      "DDoS": {
+        "estimate": 0.9998632839202359,
+        "ci_low": 0.9997460788718089,
+        "ci_high": 0.9999609405515195,
+        "boot_mean": 0.9998627156844843,
+        "boot_std": 5.126846705738265e-05,
+        "reliable": true
+      },
+      "DoS GoldenEye": {
+        "estimate": 0.9943916118019995,
+        "ci_low": 0.9921721155623756,
+        "ci_high": 0.9965903970772579,
+        "boot_mean": 0.9943920392617163,
+        "boot_std": 0.0011678616174535207,
+        "reliable": true
+      },
+      "DoS Hulk": {
+        "estimate": 0.9977149798976079,
+        "ci_low": 0.9973676248225545,
+        "ci_high": 0.9980329794141013,
+        "boot_mean": 0.9977134350189298,
+        "boot_std": 0.0001765594915002237,
+        "reliable": true
+      },
+      "DoS Slowhttptest": {
+        "estimate": 0.9668997668997669,
+        "ci_low": 0.9592116593472833,
+        "ci_high": 0.9740712714497646,
+        "boot_mean": 0.9668575251135882,
+        "boot_std": 0.00390642180977125,
+        "reliable": true
+      },
+      "DoS slowloris": {
+        "estimate": 0.9958120055839925,
+        "ci_low": 0.9929937643011976,
+        "ci_high": 0.99860529986053,
+        "boot_mean": 0.9958348065976991,
+        "boot_std": 0.001418803527543009,
+        "reliable": true
+      },
+      "FTP-Patator": {
+        "estimate": 0.9974662162162162,
+        "ci_low": 0.9953449005501481,
+        "ci_high": 0.9991568296795953,
+        "boot_mean": 0.9974727976745521,
+        "boot_std": 0.0010213676442012603,
+        "reliable": true
+      },
+      "Heartbleed": {
+        "estimate": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "boot_mean": 1.0,
+        "boot_std": 0.0,
+        "reliable": false
+      },
+      "Infiltration": {
+        "estimate": 0.7272727272727273,
+        "ci_low": 0.25,
+        "ci_high": 0.923076923076923,
+        "boot_mean": 0.7082120823620822,
+        "boot_std": 0.1653580700508048,
+        "reliable": false
+      },
+      "PortScan": {
+        "estimate": 0.9946286653877775,
+        "ci_low": 0.9938889771340206,
+        "ci_high": 0.9953400262663367,
+        "boot_mean": 0.9946063846940487,
+        "boot_std": 0.0003759283154083788,
+        "reliable": true
+      },
+      "SSH-Patator": {
+        "estimate": 0.9953198127925117,
+        "ci_low": 0.9913860610806579,
+        "ci_high": 0.9984447900466563,
+        "boot_mean": 0.9953693992896685,
+        "boot_std": 0.0019301852004883697,
+        "reliable": true
+      },
+      "Web Attack - Brute Force": {
+        "estimate": 0.773109243697479,
+        "ci_low": 0.7400880834261415,
+        "ci_high": 0.8064039344262295,
+        "boot_mean": 0.7730795368844626,
+        "boot_std": 0.016863962871487066,
+        "reliable": true
+      },
+      "Web Attack - Sql Injection": {
+        "estimate": 0.8571428571428571,
+        "ci_low": 0.4,
+        "ci_high": 1.0,
+        "boot_mean": 0.8377809523809524,
+        "boot_std": 0.16331319075048112,
+        "reliable": false
+      },
+      "Web Attack - XSS": {
+        "estimate": 0.4274193548387097,
+        "ci_low": 0.3529176470588235,
+        "ci_high": 0.5019320401790521,
+        "boot_mean": 0.42773834384807047,
+        "boot_std": 0.03746978560080357,
+        "reliable": true
+      }
+    },
+    "macro_f1_difference_final_minus_reference": {
+      "estimate": 0.005663243562142761,
+      "ci_low": -0.01772296099097202,
+      "ci_high": 0.024180947803702627,
+      "boot_mean": 0.004328959995616367,
+      "boot_std": 0.0108126491420407,
+      "excludes_zero": false
+    }
+  },
+  "mcnemar_final_vs_reference": {
+    "b_final_wrong_ref_right": 192,
+    "c_final_right_ref_wrong": 238,
+    "n_discordant": 430,
+    "method": "chi-square (continuity-corrected)",
+    "statistic": 4.709302325581396,
+    "p_value": 0.029999824116354608
+  },
+  "tiny_class_recall": [
+    {
+      "class": "Heartbleed",
+      "detected": 2,
+      "support": 2,
+      "recall": 1.0,
+      "recall_ci_low": 0.15811388300841903,
+      "recall_ci_high": 1.0,
+      "confidence": 0.95
+    },
+    {
+      "class": "Infiltration",
+      "detected": 4,
+      "support": 7,
+      "recall": 0.5714285714285714,
+      "recall_ci_low": 0.18405156764008304,
+      "recall_ci_high": 0.9010117215574921,
+      "confidence": 0.95
+    },
+    {
+      "class": "Web Attack - Sql Injection",
+      "detected": 3,
+      "support": 4,
+      "recall": 0.75,
+      "recall_ci_low": 0.19412044968324346,
+      "recall_ci_high": 0.9936905367902902,
+      "confidence": 0.95
+    }
+  ]
+}

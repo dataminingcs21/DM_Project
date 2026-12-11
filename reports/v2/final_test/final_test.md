@@ -37,6 +37,6 @@ Protocol: `docs/protocol.md`, sections 7 and 11. The test split (**504,473** row
 | Web Attack - Sql Injection | 1.0000 | 0.7500 | 0.8571 | 4 | False |
 | Heartbleed | 1.0000 | 1.0000 | 1.0000 | 2 | False |
 
-The fitted final pipeline is saved to `artifacts/models/v2_final/` and the test predictions to `C:\Users\abdou\Desktop\DM_Project\reports\v2\final_test` (so every figure and table can be regenerated without reading the test set again).
+The fitted final pipeline is saved to `artifacts/models/v2_final/` and the test predictions to `reports/v2/final_test` (so every figure and table can be regenerated without reading the test set again). Pre-registered statistics (bootstrap CIs, McNemar, Clopper-Pearson) are in `statistics.md` (`scripts/29_test_statistics.py`, same predictions).
 
 Final-model fit 407.6 s; total run 8.6 min.
