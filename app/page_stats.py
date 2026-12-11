@@ -113,7 +113,7 @@ def live_section() -> None:
 
 
 def render() -> None:
-    st.title("Statistical validation")
+    st.title("3. Validation statistique")
     style.hero("Five formal hypothesis tests check what the exploratory figures suggest: chi-square, ANOVA, Kruskal-Wallis, Shapiro-Wilk and Mann-Whitney U.", ["5 tests", "Holm correction", "effect sizes", "66 features"])
     st.subheader("A. Every feature (step 19)")
     precomputed_section()

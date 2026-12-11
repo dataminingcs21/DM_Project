@@ -192,7 +192,7 @@ def sample_figures(df: pd.DataFrame) -> int:
 
 
 def render() -> None:
-    st.title("Exploratory analysis")
+    st.title("2. Visualisations EDA")
     style.hero("Interactive figures: hover for values, change features and classes. Part A uses tables computed on all 2.8 million raw rows; part B uses the class-capped analysis sample.", ["13 figures", "interactive", "distributions", "correlations", "class profiles"])
     st.subheader("A. Full data (step 02)")
     n = full_data_figures()

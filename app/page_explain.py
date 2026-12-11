@@ -130,7 +130,7 @@ def _lime_section() -> None:
 
 
 def render() -> None:
-    st.title("Explainability (SHAP + LIME)")
+    st.title("7. Explicabilité (SHAP + LIME)")
     style.hero(
         "Two explanation methods over the v2 leak-free pipeline: exact TreeSHAP (global, per-class, per-flow) and "
         "model-agnostic LIME, plus how well they agree.",

@@ -122,7 +122,7 @@ def interactive_section() -> None:
 
 
 def render() -> None:
-    st.title("Data quality")
+    st.title("1. Qualité des données")
     style.hero("Duplicates, missing and infinite values, types, impossible values and class balance: what was wrong with the raw data and how it was handled.", ["inspection", "cleaning", "duplicates", "missing values", "types"])
     raw_dataset_section()
     st.divider()

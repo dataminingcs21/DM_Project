@@ -91,7 +91,7 @@ def _confirmatory_section(summary: list, tests: pd.DataFrame | None, selected: s
 
 
 def render() -> None:
-    st.title("Model selection (v2)")
+    st.title("Sélection de modèle (v2)")
     style.hero(
         "How the final model was chosen, before the test set was touched: a cheap screening to rank candidates and "
         "pick an imbalance strategy, then a full-data confirmatory cross-validation.",

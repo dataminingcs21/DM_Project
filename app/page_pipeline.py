@@ -51,7 +51,7 @@ def _imbalance_chart(class_counts: list) -> None:
 
 
 def render() -> None:
-    st.title("Pipeline & features (v2)")
+    st.title("Pipeline & variables (v2)")
     style.hero(
         "The architectural defence against leakage: every data-derived step lives inside one pipeline that is "
         "refitted from scratch in each cross-validation fold, so nothing it learns has seen the validation rows.",

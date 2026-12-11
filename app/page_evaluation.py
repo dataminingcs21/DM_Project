@@ -94,7 +94,7 @@ def _confusion(matrix: pd.DataFrame) -> None:
 
 
 def render() -> None:
-    st.title("Test-set evaluation (v2)")
+    st.title("Évaluation sur le test (v2)")
     style.hero(
         "The test set, read exactly once: the final model's honest numbers, its per-class breakdown and confusion "
         "matrix, against a transparent decision-tree reference.",

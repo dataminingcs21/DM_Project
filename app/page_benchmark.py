@@ -1,169 +1,162 @@
-"""Page 4 - Model benchmark and batch inference.
+"""Page 4 — Benchmark des modèles (v2, sans `Destination Port`).
 
-A. Hermetic benchmark (step 20): baselines vs ensembles, whole pipeline cross-validated (stratified k-fold).
-B. Full-data evaluation of the 11 models (steps 06-07) and the ensembles (step 13).
-C. Batch inference with the saved hermetic pipeline: upload a CSV, get predictions, download them.
+Trois vues, toutes lues dans ``reports/v2/`` :
+
+A. **Screening (S1)** — les 7 candidats, modèles de **base** (Dummy, régression logistique, arbre de
+   décision) vs **ensembles** (forêt aléatoire, Extra Trees, XGBoost, LightGBM), en CV stratifiée
+   (moyenne ± écart-type sur les plis).
+B. **CV confirmatoire** — les trois finalistes sur l'ensemble des données d'entraînement (5×2).
+C. **Test** — le modèle final sur le jeu de test, avec les intervalles de confiance bootstrap 95 %
+   (``scripts/29_test_statistics.py``).
 """
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import altair as alt
-import numpy as np
 import pandas as pd
 import streamlit as st
-from sklearn.metrics import accuracy_score, f1_score
 
-import analysis_data as D
 import style
-from config import settings
+import v2_service as V
 
-FAMILY_COLORS = alt.Scale(domain=["floor", "baseline", "ensemble"], range=[style.MUTED, style.WARN, style.ACCENT])
-MAX_ROWS = 100_000
+FAMILY_COLORS = alt.Scale(domain=["base", "ensemble"], range=[style.WARN, style.ACCENT])
+FAMILY_FR = {"base": "base", "ensemble": "ensemble", "autre": "autre"}
 
 
-def hermetic_section() -> None:
-    summary = D.read_csv(str(D.BENCH_DIR / "cv_summary.csv"))
-    folds = D.read_csv(str(D.BENCH_DIR / "cv_folds.csv"))
-    report = D.read_json(str(D.BENCH_DIR / "benchmark_report.json"))
-    if summary is None or folds is None or report is None:
-        D.missing_hint(D.BENCH_DIR / "cv_summary.csv", "20_pipeline_benchmark.py")
+def _with_display(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.copy()
+    df["modèle"] = df["model"].map(V.DISPLAY).fillna(df["model"])
+    df["famille"] = df["model"].map(V.family_of)
+    return df
+
+
+def screening_section() -> None:
+    s1 = V.s1_summary()
+    if s1 is None:
+        V.missing_v2_hint(V.SCREEN_DIR / "s1_summary.csv", "22_screening.py")
         return
-    best = summary.iloc[0]
-    style.kpi_row(
-        [
-            ("Models compared", f"{len(summary)}", "floor, baselines, ensembles", None),
-            ("CV", f"{report['folds']}-fold stratified", f"{report['dev_rows']:,} rows, pipeline refitted per fold", None),
-            ("Best CV macro F1", f"{best['macro_f1_mean']:.4f}", f"{best['display']} (std {best['macro_f1_std']:.4f})", style.ACCENT),
-            ("Hold-out macro F1", f"{report['holdout']['macro_f1']:.4f}", f"{report['holdout_rows']:,} untouched rows", style.BENIGN),
-        ]
+    df = _with_display(s1)
+    st.markdown(
+        "Étage S1 du protocole : les 7 candidats avec pondération de classes, sur un échantillon stratifié "
+        "de 25 % des données d'entraînement, pipeline sans fuite refait dans chaque pli. "
+        "**Métrique primaire : macro-F1 (15 classes).**"
     )
-    st.write("")
-    metric = st.selectbox("Metric", ["macro_f1", "balanced_accuracy", "mcc", "weighted_f1", "accuracy", "detection_rate", "false_alarm_rate", "fit_seconds"], key="b_metric")
-    c1, c2 = st.columns(2)
-    with c1:
-        bars = alt.Chart(summary).mark_bar().encode(
-            x=alt.X(f"{metric}_mean:Q", title=f"{metric} (mean over folds)"), y=alt.Y("display:N", sort="-x", title=None),
-            color=alt.Color("family:N", scale=FAMILY_COLORS), tooltip=["display", "family", alt.Tooltip(f"{metric}_mean:Q", format=".4f"), alt.Tooltip(f"{metric}_std:Q", format=".4f")],
-        )
-        err = alt.Chart(summary).mark_errorbar(color="white").encode(x=f"{metric}_mean:Q", xError=f"{metric}_std:Q", y=alt.Y("display:N", sort="-x"))
-        st.altair_chart((bars + err).properties(title="Baselines vs ensembles", height=320), width="stretch")
-    with c2:
-        f = folds[folds["model"] != "dummy"] if metric != "fit_seconds" else folds
-        st.altair_chart(
-            alt.Chart(f).mark_line(point=True).encode(x=alt.X("fold:O"), y=alt.Y(f"{metric}:Q", scale=alt.Scale(zero=False)), color=alt.Color("display:N", title="model"), tooltip=["display", "fold", alt.Tooltip(f"{metric}:Q", format=".4f")]).properties(title="Per fold (same folds for every model)", height=320),
-            width="stretch",
-        )
-    cols = ["display", "family"] + [c for c in summary.columns if c.endswith("_mean") or c.endswith("_std")]
-    st.dataframe(summary[cols].round(4), hide_index=True, width="stretch")
-    paired = D.read_csv(str(D.BENCH_DIR / "paired_vs_baseline.csv"))
-    if paired is not None:
-        st.markdown(f"**Paired fold differences against the best baseline ({report['best_baseline'].replace('_', ' ')})**")
-        st.dataframe(paired.round(4), hide_index=True, width="stretch")
-    per_class = D.read_csv(str(D.BENCH_DIR / "per_class_f1_oof.csv"))
-    if per_class is not None:
-        long = per_class.melt(id_vars=["class", "support"], var_name="model", value_name="F1")
-        st.altair_chart(
-            alt.Chart(long).mark_rect().encode(
-                x=alt.X("model:N", title=None, axis=alt.Axis(labelAngle=-30)), y=alt.Y("class:N", title=None),
-                color=alt.Color("F1:Q", scale=alt.Scale(scheme="redyellowgreen", domain=[0, 1])), tooltip=["class", "support", "model", alt.Tooltip("F1:Q", format=".3f")],
-            ).properties(title="Error analysis: out-of-fold F1 per class", height=420),
-            width="stretch",
-        )
-    cm_files = sorted(D.BENCH_DIR.glob("confusion_*_oof.csv"))
-    if cm_files:
-        cm = pd.read_csv(cm_files[0], index_col=0)
-        long = cm.reset_index(names="true").melt(id_vars="true", var_name="predicted", value_name="flows")
-        long["row_share"] = long["flows"] / long.groupby("true")["flows"].transform("sum").replace(0, 1)
-        st.altair_chart(
-            alt.Chart(long[long["flows"] > 0]).mark_rect().encode(
-                x=alt.X("predicted:N", axis=alt.Axis(labelAngle=-50)), y="true:N", color=alt.Color("row_share:Q", scale=alt.Scale(scheme="blues")), tooltip=["true", "predicted", "flows", alt.Tooltip("row_share:Q", format=".2%")],
-            ).properties(title=f"Out-of-fold confusion matrix of {best['display']} (colour = share of the true class)", height=460),
-            width="stretch",
-        )
-    with st.expander("Full benchmark report (reports/benchmark/benchmark_report.md)"):
-        p = D.BENCH_DIR / "benchmark_report.md"
-        st.markdown(p.read_text(encoding="utf-8") if p.is_file() else "not found")
+    metric = st.selectbox("Métrique", {
+        "macro_f1_plain": "macro-F1 (15 classes)",
+        "reliable_macro_f1_corrected": "macro-F1 fiable (12 classes)",
+        "balanced_accuracy": "exactitude équilibrée",
+    }.keys(), format_func=lambda k: {
+        "macro_f1_plain": "macro-F1 (15 classes)",
+        "reliable_macro_f1_corrected": "macro-F1 fiable (12 classes)",
+        "balanced_accuracy": "exactitude équilibrée",
+    }[k], key="bench_metric")
+    mean_col, std_col = f"{metric}_mean", f"{metric}_std"
+    bars = alt.Chart(df).mark_bar().encode(
+        x=alt.X(f"{mean_col}:Q", title="moyenne sur les plis"),
+        y=alt.Y("modèle:N", sort="-x", title=None),
+        color=alt.Color("famille:N", scale=FAMILY_COLORS, title="famille"),
+        tooltip=["modèle", "famille", alt.Tooltip(f"{mean_col}:Q", format=".4f", title="moyenne"),
+                 alt.Tooltip(f"{std_col}:Q", format=".4f", title="écart-type")],
+    )
+    err = alt.Chart(df).mark_errorbar(color="white").encode(
+        x=f"{mean_col}:Q", xError=f"{std_col}:Q", y=alt.Y("modèle:N", sort="-x"))
+    st.altair_chart((bars + err).properties(title="Modèles de base vs ensembles (CV stratifiée)", height=320),
+                    width="stretch")
+    show = df[["modèle", "famille", "macro_f1_plain_mean", "macro_f1_plain_std",
+               "reliable_macro_f1_corrected_mean", "reliable_macro_f1_corrected_std",
+               "balanced_accuracy_mean"]].round(4)
+    show.columns = ["modèle", "famille", "macro-F1 moy.", "macro-F1 σ", "macro-F1 fiable moy.",
+                    "macro-F1 fiable σ", "exact. équilibrée"]
+    st.dataframe(show.sort_values("macro-F1 moy.", ascending=False), hide_index=True, width="stretch")
+    st.caption("Les modèles de base (Dummy, régression logistique, arbre) situent le plancher ; "
+               "les ensembles (forêt, Extra Trees, XGBoost, LightGBM) les dominent nettement.")
 
 
-def full_data_section() -> None:
-    comp = D.read_csv(str(D.EVAL_DIR / "model_comparison_tuned.csv"))
-    ens = D.read_csv(str(settings.EXPERIMENTS_REPORT_DIR / "ensembles" / "ensembles_comparison.csv"))
-    if comp is None:
-        D.missing_hint(D.EVAL_DIR / "model_comparison_tuned.csv", "06_evaluate.py --stage tuned")
+def confirmatory_section() -> None:
+    rep = V.confirmatory()
+    if rep is None:
+        V.missing_v2_hint(V.CONFIRM_DIR / "confirmatory_cv.json", "23_confirmatory_cv.py")
         return
-    st.markdown("The 11 models of the detection page, trained on 2 million rows and scored on the 504,473 held-out flows (real class mix).")
-    long = comp.melt(id_vars=["model"], value_vars=["baseline_macro_f1", "tuned_macro_f1"], var_name="version", value_name="macro F1")
-    long["version"] = long["version"].str.replace("_macro_f1", "")
+    df = _with_display(pd.DataFrame(rep["summary"]))
+    st.markdown(
+        f"CV confirmatoire **{rep.get('cv', '5×2')}** sur **{rep['train_rows']:,}** lignes d'entraînement, "
+        f"{len(rep['features'])} variables (`Destination Port` exclue), aucune ligne de test lue."
+    )
+    long = df.melt(id_vars=["modèle"], value_vars=["macro_f1_corrected_mean", "reliable_macro_f1_corrected_mean"],
+                   var_name="métrique", value_name="valeur")
+    long["métrique"] = long["métrique"].map({
+        "macro_f1_corrected_mean": "macro-F1 (15 cl.)", "reliable_macro_f1_corrected_mean": "macro-F1 fiable (12 cl.)"})
     st.altair_chart(
         alt.Chart(long).mark_bar().encode(
-            y=alt.Y("model:N", sort="-x", title=None), x=alt.X("macro F1:Q", scale=alt.Scale(domain=[0, 1])), yOffset="version:N",
-            color=alt.Color("version:N", scale=alt.Scale(range=[style.MUTED, style.ACCENT])), tooltip=["model", "version", alt.Tooltip("macro F1:Q", format=".4f")],
-        ).properties(title="Test macro F1, baseline vs tuned (11 models)", height=420),
+            y=alt.Y("modèle:N", title=None), x=alt.X("valeur:Q", scale=alt.Scale(domain=[0.8, 0.95])),
+            yOffset="métrique:N", color=alt.Color("métrique:N", scale=alt.Scale(range=[style.ACCENT, style.BENIGN])),
+            tooltip=["modèle", "métrique", alt.Tooltip("valeur:Q", format=".4f")],
+        ).properties(title="Finalistes : macro-F1 primaire vs fiable", height=260),
         width="stretch",
     )
-    if ens is not None:
-        st.markdown("**Ensembles (step 13): votes and stacking learnt from out-of-fold predictions**")
-        st.dataframe(ens.round(4), hide_index=True, width="stretch")
+    show = df[["modèle", "macro_f1_corrected_mean", "macro_f1_corrected_std",
+               "reliable_macro_f1_corrected_mean", "reliable_macro_f1_corrected_std",
+               "false_alarm_rate_mean"]].round(4)
+    show.columns = ["modèle", "macro-F1 moy.", "macro-F1 σ", "macro-F1 fiable moy.", "macro-F1 fiable σ", "fausses alertes"]
+    st.dataframe(show, hide_index=True, width="stretch")
+    selected = V.DISPLAY.get(rep.get("selected_final_model", ""), rep.get("selected_final_model", ""))
+    st.warning(
+        f"**Sélection : {selected}.** Le script a classé sur le macro-F1 **fiable** (co-primaire), alors que "
+        "la règle pré-enregistrée (protocole §3/§6) classe sur le macro-F1 **primaire** (15 classes), sur "
+        "lequel XGBoost mène (+0,029). La forêt est conservée pour une raison **déclarée après coup** (égalité "
+        "sur le fiable, moitié moins de fausses alertes). Voir *Sélection de modèle* et `docs/protocol.md` §13."
+    )
 
 
-def inference_section() -> None:
-    pipe, meta = D.load_benchmark_pipeline()
-    if pipe is None:
-        D.missing_hint(D.BENCH_DIR / "best_pipeline.joblib", "20_pipeline_benchmark.py")
+def test_section() -> None:
+    stt = V.statistics()
+    if stt is None:
+        V.missing_v2_hint(V.FINAL_DIR / "statistics.json", "29_test_statistics.py")
         return
     st.markdown(
-        f"Model: **{meta['display']}** in its hermetic pipeline (trained on {meta['trained_rows']:,} rows). Upload a CSV of flows with the "
-        f"CIC-IDS2017 column names: the pipeline selects the {len(meta['features'])} feature columns itself and handles infinite and missing "
-        "values. If the file has a `Label` column, the page also scores the predictions. The 11-model vote is on the **Detection** page."
+        f"Modèle final **{V.DISPLAY.get(stt['final_model'], stt['final_model'])}** sur le jeu de test "
+        f"({stt['n_test']:,} lignes, lues une seule fois). Intervalles bootstrap 95 % "
+        f"({stt['bootstrap']['replicates']} rééchantillonnages stratifiés, graine {stt['bootstrap']['seed']})."
     )
-    hold = D.BENCH_DIR / "holdout_flows.csv"
-    if hold.is_file():
-        st.download_button("Download a labelled test file (the benchmark hold-out) to try it", data=hold.read_bytes(), file_name="holdout_flows.csv", mime="text/csv")
-    upload = st.file_uploader("CSV of flows", type=["csv"], key="b_upload")
-    if upload is None:
-        return
-    try:
-        df = pd.read_csv(upload, low_memory=False, nrows=MAX_ROWS)
-    except (ValueError, UnicodeDecodeError) as error:
-        st.error(f"The file could not be read as CSV: {error}")
-        return
-    df.columns = [str(c).strip() for c in df.columns]
-    missing = [f for f in meta["features"] if f not in df.columns]
-    if missing:
-        st.error(f"{len(missing)} required column(s) are missing, e.g. {', '.join(missing[:5])}.")
-        return
-    X = df.copy()
-    for f in meta["features"]:
-        X[f] = pd.to_numeric(X[f], errors="coerce")
-    with st.spinner(f"Predicting {len(X):,} flows ..."):
-        codes = np.asarray(pipe.predict(X)).astype(int).ravel()
-        proba = pipe.predict_proba(X).max(axis=1) if hasattr(pipe, "predict_proba") else np.full(len(X), np.nan)
-    classes = np.array(meta["classes"])
-    out = pd.DataFrame({"row": np.arange(1, len(df) + 1), "predicted": classes[codes], "confidence": np.round(proba, 4)})
-    label = settings.LABEL_COLUMN
-    if label in df.columns:
-        out.insert(1, "true", df[label].astype(str).str.strip().to_numpy())
-        known = out["true"].isin(classes)
-        out["correct"] = out["true"] == out["predicted"]
-        a, b, c = st.columns(3)
-        a.metric("Rows", f"{len(out):,}")
-        b.metric("Accuracy", f"{accuracy_score(out.loc[known, 'true'], out.loc[known, 'predicted']):.4f}" if known.any() else "n/a")
-        c.metric("Macro F1", f"{f1_score(out.loc[known, 'true'], out.loc[known, 'predicted'], average='macro', zero_division=0):.4f}" if known.any() else "n/a")
-    counts = out["predicted"].value_counts().rename_axis("class").reset_index(name="flows")
-    st.altair_chart(alt.Chart(counts).mark_bar(color=style.ACCENT).encode(x="flows:Q", y=alt.Y("class:N", sort="-x"), tooltip=["class", "flows"]).properties(title="Predicted classes", height=280), width="stretch")
-    st.dataframe(out, hide_index=True, width="stretch", height=320)
-    st.download_button("Download the predictions as CSV", data=out.to_csv(index=False).encode("utf-8"), file_name="batch_predictions.csv", mime="text/csv", type="primary")
+    h = stt["bootstrap"]["headline"]
+    rows = [{"métrique": fr, "estimation": h[k]["estimate"], "bas": h[k]["ci_low"], "haut": h[k]["ci_high"]}
+            for k, fr in [("macro_f1", "macro-F1 (15 cl.)"), ("reliable_macro_f1", "macro-F1 fiable (12 cl.)"),
+                          ("balanced_accuracy", "exactitude équilibrée"), ("mcc", "MCC")]]
+    hdf = pd.DataFrame(rows)
+    base = alt.Chart(hdf).encode(y=alt.Y("métrique:N", sort=None, title=None))
+    pts = base.mark_point(color=style.ACCENT, filled=True, size=90).encode(
+        x=alt.X("estimation:Q", scale=alt.Scale(domain=[0.84, 1.0]), title="valeur [IC 95 %]"),
+        tooltip=["métrique", alt.Tooltip("estimation:Q", format=".4f"),
+                 alt.Tooltip("bas:Q", format=".4f"), alt.Tooltip("haut:Q", format=".4f")])
+    bars = base.mark_rule(color=style.MUTED).encode(x="bas:Q", x2="haut:Q")
+    st.altair_chart((bars + pts).properties(title="Métriques du modèle final avec IC 95 %", height=200), width="stretch")
+
+    pc = stt["bootstrap"]["per_class_f1"]
+    pcf = pd.DataFrame([{"classe": k, "F1": v["estimate"], "bas": v["ci_low"], "haut": v["ci_high"],
+                         "fiable": "oui" if v["reliable"] else "non"} for k, v in pc.items()]).sort_values("F1", ascending=False)
+    st.dataframe(pcf.round(4), hide_index=True, width="stretch", height=380)
+    mc = stt["mcnemar_final_vs_reference"]
+    d = stt["bootstrap"]["macro_f1_difference_final_minus_reference"]
+    st.caption(
+        f"McNemar vs référence (arbre) : p = {mc['p_value']:.3f} ({mc['method']}). "
+        f"Différence de macro-F1 (final − référence) : {d['estimate']:.4f} "
+        f"[{d['ci_low']:.4f}, {d['ci_high']:.4f}], IC "
+        + ("excluant" if d['excludes_zero'] else "incluant") + " zéro."
+    )
 
 
 def render() -> None:
-    st.title("Model benchmark")
-    style.hero("Baselines vs ensembles under stratified cross-validation with a leak-free pipeline, the full-data scores of the 11 models, and batch inference with CSV export.", ["stratified k-fold", "ColumnTransformer + Pipeline", "XGBoost", "LightGBM", "CSV in / CSV out"])
-    tab_a, tab_b, tab_c = st.tabs(["Hermetic CV benchmark", "11 models on the full test set", "Batch inference"])
+    st.title("4. Benchmark des modèles")
+    style.hero(
+        "Modèles de base vs ensembles sous validation croisée stratifiée avec un pipeline sans fuite, "
+        "puis le modèle final sur le test avec intervalles de confiance.",
+        ["CV stratifiée", "base vs ensemble", "moyenne ± écart-type", "IC bootstrap 95 %", "sans port"],
+    )
+    tab_a, tab_b, tab_c = st.tabs(["Screening (base vs ensembles)", "CV confirmatoire (finalistes)",
+                                   "Test (modèle final, IC 95 %)"])
     with tab_a:
-        hermetic_section()
+        screening_section()
     with tab_b:
-        full_data_section()
+        confirmatory_section()
     with tab_c:
-        inference_section()
+        test_section()

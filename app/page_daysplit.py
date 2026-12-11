@@ -86,7 +86,7 @@ def _threshold_chart(folds: pd.DataFrame) -> None:
 
 
 def render() -> None:
-    st.title("Day-split generalisation (v2)")
+    st.title("Généralisation par jour (v2)")
     style.hero(
         "The headline of the leak-free rebuild: hold out one capture day at a time so its attack types are "
         "genuinely unseen, and measure how much the detector still catches.",
