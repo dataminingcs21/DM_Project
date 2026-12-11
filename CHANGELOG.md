@@ -3,6 +3,38 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates are ISO-8601.
 
+## [Unreleased] — review fixes (toward `v2.1.0`)
+
+Corrections made after the evaluation feedback. No model is retrained to change a choice and the test set
+is not read again: every new number comes from the saved predictions in `reports/v2/**`.
+
+### Fixed
+- **Install under Python 3.11** — `shap` is now environment-marked (`0.54.1` on ≥3.12, `0.51.0` on 3.11),
+  so `pip install -r requirements.txt` resolves on 3.11, 3.12 and 3.13 (every other pin already supports
+  3.11). `requirements.txt` / README updated.
+- **Absolute path removed** — `scripts/24_final_test.py` writes repo-relative paths; `final_test.md`
+  regenerated with a no-recompute `--rewrite-md` mode (no test-set read).
+- **Report selection claim** — `docs/report/v2_report.md` §6.1 no longer calls the reliable macro-F1 the
+  pre-registered rule; the deviation is stated honestly.
+- **Demo metadata** — `demo/demo_model.json` no longer points to a non-existent v2.0.0 release.
+
+### Added
+- **Pre-registered statistics** (`scripts/29_test_statistics.py`, `src/nids/evaluation/test_statistics.py`):
+  stratified bootstrap 95 % CIs, McNemar vs the decision-tree reference, a paired bootstrap CI of the
+  macro-F1 difference, and Clopper–Pearson exact recall intervals for the three tiny classes. Outputs in
+  `reports/v2/final_test/statistics.{json,md}`; unit tests on known cases.
+- **Declared protocol deviations** — `docs/protocol.md` §13: selection on reliable vs primary macro-F1
+  (XGBoost would win the primary; Random Forest kept for a post-hoc operational reason), statistical-power
+  caveat, definition of the reliable classes, and the pooled-vs-per-day day-split reading.
+- **French Streamlit application** — pages in grade-grid order (Accueil, 1–7, v2 group, legacy group); a
+  port-free v2 serving layer (`src/nids/prediction/v2_predictor.py`) with a committed compact demo model
+  (`demo/demo_model_v2.*`, `scripts/30_build_demo_v2.py`); a dedicated CSV batch-inference page; the v1
+  vote relabelled "Héritage v1 (avec port)" and no longer the default; one `AppTest` per page.
+- **Executed leak-free modeling notebook** — `notebooks/06_modelisation_validation_croisee_v2.ipynb`
+  (French), with `notebooks/README.md`.
+- **French project report** — `docs/Rapport_Projet.pdf` regenerated from `reports/v2/**`
+  (`scripts/31_build_v2_report_pdf.py`), 15–30 pages; the v1 PDF archived under `docs/archive/`.
+
 ## [2.0.0] — 2026-12-05 — leak-free rebuild (branch `v2`)
 
 A rebuild of the evaluation with one goal: numbers that are true. v1 reported near-perfect scores that were

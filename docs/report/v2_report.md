@@ -259,14 +259,26 @@ Ten folds (5 × 2) on the full 2,017,889-row training split, all three finalists
 *Table 3: Confirmatory 5 × 2 cross-validation on the full training split. The check mark is the selected
 final model.*
 
-The selection metric is the **reliable** macro-F1 (the co-primary that is not dominated by the three
-single-/double-digit classes). On it the three finalists are a near-perfect tie — random forest 0.9073,
-LightGBM 0.9065, XGBoost 0.9047 — and the corrected test confirms the ties are not significant: XGBoost
-vs. random forest p = 0.190 (Holm), LightGBM vs. random forest p = 0.190. Note the **inversion** between
-the two macro-F1 variants: the gradient boosters lead on the *full* 15-class macro-F1 (they handle the
-rarest classes a little better), while the random forest leads on the *reliable* 12-class macro-F1. Because
-the finalists are statistically indistinguishable, the pre-registered rule selects the top of the primary
-selection metric, the **random forest**; the choice is defensible rather than decisive, and we say so.
+On the **reliable** macro-F1 (the co-primary that is not dominated by the three single-/double-digit
+classes) the three finalists are a near-perfect tie — random forest 0.9073, LightGBM 0.9065, XGBoost
+0.9047 — and the corrected test does not separate them: XGBoost vs. random forest p = 0.190 (Holm),
+LightGBM vs. random forest p = 0.190. There is an **inversion** between the two macro-F1 variants: the
+gradient boosters lead on the *full* 15-class macro-F1 (XGBoost 0.869 against the random forest's 0.840, a
+0.029 gap), while the random forest leads on the *reliable* 12-class macro-F1.
+
+We have to be exact here, because the pre-registered rule and the implementation disagree. The protocol
+(section 3) names the **full 15-class macro-F1** the *primary* metric and section 6 selects the finalist
+with the highest mean primary macro-F1 unless a simpler or faster one is *not significantly worse* (section
+10: the corrected test does not reject **and** the mean gap is below 0.005). On the primary metric XGBoost
+wins, and its 0.029 lead is well outside the 0.005 band, so that clause does not protect the random forest
+even though the corrected test does not reject — both conditions are required. Taken literally, the rule
+selects **XGBoost**. The confirmatory script instead ranked on the *reliable* macro-F1 and selected the
+**random forest**. We keep the random forest, but we label the reason **post hoc**: the two models tie on
+the reliable macro-F1 and the random forest has roughly half the false-alarm rate (0.00087 vs. 0.00172),
+which we value for an intrusion detector — an operational preference, not the rule we registered. To
+respect the single-read discipline we do **not** evaluate XGBoost on the test set (that would read it a
+second time to make a selection), so section 7 reports the random forest the script selected and nothing is
+swapped afterwards. The deviation is declared in full in `docs/protocol.md` section 13.
 
 ## 7. The single test-set evaluation
 

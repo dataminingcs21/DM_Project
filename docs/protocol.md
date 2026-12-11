@@ -146,3 +146,65 @@ Committed **before any confirmatory-CV, day-split or test-set result**. A hard 2
 2. **Confirmatory CV is 5×2, not 5×3.** `RepeatedStratifiedKFold(n_splits=5, n_repeats=2, random_state=42)` on the full training split, no BENIGN cap. This drops the probe's projected ~7.2 h upper bound by a third (to ~4.8 h), leaving an overnight failure buffer. Confidence intervals and corrected t-tests use the 10 resulting folds; this is stated as a deliberate precision/robustness trade for the deadline.
 3. **One chained, autonomous overnight run.** Screening → confirmatory CV (5×2) → day-split on the training-split rows (Amendment 1 item 4) → single test-set evaluation + final refit + saved model, in one orchestrator that checkpoints and resumes each stage and proceeds without human intervention. The test set is still touched exactly once, at the end, by the final pipeline refitted on the whole training split, with the Decision-Tree reference (section 7).
 4. **Deliverables trimmed.** The report targets ~30–40 pages from the run's JSON (protocol, leak-free v1→v2 framing, the day-split headline, SHAP, threats to validity); the app gets the final pipeline plus one SHAP "why this flow was flagged" panel wired into the existing Streamlit, not a rebuilt multi-module UI; CI, LIME and the 95% docstring target are deferred. These are scope cuts, not changes to any measurement or decision rule.
+
+## 13. Deviations from the protocol (declared post hoc)
+
+*(Section 13 — Écarts au protocole, déclarés après coup.)* Unlike the amendments in section 12, the
+points below were **not** pre-registered before the results they concern. They were found while
+reviewing the completed run and are recorded here for honesty, not to justify a choice after the fact.
+No number in `reports/v2/**` is changed by this section; nothing is re-run and the test set is not read
+again.
+
+### 13.1 Selection metric: reliable macro-F1 used in place of the primary macro-F1
+
+Section 3 names the **full 15-class macro-F1** the *primary* metric and the reliable macro-F1 the
+*co-primary*; section 6 selects the finalist with the highest mean **primary** macro-F1 unless a simpler
+or faster one is *not significantly worse* (section 10: the corrected test does not reject at α = 0.05
+**and** the mean gap is below 0.005).
+
+What actually ran: `scripts/23_confirmatory_cv.py` ranks the finalists by the **reliable** macro-F1 first
+(tie-break the plain macro-F1) and selected **Random Forest**. On the confirmatory CV
+(`reports/v2/confirmatory/confirmatory_cv.md`) the mean **primary** macro-F1 is XGBoost 0.869 ± 0.020,
+LightGBM 0.866 ± 0.015, Random Forest 0.840 ± 0.018. XGBoost has the highest primary macro-F1, and its
++0.029 lead over Random Forest is well outside the 0.005 band, so the "not significantly worse" clause
+does **not** protect the Random Forest even though the corrected test does not reject (Holm p = 0.19 —
+both conditions are required). **Taken literally, section 6 selects XGBoost.**
+
+Decision, declared post hoc: we keep **Random Forest**. Reason (an operational preference, not the
+registered rule): the two models tie on the co-primary reliable macro-F1 (0.9073 vs. 0.9047, within
+one standard deviation) and Random Forest has about half the false-alarm rate (0.00087 vs. 0.00172 in
+CV). For an intrusion detector a lower false-alarm rate is worth a co-primary tie. We state plainly that
+this is a choice made after seeing the numbers, not the pre-registered decision rule.
+
+Single-read integrity: XGBoost is **not** evaluated on the test set. Choosing between the two models by
+their test scores would read the test set a second time for a selection decision, which section 7
+forbids. The test-set results (section 7) therefore describe the Random Forest that the script selected,
+and no model is swapped after the test.
+
+### 13.2 "Not rejecting" is not equivalence (statistical power)
+
+Section 10's "not significantly worse" is a *failure to reject*, not evidence of equality. With only 10
+folds (5 × 2, Amendment 3) and Holm correction the design has low power. In screening (stage S2)
+SMOTE-Tomek raised the prior-corrected macro-F1 by +0.028 (Random Forest) and +0.040 (XGBoost) yet
+neither survived Holm at α = 0.05 — consistent with being underpowered, not with a null effect. The same
+caution applies to the finalist comparison: the corrected test not separating XGBoost and Random Forest
+does not establish that they are equal. Claims in this project are therefore "not shown to differ", never
+"shown to be equivalent".
+
+### 13.3 The "reliable" classes are defined on test supports
+
+The reliable set (section 3) is the classes with ≥ 30 **test** rows. Under the stratified 80/20 split
+(seed 42) that is equivalent to ≥ 120 **training** rows, and the three excluded classes (Heartbleed,
+SQL Injection, Infiltration) are exactly those below that training count. Defining which classes enter the
+co-primary metric from test supports is a mild dependence of the metric's *membership* — not its values —
+on the test composition. It was fixed before the test evaluation and the equivalent training-count rule
+selects the same three classes, so it does not leak performance, but we note the dependence.
+
+### 13.4 Day-split: pooled detection is volume-weighted
+
+The headline day-split figure (`reports/v2/day_split/day_split_report.md`), pooled detection of unseen
+attacks **0.197**, is weighted by attack volume and is dominated by the two largest held-out days (the
+DDoS day and the Wednesday DoS block). The **unweighted mean of the seven per-day detection rates is
+≈ 0.21**. Both support the same conclusion — unseen attack *types* are mostly missed — but the pooled
+number should be read as volume-weighted, not as a per-attack-type average. Removing the Infiltration day
+(29 attack rows) raises the false-alarm rate on that fold to **0.129**.
