@@ -19,11 +19,27 @@ sur **un seul réseau de laboratoire**. Le chapitre principal (généralisation 
 détecteur appris ainsi **rate la plupart des attaques d'un type jamais rencontré**. Une prédiction de
 l'application est un **indice**, pas une preuve.
 
-## Démarrage rapide (5 commandes)
+## Démarrage rapide
+
+**Windows (cmd)**
+
+```cmd
+git clone https://github.com/dataminingcs21/DM_Project.git
+cd DM_Project
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+pip install -e .
+streamlit run app/streamlit_app.py
+```
+
+**Linux / macOS**
 
 ```bash
-git clone <URL-du-dépôt> && cd DM_Project
-python -m venv .venv && .venv\Scripts\activate      # Linux/macOS : source .venv/bin/activate
+git clone https://github.com/dataminingcs21/DM_Project.git
+cd DM_Project
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e .
 streamlit run app/streamlit_app.py

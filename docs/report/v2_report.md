@@ -494,7 +494,7 @@ The project runs end to end from a fixed seed (42) and a fixed thread count, wit
 configurations checked by a unit test (bit-identical predictions and probabilities across two fits). The
 data is linked, not copied, into place; the environment is a pinned virtual environment; the overnight
 pipeline (screening → confirmatory CV → test evaluation → day-split) is a single resumable script with
-per-fold checkpointing, so an interruption loses at most one fold. The test suite (779 tests) stays green,
+per-fold checkpointing, so an interruption loses at most one fold. The test suite (822 tests) stays green,
 including the new modeling, screening and SHAP tests.
 
 ## 12. Conclusion

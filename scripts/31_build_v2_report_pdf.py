@@ -806,6 +806,18 @@ def build():
       "projet n'est donc pas un record de performance mais une <b>méthode</b> — tracer chaque décision "
       "jusqu'à une mesure, déclarer les écarts, quantifier l'incertitude — applicable bien au-delà de "
       "CIC-IDS2017.")
+    P("<b>Perspectives.</b> La suite naturelle est une <b>validation externe</b>, seule à même de trancher "
+      "la question de généralisation soulevée en §9. Deux étapes se distinguent par leur coût. D'abord "
+      "<b>CSE-CIC-IDS2018</b> : construit avec le même outil CICFlowMeter, il expose les <b>mêmes "
+      "variables</b> de flux, ce qui permet de <b>tester le modèle sans réentraînement</b> sur un réseau et "
+      "un calendrier d'attaques différents — un test de transfert direct, où l'on s'attend, au vu du "
+      "day-split, à une chute de la détection sur les types d'attaques absents de 2017. Ensuite "
+      "<b>UNSW-NB15</b> : généré par un autre outil, il fournit des <b>variables différentes</b>, si bien "
+      "qu'un transfert direct est impossible et qu'un <b>réentraînement</b> (et un ré-alignement des "
+      "variables) est nécessaire ; il mesure alors la portée de la <i>méthode</i>, non du modèle entraîné. "
+      "Tant que ces validations externes n'ont pas été conduites, le système <b>ne doit pas être présenté "
+      "comme un détecteur universel</b> : ses chiffres valent pour CIC-IDS2017 et pour des conditions "
+      "proches, et toute extrapolation à un trafic réel reste une hypothèse à vérifier.")
 
     # ===================================================================
     # 15. Références

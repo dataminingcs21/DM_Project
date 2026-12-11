@@ -35,6 +35,36 @@ is not read again: every new number comes from the saved predictions in `reports
 - **French project report** — `docs/Rapport_Projet.pdf` regenerated from `reports/v2/**`
   (`scripts/31_build_v2_report_pdf.py`), 15–30 pages; the v1 PDF archived under `docs/archive/`.
 
+## [2.1.0] — 2026-12-11 — report, demo fidelity and docs polish
+
+Changes made on 2026-12-11 after re-reviewing the repository. No model is retrained and the test set is
+not read again: every new number comes from the saved predictions in `reports/v2/**`, the cleaned
+**training** split, or `pytest`.
+
+### Added
+- **Demo-vs-evaluated agreement** — `scripts/32_demo_agreement.py` compares the committed compact demo
+  model against the evaluated Random Forest (`artifacts/models/v2_final/`, when present) on a stratified
+  20k-row sample of the **training** split (the test set is never read) and records
+  `agreement_with_v2_final_on_train_sample` (0.998) in `demo/demo_model_v2.json`. Shown on the app's
+  Accueil page and in the report (§11).
+- **Statistical validation of the variables** — the report gains a section covering the five course tests
+  read from `reports/stats/stat_tests_report.json` (chi-square, ANOVA, Kruskal–Wallis, Shapiro–Wilk,
+  Mann–Whitney U, Holm correction, effect sizes); bootstrap / McNemar / Clopper–Pearson stay in the
+  evaluation section.
+- **Perspectives** — the report's conclusion adds an external-validation outlook (CSE-CIC-IDS2018 without
+  retraining, then UNSW-NB15 with retraining) and states the system must not be presented as a universal
+  detector.
+
+### Changed
+- **Report rewritten** (`scripts/31_build_v2_report_pdf.py`) — a continuous 20–30 page document (~6–8k
+  words), figures numbered uniquely, no forced page breaks between sections; headings are kept with the
+  table/figure that follows and tables/figures never split across pages; both PDFs regenerated and kept
+  identical.
+- **README** — 8 CSV files (was 7); the "≥ 4 statistical tests" course-requirement row points to
+  `reports/stats/`, `scripts/19_stat_tests.py` and the *3. Validation statistique* page; the quick-start
+  split into separate Windows (cmd) and Linux/macOS blocks with the real repository URL.
+- **Report source** — `docs/report/v2_report.md` test-suite count corrected to the real `pytest` total.
+
 ## [2.0.0] — 2026-12-05 — leak-free rebuild (branch `v2`)
 
 A rebuild of the evaluation with one goal: numbers that are true. v1 reported near-perfect scores that were
